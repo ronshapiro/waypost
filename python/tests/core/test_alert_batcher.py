@@ -42,22 +42,22 @@ def event(level: str, source: str, context: str, message: str) -> AlertEvent:
 async def test_enqueue_and_batch():
   sinks = Sinks()
   batcher = make_batcher(0.05, sinks)
-  batcher.enqueue(event("ERROR", "PrayerTimes", "תפארת ישראל", "Google API error: Invalid index"))
-  batcher.enqueue(event("WARNING", "PrayerTimes", "בר לב", "On-demand cleanup failed"))
-  batcher.enqueue(event("ERROR", "Email", "מועצה דתית", "gog failed to send email"))
+  batcher.enqueue(event("ERROR", "Sync", "קבוצת עדכונים", "Google API error: Invalid index"))
+  batcher.enqueue(event("WARNING", "Sync", "קבוצה ב", "On-demand cleanup failed"))
+  batcher.enqueue(event("ERROR", "Email", "Announcements", "gog failed to send email"))
   await asyncio.sleep(0.15)
   await batcher.flush()
 
   assert len(sinks.emails) == 1
   subject, body = sinks.emails[0]
   assert "2 error(s), 1 warning(s)" in subject
-  assert "תפארת ישראל" in body and "Invalid index" in body
+  assert "קבוצת עדכונים" in body and "Invalid index" in body
 
   assert len(sinks.whatsapps) == 1
   target, text = sinks.whatsapps[0]
   assert target == GROUP
   assert "3 events" in text
-  assert "תפארת ישראל" in text and "Invalid index" in text
+  assert "קבוצת עדכונים" in text and "Invalid index" in text
 
 
 async def test_single_event_formatting():

@@ -60,10 +60,10 @@ def build_parser() -> argparse.ArgumentParser:
   )
   plugins_state.add_argument("--config", default="config.yaml")
   action_command = subcommands.add_parser(
-    "action-command", help="run an action's developer command (e.g. prayer_times_sync test-sync)"
+    "action-command", help="run an action's developer command (e.g. my_action test-run)"
   )
   action_command.add_argument("--config", default="config.yaml")
-  action_command.add_argument("type_name", help="action type, e.g. prayer_times_sync")
+  action_command.add_argument("type_name", help="action type, e.g. my_action")
   action_command.add_argument("name", help="command name")
   action_command.add_argument("arguments", nargs=argparse.REMAINDER)
 

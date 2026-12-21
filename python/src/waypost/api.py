@@ -327,9 +327,8 @@ def is_valid_email_address(text: str) -> bool:
 class Defaults:
   """Global defaults from the top-level config.
 
-  The `prayer_*`, `ollama_url`, `idle_window` and `thread_retention` fields are legacy global
-  defaults kept for config compatibility; plugins may read them. `idle_window` and
-  `thread_retention` are the email action's threading settings.
+  `idle_window` and `thread_retention` are the email action's threading settings; `ollama_url`
+  is available for plugins that talk to a local Ollama server.
   """
 
   google_account: str = ""
@@ -337,11 +336,6 @@ class Defaults:
   google_calendar_id: str = ""
   alert_email: str = ""
   ollama_url: str = ""
-  prayer_doc_id: str = ""
-  prayer_active_tab: str = ""
-  prayer_archive_tab: str = ""
-  prayer_ollama_model: str = ""
-  prayer_spreadsheet_id: str = ""
   idle_window: timedelta = timedelta(minutes=2)
   thread_retention: timedelta = timedelta(days=30)
 
