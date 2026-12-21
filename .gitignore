@@ -1,0 +1,44 @@
+# SQLite database files (WhatsApp session storage)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.db-journal
+whatsapp.db
+whatsapp.dev.db
+whatsapp.db.backup.*
+whatsapp.db.old_user
+
+# Local configuration (keep only config.example.yaml in git)
+config.yaml
+config.dev.yaml
+
+# Logs & Binaries
+bin/
+logs/
+data/
+whatsapp_qr.png
+whatsapp_*_qr.png
+
+# Go build & test outputs
+*.test
+*.out
+*.prof
+
+# macOS files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# IDE & Editor files
+.idea/
+.vscode/
+*.swp
+*~
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+.claude

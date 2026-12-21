@@ -1,0 +1,513 @@
+[
+  {
+    "name": "no_change",
+    "input": {
+      "cached": [
+        {
+          "jid": "g1@g.us",
+          "name": "One",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        }
+      ],
+      "fresh": [
+        {
+          "jid": "g1@g.us",
+          "name": "One",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        }
+      ]
+    },
+    "output": {
+      "has_changes": false
+    }
+  },
+  {
+    "name": "both_empty",
+    "input": {
+      "cached": null,
+      "fresh": null
+    },
+    "output": {
+      "has_changes": false
+    }
+  },
+  {
+    "name": "all_added",
+    "input": {
+      "cached": null,
+      "fresh": [
+        {
+          "jid": "b@g.us",
+          "name": "Beta",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        },
+        {
+          "jid": "a@g.us",
+          "name": "Alpha",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        }
+      ]
+    },
+    "output": {
+      "added": [
+        {
+          "jid": "a@g.us",
+          "name": "Alpha",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        },
+        {
+          "jid": "b@g.us",
+          "name": "Beta",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        }
+      ],
+      "has_changes": true
+    }
+  },
+  {
+    "name": "all_removed",
+    "input": {
+      "cached": [
+        {
+          "jid": "b@g.us",
+          "name": "Beta",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        },
+        {
+          "jid": "a@g.us",
+          "name": "Alpha",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        }
+      ],
+      "fresh": null
+    },
+    "output": {
+      "removed": [
+        {
+          "jid": "a@g.us",
+          "name": "Alpha",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        },
+        {
+          "jid": "b@g.us",
+          "name": "Beta",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        }
+      ],
+      "has_changes": true
+    }
+  },
+  {
+    "name": "renames_sorted_by_old_name",
+    "input": {
+      "cached": [
+        {
+          "jid": "z@g.us",
+          "name": "Zed",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        },
+        {
+          "jid": "a@g.us",
+          "name": "Aye",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        }
+      ],
+      "fresh": [
+        {
+          "jid": "z@g.us",
+          "name": "Zed2",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        },
+        {
+          "jid": "a@g.us",
+          "name": "Aye2",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        }
+      ]
+    },
+    "output": {
+      "renamed": [
+        {
+          "jid": "a@g.us",
+          "old_name": "Aye",
+          "new_name": "Aye2"
+        },
+        {
+          "jid": "z@g.us",
+          "old_name": "Zed",
+          "new_name": "Zed2"
+        }
+      ],
+      "has_changes": true
+    }
+  },
+  {
+    "name": "hebrew_names",
+    "input": {
+      "cached": [
+        {
+          "jid": "h@g.us",
+          "name": "כיתה א",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        }
+      ],
+      "fresh": [
+        {
+          "jid": "h@g.us",
+          "name": "כיתה ב",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        },
+        {
+          "jid": "i@g.us",
+          "name": "אחר",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        }
+      ]
+    },
+    "output": {
+      "added": [
+        {
+          "jid": "i@g.us",
+          "name": "אחר",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        }
+      ],
+      "renamed": [
+        {
+          "jid": "h@g.us",
+          "old_name": "כיתה א",
+          "new_name": "כיתה ב"
+        }
+      ],
+      "has_changes": true
+    }
+  },
+  {
+    "name": "original_test",
+    "input": {
+      "cached": [
+        {
+          "jid": "g1@g.us",
+          "name": "Group 1",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        },
+        {
+          "jid": "g2@g.us",
+          "name": "Group 2 Old Name",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        },
+        {
+          "jid": "g3@g.us",
+          "name": "Group 3 To Remove",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        },
+        {
+          "jid": "comm@g.us",
+          "name": "Community",
+          "is_parent": true,
+          "updated_at": "0001-01-01T00:00:00Z",
+          "subgroups": [
+            {
+              "parent_jid": "comm@g.us",
+              "jid": "sg1@g.us",
+              "name": "Subgroup 1"
+            },
+            {
+              "parent_jid": "comm@g.us",
+              "jid": "sg2@g.us",
+              "name": "Subgroup 2 Old"
+            }
+          ]
+        }
+      ],
+      "fresh": [
+        {
+          "jid": "g1@g.us",
+          "name": "Group 1",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        },
+        {
+          "jid": "g2@g.us",
+          "name": "Group 2 New Name",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        },
+        {
+          "jid": "g4@g.us",
+          "name": "Group 4 New",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        },
+        {
+          "jid": "comm@g.us",
+          "name": "Community",
+          "is_parent": true,
+          "updated_at": "0001-01-01T00:00:00Z",
+          "subgroups": [
+            {
+              "parent_jid": "comm@g.us",
+              "jid": "sg1@g.us",
+              "name": "Subgroup 1"
+            },
+            {
+              "parent_jid": "comm@g.us",
+              "jid": "sg2@g.us",
+              "name": "Subgroup 2 New"
+            },
+            {
+              "parent_jid": "comm@g.us",
+              "jid": "sg3@g.us",
+              "name": "Subgroup 3 New"
+            }
+          ]
+        }
+      ]
+    },
+    "output": {
+      "added": [
+        {
+          "jid": "g4@g.us",
+          "name": "Group 4 New",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        }
+      ],
+      "removed": [
+        {
+          "jid": "g3@g.us",
+          "name": "Group 3 To Remove",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        }
+      ],
+      "renamed": [
+        {
+          "jid": "g2@g.us",
+          "old_name": "Group 2 Old Name",
+          "new_name": "Group 2 New Name"
+        }
+      ],
+      "modified_subgroups": [
+        {
+          "parent_jid": "comm@g.us",
+          "added": [
+            {
+              "parent_jid": "comm@g.us",
+              "jid": "sg3@g.us",
+              "name": "Subgroup 3 New"
+            }
+          ],
+          "renamed": [
+            {
+              "jid": "sg2@g.us",
+              "old_name": "Subgroup 2 Old",
+              "new_name": "Subgroup 2 New"
+            }
+          ]
+        }
+      ],
+      "has_changes": true
+    }
+  },
+  {
+    "name": "subgroup_removed",
+    "input": {
+      "cached": [
+        {
+          "jid": "comm@g.us",
+          "name": "Community",
+          "is_parent": true,
+          "updated_at": "0001-01-01T00:00:00Z",
+          "subgroups": [
+            {
+              "parent_jid": "comm@g.us",
+              "jid": "sg1@g.us",
+              "name": "S1"
+            },
+            {
+              "parent_jid": "comm@g.us",
+              "jid": "sg2@g.us",
+              "name": "S2"
+            }
+          ]
+        }
+      ],
+      "fresh": [
+        {
+          "jid": "comm@g.us",
+          "name": "Community",
+          "is_parent": true,
+          "updated_at": "0001-01-01T00:00:00Z",
+          "subgroups": [
+            {
+              "parent_jid": "comm@g.us",
+              "jid": "sg1@g.us",
+              "name": "S1"
+            }
+          ]
+        }
+      ]
+    },
+    "output": {
+      "modified_subgroups": [
+        {
+          "parent_jid": "comm@g.us",
+          "removed": [
+            {
+              "parent_jid": "comm@g.us",
+              "jid": "sg2@g.us",
+              "name": "S2"
+            }
+          ]
+        }
+      ],
+      "has_changes": true
+    }
+  },
+  {
+    "name": "became_parent",
+    "input": {
+      "cached": [
+        {
+          "jid": "comm@g.us",
+          "name": "Community",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        }
+      ],
+      "fresh": [
+        {
+          "jid": "comm@g.us",
+          "name": "Community",
+          "is_parent": true,
+          "updated_at": "0001-01-01T00:00:00Z",
+          "subgroups": [
+            {
+              "parent_jid": "comm@g.us",
+              "jid": "sg1@g.us",
+              "name": "S1"
+            }
+          ]
+        }
+      ]
+    },
+    "output": {
+      "modified_subgroups": [
+        {
+          "parent_jid": "comm@g.us",
+          "added": [
+            {
+              "parent_jid": "comm@g.us",
+              "jid": "sg1@g.us",
+              "name": "S1"
+            }
+          ]
+        }
+      ],
+      "has_changes": true
+    }
+  },
+  {
+    "name": "stopped_being_parent",
+    "input": {
+      "cached": [
+        {
+          "jid": "comm@g.us",
+          "name": "Community",
+          "is_parent": true,
+          "updated_at": "0001-01-01T00:00:00Z",
+          "subgroups": [
+            {
+              "parent_jid": "comm@g.us",
+              "jid": "sg1@g.us",
+              "name": "S1"
+            }
+          ]
+        }
+      ],
+      "fresh": [
+        {
+          "jid": "comm@g.us",
+          "name": "Community",
+          "is_parent": false,
+          "updated_at": "0001-01-01T00:00:00Z"
+        }
+      ]
+    },
+    "output": {
+      "modified_subgroups": [
+        {
+          "parent_jid": "comm@g.us",
+          "removed": [
+            {
+              "parent_jid": "comm@g.us",
+              "jid": "sg1@g.us",
+              "name": "S1"
+            }
+          ]
+        }
+      ],
+      "has_changes": true
+    }
+  },
+  {
+    "name": "unchanged_parent",
+    "input": {
+      "cached": [
+        {
+          "jid": "comm@g.us",
+          "name": "Community",
+          "is_parent": true,
+          "updated_at": "0001-01-01T00:00:00Z",
+          "subgroups": [
+            {
+              "parent_jid": "comm@g.us",
+              "jid": "sg1@g.us",
+              "name": "S1"
+            }
+          ]
+        }
+      ],
+      "fresh": [
+        {
+          "jid": "comm@g.us",
+          "name": "Community",
+          "is_parent": true,
+          "updated_at": "0001-01-01T00:00:00Z",
+          "subgroups": [
+            {
+              "parent_jid": "comm@g.us",
+              "jid": "sg1@g.us",
+              "name": "S1"
+            }
+          ]
+        }
+      ]
+    },
+    "output": {
+      "has_changes": false
+    }
+  }
+]

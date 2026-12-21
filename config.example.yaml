@@ -1,0 +1,41 @@
+# Example Configuration for Waypost
+# Copy this file to config.yaml and customize it for your accounts and rules.
+
+device_name: "waypost"
+
+# Primary WhatsApp session storage
+db_path: "./python/state/whatsapp.db"
+
+# Optional secondary accounts
+accounts:
+  - name: &secondary_account "secondary"
+    db_path: "./python/state/whatsapp_secondary.db"
+
+# Application data (email threads, cached groups, scheduled jobs)
+app_db_path: "./python/state/app.db"
+
+# Local IPC socket for CLI tools (findgroup, group)
+socket_path: "/tmp/waypost.sock"
+
+# Optional external CLI paths
+agy_path: "~/.local/bin/agy"
+gog_path: "/opt/homebrew/bin/gog"
+
+# Default Google account used across actions unless overridden
+google_account: "forwarder@example.com"
+
+# Alerting settings
+alert_email: "alerts@example.com"
+alert_group_jid: "120363000000000001@g.us"
+alert_whatsapp_account: *secondary_account
+alert_buffer_window: 2m
+
+# Global message bundling window
+buffer_window: 60s
+
+# Routing rules map WhatsApp groups to actions
+rules:
+  - group_jid: "120363000000000002@g.us" # Email Forwarding Group
+    actions:
+      - email:
+          target: "recipient@example.com"

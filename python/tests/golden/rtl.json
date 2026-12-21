@@ -1,0 +1,519 @@
+[
+  {
+    "name": "plain_english",
+    "input": "Hello world",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "Hello world"
+    }
+  },
+  {
+    "name": "plain_hebrew",
+    "input": "שלום לכולם מה שלומכם",
+    "output": {
+      "direction": "rtl",
+      "first_paragraph_direction": "rtl",
+      "majority_rtl": true,
+      "ok": true,
+      "stripped": "שלום לכולם מה שלומכם"
+    }
+  },
+  {
+    "name": "bold_star",
+    "input": "this is *bold* text",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "this is *bold* text"
+    }
+  },
+  {
+    "name": "italic_underscore",
+    "input": "this is _italic_ text",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "this is _italic_ text"
+    }
+  },
+  {
+    "name": "strike_tilde",
+    "input": "this is ~struck~ text",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "this is ~struck~ text"
+    }
+  },
+  {
+    "name": "mixed_emphasis",
+    "input": "*bold* and _italic_ and **double** and __dunder__",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "*bold* and _italic_ and **double** and __dunder__"
+    }
+  },
+  {
+    "name": "link",
+    "input": "see [the site](https://example.com/a?b=1\u0026c=2) now",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "see the site now"
+    }
+  },
+  {
+    "name": "autolink",
+    "input": "go to \u003chttps://example.com\u003e please",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "go to  please"
+    }
+  },
+  {
+    "name": "bare_url",
+    "input": "visit https://example.com/path today",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "visit  today"
+    }
+  },
+  {
+    "name": "bullets",
+    "input": "- one\n- two\n- שלוש",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "- one\n- two\n- שלוש"
+    }
+  },
+  {
+    "name": "ordered",
+    "input": "1. first\n2. second",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "1. first\n2. second"
+    }
+  },
+  {
+    "name": "hebrew_bullets",
+    "input": "- אחד\n- שניים\n- three",
+    "output": {
+      "direction": "rtl",
+      "first_paragraph_direction": "rtl",
+      "majority_rtl": true,
+      "ok": true,
+      "stripped": "- אחד\n- שניים\n- three"
+    }
+  },
+  {
+    "name": "mixed_paragraphs",
+    "input": "Hello there\n\nשלום לכולם\n\nBack to English",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "Hello there\n\nשלום לכולם\n\nBack to English"
+    }
+  },
+  {
+    "name": "hebrew_with_english",
+    "input": "שלום עולם, אנחנו אומרים hello כאן.",
+    "output": {
+      "direction": "rtl",
+      "first_paragraph_direction": "rtl",
+      "majority_rtl": true,
+      "ok": true,
+      "stripped": "שלום עולם, אנחנו אומרים hello כאן."
+    }
+  },
+  {
+    "name": "english_with_hebrew",
+    "input": "Hello world, we say שלום here.",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "Hello world, we say שלום here."
+    }
+  },
+  {
+    "name": "hebrew_with_url",
+    "input": "כנסו לקישור הבא: https://www.google.com/search?q=a+very+long+url",
+    "output": {
+      "direction": "rtl",
+      "first_paragraph_direction": "rtl",
+      "majority_rtl": true,
+      "ok": true,
+      "stripped": "כנסו לקישור הבא: "
+    }
+  },
+  {
+    "name": "soft_break",
+    "input": "line one\nline two",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "line one\nline two"
+    }
+  },
+  {
+    "name": "hard_break",
+    "input": "line one  \nline two",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "line one  \nline two"
+    }
+  },
+  {
+    "name": "heading",
+    "input": "# Title\n\nbody",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "# Title\n\nbody"
+    }
+  },
+  {
+    "name": "hebrew_heading",
+    "input": "# כותרת\n\nbody",
+    "output": {
+      "direction": "rtl",
+      "first_paragraph_direction": "rtl",
+      "majority_rtl": true,
+      "ok": true,
+      "stripped": "# כותרת\n\nbody"
+    }
+  },
+  {
+    "name": "blockquote",
+    "input": "\u003e quoted text\n\nreply",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "\u003e quoted text\n\nreply"
+    }
+  },
+  {
+    "name": "hebrew_blockquote",
+    "input": "\u003e ציטוט\n\nreply",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "rtl",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "\u003e ציטוט\n\nreply"
+    }
+  },
+  {
+    "name": "html_escape",
+    "input": "a \u003c b \u0026\u0026 c \u003e d \"quoted\"",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "a \u003c b \u0026\u0026 c \u003e d \"quoted\""
+    }
+  },
+  {
+    "name": "code_span",
+    "input": "use `code` here",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "use `code` here"
+    }
+  },
+  {
+    "name": "fenced",
+    "input": "```\nx = 1\n```",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "```\nx = 1\n```"
+    }
+  },
+  {
+    "name": "digits_only",
+    "input": "12345 67890",
+    "output": {
+      "direction": "",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": false,
+      "stripped": "12345 67890"
+    }
+  },
+  {
+    "name": "emoji",
+    "input": "🎉 party time",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "🎉 party time"
+    }
+  },
+  {
+    "name": "loose_list",
+    "input": "- one\n\n- two\n\n- שלוש",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "- one\n\n- two\n\n- שלוש"
+    }
+  },
+  {
+    "name": "loose_hebrew_list",
+    "input": "- אחד\n\n- שניים",
+    "output": {
+      "direction": "rtl",
+      "first_paragraph_direction": "rtl",
+      "majority_rtl": true,
+      "ok": true,
+      "stripped": "- אחד\n\n- שניים"
+    }
+  },
+  {
+    "name": "nested_list",
+    "input": "- a\n  - b\n  - ג\n- c",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "- a\n  - b\n  - ג\n- c"
+    }
+  },
+  {
+    "name": "hebrew_quote_multi",
+    "input": "\u003e ציטוט ראשון\n\u003e\n\u003e ציטוט שני",
+    "output": {
+      "direction": "rtl",
+      "first_paragraph_direction": "rtl",
+      "majority_rtl": true,
+      "ok": true,
+      "stripped": "\u003e ציטוט ראשון\n\u003e\n\u003e ציטוט שני"
+    }
+  },
+  {
+    "name": "quote_with_list",
+    "input": "\u003e - אחד\n\u003e - two",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "\u003e - אחד\n\u003e - two"
+    }
+  },
+  {
+    "name": "indented_code",
+    "input": "    code block\n\ntext",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "    code block\n\ntext"
+    }
+  },
+  {
+    "name": "html_block",
+    "input": "\u003cdiv\u003eraw\u003c/div\u003e\n\ntext",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "\u003cdiv\u003eraw\u003c/div\u003e\n\ntext"
+    }
+  },
+  {
+    "name": "inline_html",
+    "input": "a \u003cb\u003ex\u003c/b\u003e c",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "a \u003cb\u003ex\u003c/b\u003e c"
+    }
+  },
+  {
+    "name": "image",
+    "input": "![alt](http://x/y.png)",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "!alt"
+    }
+  },
+  {
+    "name": "setext",
+    "input": "Title\n=====\n\nbody",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "Title\n=====\n\nbody"
+    }
+  },
+  {
+    "name": "thematic",
+    "input": "a\n\n---\n\nb",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "a\n\n---\n\nb"
+    }
+  },
+  {
+    "name": "entities",
+    "input": "\u0026amp; \u0026copy; \u0026#35;",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "\u0026amp; \u0026copy; \u0026#35;"
+    }
+  },
+  {
+    "name": "backslash_break",
+    "input": "line one\\\nline two",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "line one\\\nline two"
+    }
+  },
+  {
+    "name": "underscore_in_word",
+    "input": "snake_case_name and 2*3*4",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "snake_case_name and 2*3*4"
+    }
+  },
+  {
+    "name": "emphasis_code",
+    "input": "*`code`* and _`code`_",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "*`code`* and _`code`_"
+    }
+  },
+  {
+    "name": "nested_emphasis",
+    "input": "*bold _and italic_ text*",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "*bold _and italic_ text*"
+    }
+  },
+  {
+    "name": "hebrew_bold",
+    "input": "*שלום* עולם",
+    "output": {
+      "direction": "rtl",
+      "first_paragraph_direction": "rtl",
+      "majority_rtl": true,
+      "ok": true,
+      "stripped": "*שלום* עולם"
+    }
+  },
+  {
+    "name": "crlf",
+    "input": "line one\r\nline two\r\n\r\npara two",
+    "output": {
+      "direction": "ltr",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": true,
+      "stripped": "line one\r\nline two\r\n\r\npara two"
+    }
+  },
+  {
+    "name": "empty",
+    "input": "",
+    "output": {
+      "direction": "",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": false,
+      "stripped": ""
+    }
+  },
+  {
+    "name": "whitespace",
+    "input": "   \n\n  ",
+    "output": {
+      "direction": "",
+      "first_paragraph_direction": "ltr",
+      "majority_rtl": false,
+      "ok": false,
+      "stripped": "   \n\n  "
+    }
+  }
+]

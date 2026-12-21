@@ -1,0 +1,229 @@
+[
+  {
+    "name": "token_report_a",
+    "input": {
+      "task": "Antigravity",
+      "group": "Class 3B",
+      "output": {
+        "conversation_id": "conv-123",
+        "status": "SUCCESS",
+        "response": "",
+        "duration_seconds": 0,
+        "num_turns": 4,
+        "usage": {
+          "input_tokens": 12345,
+          "output_tokens": 678,
+          "thinking_tokens": 90,
+          "cache_read_tokens": 4000,
+          "total_tokens": 13113
+        }
+      },
+      "run_error": ""
+    },
+    "output": "🤖 [Class 3B]\ninput: 12345 || output: 678 (thinking: 90) || total turns: 4\nConversation: conv-123"
+  },
+  {
+    "name": "token_report_b",
+    "input": {
+      "task": "Subject",
+      "group": "כיתה",
+      "output": {
+        "conversation_id": "conv-123",
+        "status": "SUCCESS",
+        "response": "",
+        "duration_seconds": 0,
+        "num_turns": 4,
+        "usage": {
+          "input_tokens": 12345,
+          "output_tokens": 678,
+          "thinking_tokens": 90,
+          "cache_read_tokens": 4000,
+          "total_tokens": 13113
+        }
+      },
+      "run_error": ""
+    },
+    "output": "🤖 [כיתה || Subject]\ninput: 12345 || output: 678 (thinking: 90) || total turns: 4\nConversation: conv-123"
+  },
+  {
+    "name": "token_report_c",
+    "input": {
+      "task": "antigravity",
+      "group": "",
+      "output": {
+        "conversation_id": "conv-123",
+        "status": "SUCCESS",
+        "response": "",
+        "duration_seconds": 0,
+        "num_turns": 4,
+        "usage": {
+          "input_tokens": 12345,
+          "output_tokens": 678,
+          "thinking_tokens": 90,
+          "cache_read_tokens": 4000,
+          "total_tokens": 13113
+        }
+      },
+      "run_error": ""
+    },
+    "output": "🤖 [AGY Token Report]\ninput: 12345 || output: 678 (thinking: 90) || total turns: 4\nConversation: conv-123"
+  },
+  {
+    "name": "token_report_d",
+    "input": {
+      "task": "Task",
+      "group": "G",
+      "output": {
+        "conversation_id": "",
+        "status": "success",
+        "response": "",
+        "duration_seconds": 0,
+        "num_turns": 1,
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 5,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 0,
+          "total_tokens": 15
+        }
+      },
+      "run_error": ""
+    },
+    "output": "🤖 [G || Task]\ninput: 10 || output: 5"
+  },
+  {
+    "name": "token_report_e",
+    "input": {
+      "task": "Task",
+      "group": "G",
+      "output": {
+        "conversation_id": "c",
+        "status": "FAILED_TIMEOUT",
+        "response": "",
+        "duration_seconds": 0,
+        "num_turns": 0,
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 0,
+          "total_tokens": 0
+        }
+      },
+      "run_error": ""
+    },
+    "output": "🤖 [G || Task]\nStatus: FAILED_TIMEOUT\nConversation: c"
+  },
+  {
+    "name": "token_report_f",
+    "input": {
+      "task": "Task",
+      "group": "G",
+      "output": {
+        "conversation_id": "c",
+        "status": "SUCCESS",
+        "response": "",
+        "duration_seconds": 0,
+        "num_turns": 0,
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 0,
+          "total_tokens": 0
+        }
+      },
+      "run_error": "exit status 2"
+    },
+    "output": "🤖 [G || Task]\nStatus: FAILED (exit status 2)\nConversation: c"
+  },
+  {
+    "name": "token_report_g",
+    "input": {
+      "task": "Task",
+      "group": "G",
+      "output": null,
+      "run_error": "context deadline exceeded"
+    },
+    "output": "🤖 [G || Task]\nStatus: FAILED (context deadline exceeded)"
+  },
+  {
+    "name": "token_report_h",
+    "input": {
+      "task": "",
+      "group": "",
+      "output": null,
+      "run_error": ""
+    },
+    "output": "🤖 [AGY Token Report]"
+  },
+  {
+    "name": "token_report_i",
+    "input": {
+      "task": "Task",
+      "group": "G",
+      "output": {
+        "conversation_id": "",
+        "status": "",
+        "response": "",
+        "duration_seconds": 0,
+        "num_turns": 0,
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 0,
+          "total_tokens": 0
+        }
+      },
+      "run_error": ""
+    },
+    "output": "🤖 [G || Task]"
+  },
+  {
+    "name": "token_report_j",
+    "input": {
+      "task": "Task",
+      "group": "G",
+      "output": {
+        "conversation_id": "z",
+        "status": "",
+        "response": "",
+        "duration_seconds": 0,
+        "num_turns": 12,
+        "usage": {
+          "input_tokens": 1000000,
+          "output_tokens": 2000000,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 3000000,
+          "total_tokens": 6000000
+        }
+      },
+      "run_error": ""
+    },
+    "output": "🤖 [G || Task]\ninput: 1000000 || output: 2000000 || total turns: 12\nFlash cost estimate: $0.7312\nConversation: z"
+  },
+  {
+    "name": "token_report_k",
+    "input": {
+      "task": "Task",
+      "group": "G",
+      "output": {
+        "conversation_id": "",
+        "status": "",
+        "response": "",
+        "duration_seconds": 0,
+        "num_turns": 0,
+        "usage": {
+          "input_tokens": 1,
+          "output_tokens": 1,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 1,
+          "total_tokens": 3
+        }
+      },
+      "run_error": ""
+    },
+    "output": "🤖 [G || Task]\ninput: 1 || output: 1"
+  }
+]

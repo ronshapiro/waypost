@@ -1,0 +1,165 @@
+[
+  {
+    "name": "single_error",
+    "input": [
+      {
+        "timestamp": "2026-03-05T09:05:03+02:00",
+        "level": "ERROR",
+        "source": "Email",
+        "context": "Class 3B",
+        "message": "gog failed: exit status 1"
+      }
+    ],
+    "output": {
+      "email_body": "\u003cdiv style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #222; max-width: 800px;\"\u003e\u003ch2 style=\"color: #d32f2f; margin-bottom: 8px;\"\u003eWaypost Alerts\u003c/h2\u003e\u003cp style=\"color: #666; font-size: 14px; margin-top: 0;\"\u003eTotal events: 1\u003c/p\u003e\u003ctable style=\"width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px;\"\u003e\u003cthead\u003e\u003ctr style=\"background-color: #f5f5f5; text-align: left; border-bottom: 2px solid #ddd;\"\u003e\u003cth style=\"padding: 8px;\"\u003eTime\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eLevel\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eSource\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eContext\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eDetails\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr style=\"border-bottom: 1px solid #eee;\"\u003e\u003ctd style=\"padding: 8px; white-space: nowrap; vertical-align: top;\"\u003e2026-03-05 09:05:03\u003c/td\u003e\u003ctd style=\"padding: 8px; font-weight: bold; color: #d32f2f; vertical-align: top;\"\u003eERROR\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003eEmail\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003eClass 3B\u003c/td\u003e\u003ctd style=\"padding: 8px; word-break: break-word; vertical-align: top;\"\u003e\u003cpre style=\"margin: 0; font-family: monospace; white-space: pre-wrap;\"\u003egog failed: exit status 1\u003c/pre\u003e\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003c/div\u003e",
+      "email_subject": "[ALERT] Waypost: [ERROR] Email (Class 3B)",
+      "whatsapp": "⚠️ *Waypost Alert*\n\n• *[09:05:03 ERROR - Email]* (Class 3B)\ngog failed: exit status 1"
+    }
+  },
+  {
+    "name": "single_warning",
+    "input": [
+      {
+        "timestamp": "2026-03-05T09:05:03+02:00",
+        "level": "WARNING",
+        "source": "Antigravity",
+        "context": "כיתה ב",
+        "message": "agy timed out \u003c20m\u003e \u0026 more"
+      }
+    ],
+    "output": {
+      "email_body": "\u003cdiv style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #222; max-width: 800px;\"\u003e\u003ch2 style=\"color: #d32f2f; margin-bottom: 8px;\"\u003eWaypost Alerts\u003c/h2\u003e\u003cp style=\"color: #666; font-size: 14px; margin-top: 0;\"\u003eTotal events: 1\u003c/p\u003e\u003ctable style=\"width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px;\"\u003e\u003cthead\u003e\u003ctr style=\"background-color: #f5f5f5; text-align: left; border-bottom: 2px solid #ddd;\"\u003e\u003cth style=\"padding: 8px;\"\u003eTime\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eLevel\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eSource\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eContext\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eDetails\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr style=\"border-bottom: 1px solid #eee;\"\u003e\u003ctd style=\"padding: 8px; white-space: nowrap; vertical-align: top;\"\u003e2026-03-05 09:05:03\u003c/td\u003e\u003ctd style=\"padding: 8px; font-weight: bold; color: #f57c00; vertical-align: top;\"\u003eWARNING\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003eAntigravity\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003eכיתה ב\u003c/td\u003e\u003ctd style=\"padding: 8px; word-break: break-word; vertical-align: top;\"\u003e\u003cpre style=\"margin: 0; font-family: monospace; white-space: pre-wrap;\"\u003eagy timed out \u0026lt;20m\u0026gt; \u0026amp; more\u003c/pre\u003e\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003c/div\u003e",
+      "email_subject": "[ALERT] Waypost: [WARNING] Antigravity (כיתה ב)",
+      "whatsapp": "⚠️ *Waypost Alert*\n\n• *[09:05:03 WARNING - Antigravity]* (כיתה ב)\nagy timed out \u003c20m\u003e \u0026 more"
+    }
+  },
+  {
+    "name": "single_lowercase_level",
+    "input": [
+      {
+        "timestamp": "2026-03-05T09:05:03+02:00",
+        "level": "warning",
+        "source": "Homework",
+        "context": "",
+        "message": "  padded message \n"
+      }
+    ],
+    "output": {
+      "email_body": "\u003cdiv style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #222; max-width: 800px;\"\u003e\u003ch2 style=\"color: #d32f2f; margin-bottom: 8px;\"\u003eWaypost Alerts\u003c/h2\u003e\u003cp style=\"color: #666; font-size: 14px; margin-top: 0;\"\u003eTotal events: 1\u003c/p\u003e\u003ctable style=\"width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px;\"\u003e\u003cthead\u003e\u003ctr style=\"background-color: #f5f5f5; text-align: left; border-bottom: 2px solid #ddd;\"\u003e\u003cth style=\"padding: 8px;\"\u003eTime\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eLevel\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eSource\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eContext\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eDetails\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr style=\"border-bottom: 1px solid #eee;\"\u003e\u003ctd style=\"padding: 8px; white-space: nowrap; vertical-align: top;\"\u003e2026-03-05 09:05:03\u003c/td\u003e\u003ctd style=\"padding: 8px; font-weight: bold; color: #f57c00; vertical-align: top;\"\u003eWARNING\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003eHomework\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003e\u003c/td\u003e\u003ctd style=\"padding: 8px; word-break: break-word; vertical-align: top;\"\u003e\u003cpre style=\"margin: 0; font-family: monospace; white-space: pre-wrap;\"\u003e  padded message \n\u003c/pre\u003e\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003c/div\u003e",
+      "email_subject": "[ALERT] Waypost: [WARNING] Homework ()",
+      "whatsapp": "⚠️ *Waypost Alert*\n\n• *[09:05:03 WARNING - Homework]*\npadded message"
+    }
+  },
+  {
+    "name": "two_errors",
+    "input": [
+      {
+        "timestamp": "2026-03-05T09:05:03+02:00",
+        "level": "ERROR",
+        "source": "A",
+        "context": "c1",
+        "message": "m1"
+      },
+      {
+        "timestamp": "2026-03-05T09:06:04+02:00",
+        "level": "ERROR",
+        "source": "B",
+        "context": "c2",
+        "message": "m2"
+      }
+    ],
+    "output": {
+      "email_body": "\u003cdiv style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #222; max-width: 800px;\"\u003e\u003ch2 style=\"color: #d32f2f; margin-bottom: 8px;\"\u003eWaypost Alerts\u003c/h2\u003e\u003cp style=\"color: #666; font-size: 14px; margin-top: 0;\"\u003eTotal events: 2\u003c/p\u003e\u003ctable style=\"width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px;\"\u003e\u003cthead\u003e\u003ctr style=\"background-color: #f5f5f5; text-align: left; border-bottom: 2px solid #ddd;\"\u003e\u003cth style=\"padding: 8px;\"\u003eTime\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eLevel\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eSource\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eContext\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eDetails\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr style=\"border-bottom: 1px solid #eee;\"\u003e\u003ctd style=\"padding: 8px; white-space: nowrap; vertical-align: top;\"\u003e2026-03-05 09:05:03\u003c/td\u003e\u003ctd style=\"padding: 8px; font-weight: bold; color: #d32f2f; vertical-align: top;\"\u003eERROR\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003eA\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003ec1\u003c/td\u003e\u003ctd style=\"padding: 8px; word-break: break-word; vertical-align: top;\"\u003e\u003cpre style=\"margin: 0; font-family: monospace; white-space: pre-wrap;\"\u003em1\u003c/pre\u003e\u003c/td\u003e\u003c/tr\u003e\u003ctr style=\"border-bottom: 1px solid #eee;\"\u003e\u003ctd style=\"padding: 8px; white-space: nowrap; vertical-align: top;\"\u003e2026-03-05 09:06:04\u003c/td\u003e\u003ctd style=\"padding: 8px; font-weight: bold; color: #d32f2f; vertical-align: top;\"\u003eERROR\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003eB\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003ec2\u003c/td\u003e\u003ctd style=\"padding: 8px; word-break: break-word; vertical-align: top;\"\u003e\u003cpre style=\"margin: 0; font-family: monospace; white-space: pre-wrap;\"\u003em2\u003c/pre\u003e\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003c/div\u003e",
+      "email_subject": "[ALERT] Waypost: 2 error(s)",
+      "whatsapp": "⚠️ *Waypost Alerts* (2 events)\n\n• *[09:05:03 ERROR - A]* (c1)\nm1\n\n• *[09:06:04 ERROR - B]* (c2)\nm2"
+    }
+  },
+  {
+    "name": "two_warnings",
+    "input": [
+      {
+        "timestamp": "2026-03-05T09:05:03+02:00",
+        "level": "WARNING",
+        "source": "A",
+        "context": "c1",
+        "message": "m1"
+      },
+      {
+        "timestamp": "2026-03-05T21:06:04+02:00",
+        "level": "Warning",
+        "source": "B",
+        "context": "",
+        "message": "m2"
+      }
+    ],
+    "output": {
+      "email_body": "\u003cdiv style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #222; max-width: 800px;\"\u003e\u003ch2 style=\"color: #d32f2f; margin-bottom: 8px;\"\u003eWaypost Alerts\u003c/h2\u003e\u003cp style=\"color: #666; font-size: 14px; margin-top: 0;\"\u003eTotal events: 2\u003c/p\u003e\u003ctable style=\"width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px;\"\u003e\u003cthead\u003e\u003ctr style=\"background-color: #f5f5f5; text-align: left; border-bottom: 2px solid #ddd;\"\u003e\u003cth style=\"padding: 8px;\"\u003eTime\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eLevel\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eSource\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eContext\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eDetails\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr style=\"border-bottom: 1px solid #eee;\"\u003e\u003ctd style=\"padding: 8px; white-space: nowrap; vertical-align: top;\"\u003e2026-03-05 09:05:03\u003c/td\u003e\u003ctd style=\"padding: 8px; font-weight: bold; color: #f57c00; vertical-align: top;\"\u003eWARNING\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003eA\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003ec1\u003c/td\u003e\u003ctd style=\"padding: 8px; word-break: break-word; vertical-align: top;\"\u003e\u003cpre style=\"margin: 0; font-family: monospace; white-space: pre-wrap;\"\u003em1\u003c/pre\u003e\u003c/td\u003e\u003c/tr\u003e\u003ctr style=\"border-bottom: 1px solid #eee;\"\u003e\u003ctd style=\"padding: 8px; white-space: nowrap; vertical-align: top;\"\u003e2026-03-05 21:06:04\u003c/td\u003e\u003ctd style=\"padding: 8px; font-weight: bold; color: #f57c00; vertical-align: top;\"\u003eWARNING\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003eB\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003e\u003c/td\u003e\u003ctd style=\"padding: 8px; word-break: break-word; vertical-align: top;\"\u003e\u003cpre style=\"margin: 0; font-family: monospace; white-space: pre-wrap;\"\u003em2\u003c/pre\u003e\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003c/div\u003e",
+      "email_subject": "[ALERT] Waypost: 2 warning(s)",
+      "whatsapp": "⚠️ *Waypost Alerts* (2 events)\n\n• *[09:05:03 WARNING - A]* (c1)\nm1\n\n• *[21:06:04 WARNING - B]*\nm2"
+    }
+  },
+  {
+    "name": "mixed",
+    "input": [
+      {
+        "timestamp": "2026-03-05T09:05:03+02:00",
+        "level": "ERROR",
+        "source": "A",
+        "context": "c1",
+        "message": "m1"
+      },
+      {
+        "timestamp": "2026-03-05T09:06:04+02:00",
+        "level": "WARNING",
+        "source": "B",
+        "context": "c2",
+        "message": "m2"
+      },
+      {
+        "timestamp": "2026-03-05T09:07:05+02:00",
+        "level": "info",
+        "source": "C",
+        "context": "c3",
+        "message": "m3"
+      }
+    ],
+    "output": {
+      "email_body": "\u003cdiv style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #222; max-width: 800px;\"\u003e\u003ch2 style=\"color: #d32f2f; margin-bottom: 8px;\"\u003eWaypost Alerts\u003c/h2\u003e\u003cp style=\"color: #666; font-size: 14px; margin-top: 0;\"\u003eTotal events: 3\u003c/p\u003e\u003ctable style=\"width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px;\"\u003e\u003cthead\u003e\u003ctr style=\"background-color: #f5f5f5; text-align: left; border-bottom: 2px solid #ddd;\"\u003e\u003cth style=\"padding: 8px;\"\u003eTime\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eLevel\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eSource\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eContext\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eDetails\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr style=\"border-bottom: 1px solid #eee;\"\u003e\u003ctd style=\"padding: 8px; white-space: nowrap; vertical-align: top;\"\u003e2026-03-05 09:05:03\u003c/td\u003e\u003ctd style=\"padding: 8px; font-weight: bold; color: #d32f2f; vertical-align: top;\"\u003eERROR\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003eA\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003ec1\u003c/td\u003e\u003ctd style=\"padding: 8px; word-break: break-word; vertical-align: top;\"\u003e\u003cpre style=\"margin: 0; font-family: monospace; white-space: pre-wrap;\"\u003em1\u003c/pre\u003e\u003c/td\u003e\u003c/tr\u003e\u003ctr style=\"border-bottom: 1px solid #eee;\"\u003e\u003ctd style=\"padding: 8px; white-space: nowrap; vertical-align: top;\"\u003e2026-03-05 09:06:04\u003c/td\u003e\u003ctd style=\"padding: 8px; font-weight: bold; color: #f57c00; vertical-align: top;\"\u003eWARNING\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003eB\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003ec2\u003c/td\u003e\u003ctd style=\"padding: 8px; word-break: break-word; vertical-align: top;\"\u003e\u003cpre style=\"margin: 0; font-family: monospace; white-space: pre-wrap;\"\u003em2\u003c/pre\u003e\u003c/td\u003e\u003c/tr\u003e\u003ctr style=\"border-bottom: 1px solid #eee;\"\u003e\u003ctd style=\"padding: 8px; white-space: nowrap; vertical-align: top;\"\u003e2026-03-05 09:07:05\u003c/td\u003e\u003ctd style=\"padding: 8px; font-weight: bold; color: #d32f2f; vertical-align: top;\"\u003eINFO\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003eC\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003ec3\u003c/td\u003e\u003ctd style=\"padding: 8px; word-break: break-word; vertical-align: top;\"\u003e\u003cpre style=\"margin: 0; font-family: monospace; white-space: pre-wrap;\"\u003em3\u003c/pre\u003e\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003c/div\u003e",
+      "email_subject": "[ALERT] Waypost: 2 error(s), 1 warning(s)",
+      "whatsapp": "⚠️ *Waypost Alerts* (3 events)\n\n• *[09:05:03 ERROR - A]* (c1)\nm1\n\n• *[09:06:04 WARNING - B]* (c2)\nm2\n\n• *[09:07:05 INFO - C]* (c3)\nm3"
+    }
+  },
+  {
+    "name": "long_message",
+    "input": [
+      {
+        "timestamp": "2026-03-05T09:05:03+02:00",
+        "level": "ERROR",
+        "source": "X",
+        "context": "ctx",
+        "message": "אאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאא"
+      },
+      {
+        "timestamp": "2026-03-05T09:05:03+02:00",
+        "level": "ERROR",
+        "source": "X",
+        "context": "ctx",
+        "message": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ],
+    "output": {
+      "email_body": "\u003cdiv style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #222; max-width: 800px;\"\u003e\u003ch2 style=\"color: #d32f2f; margin-bottom: 8px;\"\u003eWaypost Alerts\u003c/h2\u003e\u003cp style=\"color: #666; font-size: 14px; margin-top: 0;\"\u003eTotal events: 2\u003c/p\u003e\u003ctable style=\"width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px;\"\u003e\u003cthead\u003e\u003ctr style=\"background-color: #f5f5f5; text-align: left; border-bottom: 2px solid #ddd;\"\u003e\u003cth style=\"padding: 8px;\"\u003eTime\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eLevel\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eSource\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eContext\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eDetails\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr style=\"border-bottom: 1px solid #eee;\"\u003e\u003ctd style=\"padding: 8px; white-space: nowrap; vertical-align: top;\"\u003e2026-03-05 09:05:03\u003c/td\u003e\u003ctd style=\"padding: 8px; font-weight: bold; color: #d32f2f; vertical-align: top;\"\u003eERROR\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003eX\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003ectx\u003c/td\u003e\u003ctd style=\"padding: 8px; word-break: break-word; vertical-align: top;\"\u003e\u003cpre style=\"margin: 0; font-family: monospace; white-space: pre-wrap;\"\u003eאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאא\u003c/pre\u003e\u003c/td\u003e\u003c/tr\u003e\u003ctr style=\"border-bottom: 1px solid #eee;\"\u003e\u003ctd style=\"padding: 8px; white-space: nowrap; vertical-align: top;\"\u003e2026-03-05 09:05:03\u003c/td\u003e\u003ctd style=\"padding: 8px; font-weight: bold; color: #d32f2f; vertical-align: top;\"\u003eERROR\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003eX\u003c/td\u003e\u003ctd style=\"padding: 8px; vertical-align: top;\"\u003ectx\u003c/td\u003e\u003ctd style=\"padding: 8px; word-break: break-word; vertical-align: top;\"\u003e\u003cpre style=\"margin: 0; font-family: monospace; white-space: pre-wrap;\"\u003ebbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\u003c/pre\u003e\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003c/div\u003e",
+      "email_subject": "[ALERT] Waypost: 2 error(s)",
+      "whatsapp": "⚠️ *Waypost Alerts* (2 events)\n\n• *[09:05:03 ERROR - X]* (ctx)\nאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאאא...\n\n• *[09:05:03 ERROR - X]* (ctx)\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "name": "empty_list",
+    "input": null,
+    "output": {
+      "email_body": "\u003cdiv style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #222; max-width: 800px;\"\u003e\u003ch2 style=\"color: #d32f2f; margin-bottom: 8px;\"\u003eWaypost Alerts\u003c/h2\u003e\u003cp style=\"color: #666; font-size: 14px; margin-top: 0;\"\u003eTotal events: 0\u003c/p\u003e\u003ctable style=\"width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px;\"\u003e\u003cthead\u003e\u003ctr style=\"background-color: #f5f5f5; text-align: left; border-bottom: 2px solid #ddd;\"\u003e\u003cth style=\"padding: 8px;\"\u003eTime\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eLevel\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eSource\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eContext\u003c/th\u003e\u003cth style=\"padding: 8px;\"\u003eDetails\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003c/tbody\u003e\u003c/table\u003e\u003c/div\u003e",
+      "email_subject": "[ALERT] Waypost: 0 error(s)",
+      "whatsapp": "⚠️ *Waypost Alerts* (0 events)\n\n"
+    }
+  }
+]

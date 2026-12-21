@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "gog": {
+      "source": "openclaw/gogcli",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/gog/SKILL.md",
+      "computedHash": "84c6e8cc6a295b0d25ac6a9bd5eddf95800d23a9ad1922c901e70c2dff12e657"
+    }
+  }
+}

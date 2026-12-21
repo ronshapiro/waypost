@@ -1,0 +1,841 @@
+{
+  "extension": [
+    {
+      "name": "a__",
+      "media_type": "",
+      "mime": "",
+      "file_name": "report.PDF",
+      "ext": ".pdf"
+    },
+    {
+      "name": "b__",
+      "media_type": "",
+      "mime": "",
+      "file_name": "archive.tar.gz",
+      "ext": ".gz"
+    },
+    {
+      "name": "c__",
+      "media_type": "",
+      "mime": "",
+      "file_name": "noext",
+      "ext": ".bin"
+    },
+    {
+      "name": "d__",
+      "media_type": "",
+      "mime": "",
+      "file_name": "trailing.",
+      "ext": ".bin"
+    },
+    {
+      "name": "e__",
+      "media_type": "",
+      "mime": "",
+      "file_name": "has space.ab c",
+      "ext": ".bin"
+    },
+    {
+      "name": "f__",
+      "media_type": "",
+      "mime": "",
+      "file_name": "toolongext.abcdefg",
+      "ext": ".bin"
+    },
+    {
+      "name": "g__",
+      "media_type": "",
+      "mime": "",
+      "file_name": "dir.x/y",
+      "ext": ".bin"
+    },
+    {
+      "name": "h_image_image/jpeg",
+      "media_type": "image",
+      "mime": "image/jpeg",
+      "file_name": "",
+      "ext": ".jpg"
+    },
+    {
+      "name": "i_image_image/png",
+      "media_type": "image",
+      "mime": "image/png",
+      "file_name": "",
+      "ext": ".png"
+    },
+    {
+      "name": "j_image_image/webp",
+      "media_type": "image",
+      "mime": "image/webp",
+      "file_name": "",
+      "ext": ".webp"
+    },
+    {
+      "name": "k_image_image/gif",
+      "media_type": "image",
+      "mime": "image/gif",
+      "file_name": "",
+      "ext": ".gif"
+    },
+    {
+      "name": "l_image_image/heic",
+      "media_type": "image",
+      "mime": "image/heic",
+      "file_name": "",
+      "ext": ".heic"
+    },
+    {
+      "name": "m_video_video/mp4",
+      "media_type": "video",
+      "mime": "video/mp4",
+      "file_name": "",
+      "ext": ".mp4"
+    },
+    {
+      "name": "n_video_video/3gpp",
+      "media_type": "video",
+      "mime": "video/3gpp",
+      "file_name": "",
+      "ext": ".3gp"
+    },
+    {
+      "name": "o_video_video/quicktime",
+      "media_type": "video",
+      "mime": "video/quicktime",
+      "file_name": "",
+      "ext": ".mov"
+    },
+    {
+      "name": "p_video_video/webm",
+      "media_type": "video",
+      "mime": "video/webm",
+      "file_name": "",
+      "ext": ".webm"
+    },
+    {
+      "name": "q_voice_audio/ogg; codecs=opus",
+      "media_type": "voice",
+      "mime": "audio/ogg; codecs=opus",
+      "file_name": "",
+      "ext": ".ogg"
+    },
+    {
+      "name": "r_audio_audio/mpeg",
+      "media_type": "audio",
+      "mime": "audio/mpeg",
+      "file_name": "",
+      "ext": ".mp3"
+    },
+    {
+      "name": "s_audio_audio/mp4",
+      "media_type": "audio",
+      "mime": "audio/mp4",
+      "file_name": "",
+      "ext": ".mp4"
+    },
+    {
+      "name": "t_audio_audio/aac",
+      "media_type": "audio",
+      "mime": "audio/aac",
+      "file_name": "",
+      "ext": ".m4a"
+    },
+    {
+      "name": "u_audio_audio/wav",
+      "media_type": "audio",
+      "mime": "audio/wav",
+      "file_name": "",
+      "ext": ".wav"
+    },
+    {
+      "name": "v_document_application/pdf",
+      "media_type": "document",
+      "mime": "application/pdf",
+      "file_name": "",
+      "ext": ".pdf"
+    },
+    {
+      "name": "w_document_application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "media_type": "document",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "file_name": "",
+      "ext": ".docx"
+    },
+    {
+      "name": "x_document_application/msword",
+      "media_type": "document",
+      "mime": "application/msword",
+      "file_name": "",
+      "ext": ".doc"
+    },
+    {
+      "name": "y_document_application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "media_type": "document",
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "file_name": "",
+      "ext": ".doc"
+    },
+    {
+      "name": "z_document_application/vnd.ms-excel",
+      "media_type": "document",
+      "mime": "application/vnd.ms-excel",
+      "file_name": "",
+      "ext": ".xls"
+    },
+    {
+      "name": "a_document_application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "media_type": "document",
+      "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "file_name": "",
+      "ext": ".doc"
+    },
+    {
+      "name": "b_document_application/vnd.ms-powerpoint",
+      "media_type": "document",
+      "mime": "application/vnd.ms-powerpoint",
+      "file_name": "",
+      "ext": ".ppt"
+    },
+    {
+      "name": "c_document_text/plain",
+      "media_type": "document",
+      "mime": "text/plain",
+      "file_name": "",
+      "ext": ".txt"
+    },
+    {
+      "name": "d_document_ IMAGE/JPEG ",
+      "media_type": "document",
+      "mime": " IMAGE/JPEG ",
+      "file_name": "",
+      "ext": ".jpg"
+    },
+    {
+      "name": "e_image_",
+      "media_type": "image",
+      "mime": "",
+      "file_name": "",
+      "ext": ".jpg"
+    },
+    {
+      "name": "f_video_",
+      "media_type": "video",
+      "mime": "",
+      "file_name": "",
+      "ext": ".mp4"
+    },
+    {
+      "name": "g_audio_",
+      "media_type": "audio",
+      "mime": "",
+      "file_name": "",
+      "ext": ".ogg"
+    },
+    {
+      "name": "h_voice_",
+      "media_type": "voice",
+      "mime": "",
+      "file_name": "",
+      "ext": ".ogg"
+    },
+    {
+      "name": "i_document_",
+      "media_type": "document",
+      "mime": "",
+      "file_name": "",
+      "ext": ".pdf"
+    },
+    {
+      "name": "j__",
+      "media_type": "",
+      "mime": "",
+      "file_name": "",
+      "ext": ".bin"
+    },
+    {
+      "name": "k_document_application/octet-stream",
+      "media_type": "document",
+      "mime": "application/octet-stream",
+      "file_name": "",
+      "ext": ".pdf"
+    }
+  ],
+  "extract": [
+    {
+      "name": "conversation",
+      "proto_hex": "0a0568656c6c6f",
+      "extracted": {
+        "file_name": "",
+        "has_media": false,
+        "media_kind": "",
+        "media_type": "",
+        "mime_type": "",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": "hello"
+      },
+      "summary": "hello"
+    },
+    {
+      "name": "hebrew_conversation",
+      "proto_hex": "0a11d7a9d79cd795d79d20d7a2d795d79cd79d",
+      "extracted": {
+        "file_name": "",
+        "has_media": false,
+        "media_kind": "",
+        "media_type": "",
+        "mime_type": "",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": "שלום עולם"
+      },
+      "summary": "שלום עולם"
+    },
+    {
+      "name": "extended_text",
+      "proto_hex": "32050a03657874",
+      "extracted": {
+        "file_name": "",
+        "has_media": false,
+        "media_kind": "",
+        "media_type": "",
+        "mime_type": "",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": "ext"
+      },
+      "summary": "ext"
+    },
+    {
+      "name": "extended_overrides_conversation",
+      "proto_hex": "0a016132030a0162",
+      "extracted": {
+        "file_name": "",
+        "has_media": false,
+        "media_kind": "",
+        "media_type": "",
+        "mime_type": "",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": "b"
+      },
+      "summary": "b"
+    },
+    {
+      "name": "empty",
+      "proto_hex": "",
+      "extracted": {
+        "file_name": "",
+        "has_media": false,
+        "media_kind": "",
+        "media_type": "",
+        "mime_type": "",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": ""
+      },
+      "summary": "[Media/Other Message]"
+    },
+    {
+      "name": "image_caption",
+      "proto_hex": "1a101209696d6167652f706e671a03706963",
+      "extracted": {
+        "file_name": "",
+        "has_media": true,
+        "media_kind": "imageMessage",
+        "media_type": "image",
+        "mime_type": "image/png",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": "pic"
+      },
+      "summary": "[Image: pic]"
+    },
+    {
+      "name": "image_no_mime",
+      "proto_hex": "1a00",
+      "extracted": {
+        "file_name": "",
+        "has_media": true,
+        "media_kind": "imageMessage",
+        "media_type": "image",
+        "mime_type": "image/jpeg",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": ""
+      },
+      "summary": "[Image]"
+    },
+    {
+      "name": "video_caption",
+      "proto_hex": "4a053a03766964",
+      "extracted": {
+        "file_name": "",
+        "has_media": true,
+        "media_kind": "videoMessage",
+        "media_type": "video",
+        "mime_type": "video/mp4",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": "vid"
+      },
+      "summary": "[Video: vid]"
+    },
+    {
+      "name": "ptv",
+      "proto_hex": "92040c120a766964656f2f33677070",
+      "extracted": {
+        "file_name": "",
+        "has_media": true,
+        "media_kind": "ptvMessage",
+        "media_type": "video",
+        "mime_type": "video/3gpp",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": ""
+      },
+      "summary": "[Video]"
+    },
+    {
+      "name": "video_and_ptv",
+      "proto_hex": "4a009204053a03707476",
+      "extracted": {
+        "file_name": "",
+        "has_media": true,
+        "media_kind": "videoMessage",
+        "media_type": "video",
+        "mime_type": "video/mp4",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": ""
+      },
+      "summary": "[Video]"
+    },
+    {
+      "name": "voice_note",
+      "proto_hex": "42023001",
+      "extracted": {
+        "file_name": "",
+        "has_media": true,
+        "media_kind": "audioMessage",
+        "media_type": "voice",
+        "mime_type": "audio/ogg",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": ""
+      },
+      "summary": "[Voice Message]"
+    },
+    {
+      "name": "audio",
+      "proto_hex": "420c120a617564696f2f6d706567",
+      "extracted": {
+        "file_name": "",
+        "has_media": true,
+        "media_kind": "audioMessage",
+        "media_type": "audio",
+        "mime_type": "audio/mpeg",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": ""
+      },
+      "summary": "[Audio Message]"
+    },
+    {
+      "name": "document_pdf",
+      "proto_hex": "3a1f120f6170706c69636174696f6e2f7064661a055469746c654205612e706466",
+      "extracted": {
+        "file_name": "a.pdf",
+        "has_media": true,
+        "media_kind": "documentMessage",
+        "media_type": "document",
+        "mime_type": "application/pdf",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": "Title"
+      },
+      "summary": "[Document (a.pdf): Title]"
+    },
+    {
+      "name": "document_caption",
+      "proto_hex": "3a141a055469746c654205612e706466a20103636170",
+      "extracted": {
+        "file_name": "a.pdf",
+        "has_media": true,
+        "media_kind": "documentMessage",
+        "media_type": "document",
+        "mime_type": "",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": "cap"
+      },
+      "summary": "[Document (a.pdf): cap]"
+    },
+    {
+      "name": "document_image_mime",
+      "proto_hex": "3a0c120a696d6167652f6a706567",
+      "extracted": {
+        "file_name": "",
+        "has_media": true,
+        "media_kind": "documentMessage",
+        "media_type": "image",
+        "mime_type": "image/jpeg",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": ""
+      },
+      "summary": "[Image]"
+    },
+    {
+      "name": "document_video_mime",
+      "proto_hex": "3a0b1209766964656f2f6d7034",
+      "extracted": {
+        "file_name": "",
+        "has_media": true,
+        "media_kind": "documentMessage",
+        "media_type": "video",
+        "mime_type": "video/mp4",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": ""
+      },
+      "summary": "[Video]"
+    },
+    {
+      "name": "document_audio_mime",
+      "proto_hex": "3a0b1209617564696f2f6f6767",
+      "extracted": {
+        "file_name": "",
+        "has_media": true,
+        "media_kind": "documentMessage",
+        "media_type": "audio",
+        "mime_type": "audio/ogg",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": ""
+      },
+      "summary": "[Audio Message]"
+    },
+    {
+      "name": "image_then_text_unchanged",
+      "proto_hex": "0a04626f64791a051a03636170",
+      "extracted": {
+        "file_name": "",
+        "has_media": true,
+        "media_kind": "imageMessage",
+        "media_type": "image",
+        "mime_type": "image/jpeg",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": "body"
+      },
+      "summary": "[Image: body]"
+    },
+    {
+      "name": "ephemeral",
+      "proto_hex": "c202090a070a0568656c6c6f",
+      "extracted": {
+        "file_name": "",
+        "has_media": false,
+        "media_kind": "",
+        "media_type": "",
+        "mime_type": "",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": "hello"
+      },
+      "summary": "hello"
+    },
+    {
+      "name": "view_once_v2_image",
+      "proto_hex": "ba030a0a081a061a046f6e6365",
+      "extracted": {
+        "file_name": "",
+        "has_media": true,
+        "media_kind": "imageMessage",
+        "media_type": "image",
+        "mime_type": "image/jpeg",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": "once"
+      },
+      "summary": "[Image: once]"
+    },
+    {
+      "name": "doc_with_caption_wrapper",
+      "proto_hex": "aa03160a143a124206772e646f6378a2010777726170706564",
+      "extracted": {
+        "file_name": "w.docx",
+        "has_media": true,
+        "media_kind": "documentMessage",
+        "media_type": "document",
+        "mime_type": "",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": "wrapped"
+      },
+      "summary": "[Document (w.docx): wrapped]"
+    },
+    {
+      "name": "edited",
+      "proto_hex": "d2030a0a080a06656469746564",
+      "extracted": {
+        "file_name": "",
+        "has_media": false,
+        "media_kind": "",
+        "media_type": "",
+        "mime_type": "",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": "edited"
+      },
+      "summary": "edited"
+    },
+    {
+      "name": "device_sent",
+      "proto_hex": "fa010912070a0568656c6c6f",
+      "extracted": {
+        "file_name": "",
+        "has_media": false,
+        "media_kind": "",
+        "media_type": "",
+        "mime_type": "",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": "hello"
+      },
+      "summary": "hello"
+    },
+    {
+      "name": "nested_wrappers",
+      "proto_hex": "c2020e0a0caa02090a070a0568656c6c6f",
+      "extracted": {
+        "file_name": "",
+        "has_media": false,
+        "media_kind": "",
+        "media_type": "",
+        "mime_type": "",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": "hello"
+      },
+      "summary": "hello"
+    },
+    {
+      "name": "group_mentioned",
+      "proto_hex": "f203090a070a0568656c6c6f",
+      "extracted": {
+        "file_name": "",
+        "has_media": false,
+        "media_kind": "",
+        "media_type": "",
+        "mime_type": "",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": "hello"
+      },
+      "summary": "hello"
+    },
+    {
+      "name": "template_hydrated_text",
+      "proto_hex": "ca010822063204746d706c",
+      "extracted": {
+        "file_name": "",
+        "has_media": false,
+        "media_kind": "",
+        "media_type": "",
+        "mime_type": "",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": "tmpl"
+      },
+      "summary": "tmpl"
+    },
+    {
+      "name": "template_image",
+      "proto_hex": "ca0110220e1a0c120a696d6167652f77656270",
+      "extracted": {
+        "file_name": "",
+        "has_media": true,
+        "media_kind": "imageMessage",
+        "media_type": "image",
+        "mime_type": "image/webp",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": ""
+      },
+      "summary": "[Image]"
+    },
+    {
+      "name": "template_document",
+      "proto_hex": "ca011c221a0a18120f6170706c69636174696f6e2f7064664205742e706466",
+      "extracted": {
+        "file_name": "t.pdf",
+        "has_media": true,
+        "media_kind": "documentMessage",
+        "media_type": "document",
+        "mime_type": "application/pdf",
+        "quoted_message_id": "",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": ""
+      },
+      "summary": "[Document: t.pdf]"
+    },
+    {
+      "name": "quote_reply_text",
+      "proto_hex": "323b0a057265706c798a01310a06414243313233121b39373235303132333435363740732e77686174736170702e6e65741a0a0a086f726967696e616c",
+      "extracted": {
+        "file_name": "",
+        "has_media": false,
+        "media_kind": "",
+        "media_type": "",
+        "mime_type": "",
+        "quoted_message_id": "ABC123",
+        "quoted_sender": "972501234567@s.whatsapp.net",
+        "quoted_text": "original",
+        "text": "reply"
+      },
+      "summary": "reply"
+    },
+    {
+      "name": "quote_extended",
+      "proto_hex": "32240a057265706c798a011a0a03494432120570406c69641a0c320a0a086f72696720657874",
+      "extracted": {
+        "file_name": "",
+        "has_media": false,
+        "media_kind": "",
+        "media_type": "",
+        "mime_type": "",
+        "quoted_message_id": "ID2",
+        "quoted_sender": "p@lid",
+        "quoted_text": "orig ext",
+        "text": "reply"
+      },
+      "summary": "reply"
+    },
+    {
+      "name": "quote_image_caption",
+      "proto_hex": "321e0a057265706c798a01140a0349443312001a0b1a091a07696d6720636170",
+      "extracted": {
+        "file_name": "",
+        "has_media": false,
+        "media_kind": "",
+        "media_type": "",
+        "mime_type": "",
+        "quoted_message_id": "ID3",
+        "quoted_sender": "",
+        "quoted_text": "img cap",
+        "text": "reply"
+      },
+      "summary": "reply"
+    },
+    {
+      "name": "quote_document_title",
+      "proto_hex": "32200a057265706c798a01160a0349443412001a0d3a0b1a09646f63207469746c65",
+      "extracted": {
+        "file_name": "",
+        "has_media": false,
+        "media_kind": "",
+        "media_type": "",
+        "mime_type": "",
+        "quoted_message_id": "ID4",
+        "quoted_sender": "",
+        "quoted_text": "doc title",
+        "text": "reply"
+      },
+      "summary": "reply"
+    },
+    {
+      "name": "quote_wrapped",
+      "proto_hex": "32230a057265706c798a01190a0349443512001a10c2020d0a0b4a093a0776696420636170",
+      "extracted": {
+        "file_name": "",
+        "has_media": false,
+        "media_kind": "",
+        "media_type": "",
+        "mime_type": "",
+        "quoted_message_id": "ID5",
+        "quoted_sender": "",
+        "quoted_text": "vid cap",
+        "text": "reply"
+      },
+      "summary": "reply"
+    },
+    {
+      "name": "quote_on_image",
+      "proto_hex": "1a131a01638a010d0a034944361201781a030a0171",
+      "extracted": {
+        "file_name": "",
+        "has_media": true,
+        "media_kind": "imageMessage",
+        "media_type": "image",
+        "mime_type": "image/jpeg",
+        "quoted_message_id": "ID6",
+        "quoted_sender": "x",
+        "quoted_text": "q",
+        "text": "c"
+      },
+      "summary": "[Image: c]"
+    },
+    {
+      "name": "quote_on_sticker",
+      "proto_hex": "d201108a010d0a034944371201781a030a0171",
+      "extracted": {
+        "file_name": "",
+        "has_media": false,
+        "media_kind": "",
+        "media_type": "",
+        "mime_type": "",
+        "quoted_message_id": "ID7",
+        "quoted_sender": "x",
+        "quoted_text": "q",
+        "text": ""
+      },
+      "summary": "[Media/Other Message]"
+    },
+    {
+      "name": "quote_id_only",
+      "proto_hex": "320d0a01728a01070a034944381200",
+      "extracted": {
+        "file_name": "",
+        "has_media": false,
+        "media_kind": "",
+        "media_type": "",
+        "mime_type": "",
+        "quoted_message_id": "ID8",
+        "quoted_sender": "",
+        "quoted_text": "",
+        "text": "r"
+      },
+      "summary": "r"
+    }
+  ]
+}

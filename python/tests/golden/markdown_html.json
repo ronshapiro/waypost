@@ -1,0 +1,432 @@
+[
+  {
+    "name": "plain_english",
+    "input": {
+      "sender_name": "Alice",
+      "text": "Hello world"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003eHello world\u003c/p\u003e\n"
+  },
+  {
+    "name": "plain_hebrew",
+    "input": {
+      "sender_name": "Alice",
+      "text": "שלום לכולם מה שלומכם"
+    },
+    "output": "\u003cdiv dir=\"rtl\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp dir=\"rtl\"\u003eשלום לכולם מה שלומכם\u003c/p\u003e\n"
+  },
+  {
+    "name": "bold_star",
+    "input": {
+      "sender_name": "Alice",
+      "text": "this is *bold* text"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003ethis is \u003cstrong\u003ebold\u003c/strong\u003e text\u003c/p\u003e\n"
+  },
+  {
+    "name": "italic_underscore",
+    "input": {
+      "sender_name": "Alice",
+      "text": "this is _italic_ text"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003ethis is \u003cem\u003eitalic\u003c/em\u003e text\u003c/p\u003e\n"
+  },
+  {
+    "name": "strike_tilde",
+    "input": {
+      "sender_name": "Alice",
+      "text": "this is ~struck~ text"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003ethis is ~struck~ text\u003c/p\u003e\n"
+  },
+  {
+    "name": "mixed_emphasis",
+    "input": {
+      "sender_name": "Alice",
+      "text": "*bold* and _italic_ and **double** and __dunder__"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003e\u003cstrong\u003ebold\u003c/strong\u003e and \u003cem\u003eitalic\u003c/em\u003e and \u003cstrong\u003edouble\u003c/strong\u003e and \u003cem\u003edunder\u003c/em\u003e\u003c/p\u003e\n"
+  },
+  {
+    "name": "link",
+    "input": {
+      "sender_name": "Alice",
+      "text": "see [the site](https://example.com/a?b=1\u0026c=2) now"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003esee \u003ca href=\"https://example.com/a?b=1\u0026amp;c=2\"\u003ethe site\u003c/a\u003e now\u003c/p\u003e\n"
+  },
+  {
+    "name": "autolink",
+    "input": {
+      "sender_name": "Alice",
+      "text": "go to \u003chttps://example.com\u003e please"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003ego to \u003ca href=\"https://example.com\"\u003ehttps://example.com\u003c/a\u003e please\u003c/p\u003e\n"
+  },
+  {
+    "name": "bare_url",
+    "input": {
+      "sender_name": "Alice",
+      "text": "visit https://example.com/path today"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003evisit https://example.com/path today\u003c/p\u003e\n"
+  },
+  {
+    "name": "bullets",
+    "input": {
+      "sender_name": "Alice",
+      "text": "- one\n- two\n- שלוש"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cul\u003e\n\u003cli\u003eone\u003c/li\u003e\n\u003cli\u003etwo\u003c/li\u003e\n\u003cli dir=\"rtl\"\u003eשלוש\u003c/li\u003e\n\u003c/ul\u003e\n"
+  },
+  {
+    "name": "ordered",
+    "input": {
+      "sender_name": "Alice",
+      "text": "1. first\n2. second"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003col\u003e\n\u003cli\u003efirst\u003c/li\u003e\n\u003cli\u003esecond\u003c/li\u003e\n\u003c/ol\u003e\n"
+  },
+  {
+    "name": "hebrew_bullets",
+    "input": {
+      "sender_name": "Alice",
+      "text": "- אחד\n- שניים\n- three"
+    },
+    "output": "\u003cdiv dir=\"rtl\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cul\u003e\n\u003cli dir=\"rtl\"\u003eאחד\u003c/li\u003e\n\u003cli dir=\"rtl\"\u003eשניים\u003c/li\u003e\n\u003cli\u003ethree\u003c/li\u003e\n\u003c/ul\u003e\n"
+  },
+  {
+    "name": "mixed_paragraphs",
+    "input": {
+      "sender_name": "Alice",
+      "text": "Hello there\n\nשלום לכולם\n\nBack to English"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003eHello there\u003c/p\u003e\n\u003cp dir=\"rtl\"\u003eשלום לכולם\u003c/p\u003e\n\u003cp\u003eBack to English\u003c/p\u003e\n"
+  },
+  {
+    "name": "hebrew_with_english",
+    "input": {
+      "sender_name": "Alice",
+      "text": "שלום עולם, אנחנו אומרים hello כאן."
+    },
+    "output": "\u003cdiv dir=\"rtl\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp dir=\"rtl\"\u003eשלום עולם, אנחנו אומרים hello כאן.\u003c/p\u003e\n"
+  },
+  {
+    "name": "english_with_hebrew",
+    "input": {
+      "sender_name": "Alice",
+      "text": "Hello world, we say שלום here."
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003eHello world, we say שלום here.\u003c/p\u003e\n"
+  },
+  {
+    "name": "hebrew_with_url",
+    "input": {
+      "sender_name": "Alice",
+      "text": "כנסו לקישור הבא: https://www.google.com/search?q=a+very+long+url"
+    },
+    "output": "\u003cdiv dir=\"rtl\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp dir=\"rtl\"\u003eכנסו לקישור הבא: https://www.google.com/search?q=a+very+long+url\u003c/p\u003e\n"
+  },
+  {
+    "name": "soft_break",
+    "input": {
+      "sender_name": "Alice",
+      "text": "line one\nline two"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003eline one\nline two\u003c/p\u003e\n"
+  },
+  {
+    "name": "hard_break",
+    "input": {
+      "sender_name": "Alice",
+      "text": "line one  \nline two"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003eline one\u003cbr\u003e\nline two\u003c/p\u003e\n"
+  },
+  {
+    "name": "heading",
+    "input": {
+      "sender_name": "Alice",
+      "text": "# Title\n\nbody"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003ch1\u003eTitle\u003c/h1\u003e\n\u003cp\u003ebody\u003c/p\u003e\n"
+  },
+  {
+    "name": "hebrew_heading",
+    "input": {
+      "sender_name": "Alice",
+      "text": "# כותרת\n\nbody"
+    },
+    "output": "\u003cdiv dir=\"rtl\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003ch1 dir=\"rtl\"\u003eכותרת\u003c/h1\u003e\n\u003cp\u003ebody\u003c/p\u003e\n"
+  },
+  {
+    "name": "blockquote",
+    "input": {
+      "sender_name": "Alice",
+      "text": "\u003e quoted text\n\nreply"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cblockquote\u003e\n\u003cp\u003equoted text\u003c/p\u003e\n\u003c/blockquote\u003e\n\u003cp\u003ereply\u003c/p\u003e\n"
+  },
+  {
+    "name": "hebrew_blockquote",
+    "input": {
+      "sender_name": "Alice",
+      "text": "\u003e ציטוט\n\nreply"
+    },
+    "output": "\u003cdiv dir=\"rtl\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cblockquote dir=\"rtl\"\u003e\u003cp dir=\"rtl\"\u003eציטוט\u003c/p\u003e\n\u003c/blockquote\u003e\n\u003cp\u003ereply\u003c/p\u003e\n"
+  },
+  {
+    "name": "html_escape",
+    "input": {
+      "sender_name": "Alice",
+      "text": "a \u003c b \u0026\u0026 c \u003e d \"quoted\""
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003ea \u0026lt; b \u0026amp;\u0026amp; c \u0026gt; d \u0026quot;quoted\u0026quot;\u003c/p\u003e\n"
+  },
+  {
+    "name": "code_span",
+    "input": {
+      "sender_name": "Alice",
+      "text": "use `code` here"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003euse \u003ccode\u003ecode\u003c/code\u003e here\u003c/p\u003e\n"
+  },
+  {
+    "name": "fenced",
+    "input": {
+      "sender_name": "Alice",
+      "text": "```\nx = 1\n```"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cpre\u003e\u003ccode\u003ex = 1\n\u003c/code\u003e\u003c/pre\u003e\n"
+  },
+  {
+    "name": "digits_only",
+    "input": {
+      "sender_name": "Alice",
+      "text": "12345 67890"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003e12345 67890\u003c/p\u003e\n"
+  },
+  {
+    "name": "emoji",
+    "input": {
+      "sender_name": "Alice",
+      "text": "🎉 party time"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003e🎉 party time\u003c/p\u003e\n"
+  },
+  {
+    "name": "loose_list",
+    "input": {
+      "sender_name": "Alice",
+      "text": "- one\n\n- two\n\n- שלוש"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cul\u003e\n\u003cli\u003e\n\u003cp\u003eone\u003c/p\u003e\n\u003c/li\u003e\n\u003cli\u003e\n\u003cp\u003etwo\u003c/p\u003e\n\u003c/li\u003e\n\u003cli dir=\"rtl\"\u003e\n\u003cp dir=\"rtl\"\u003eשלוש\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ul\u003e\n"
+  },
+  {
+    "name": "loose_hebrew_list",
+    "input": {
+      "sender_name": "Alice",
+      "text": "- אחד\n\n- שניים"
+    },
+    "output": "\u003cdiv dir=\"rtl\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cul\u003e\n\u003cli dir=\"rtl\"\u003e\n\u003cp dir=\"rtl\"\u003eאחד\u003c/p\u003e\n\u003c/li\u003e\n\u003cli dir=\"rtl\"\u003e\n\u003cp dir=\"rtl\"\u003eשניים\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ul\u003e\n"
+  },
+  {
+    "name": "nested_list",
+    "input": {
+      "sender_name": "Alice",
+      "text": "- a\n  - b\n  - ג\n- c"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cul\u003e\n\u003cli\u003ea\n\u003cul\u003e\n\u003cli\u003eb\u003c/li\u003e\n\u003cli dir=\"rtl\"\u003eג\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003ec\u003c/li\u003e\n\u003c/ul\u003e\n"
+  },
+  {
+    "name": "hebrew_quote_multi",
+    "input": {
+      "sender_name": "Alice",
+      "text": "\u003e ציטוט ראשון\n\u003e\n\u003e ציטוט שני"
+    },
+    "output": "\u003cdiv dir=\"rtl\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cblockquote dir=\"rtl\"\u003e\u003cp dir=\"rtl\"\u003eציטוט ראשון\u003c/p\u003e\n\u003cp dir=\"rtl\"\u003eציטוט שני\u003c/p\u003e\n\u003c/blockquote\u003e\n"
+  },
+  {
+    "name": "quote_with_list",
+    "input": {
+      "sender_name": "Alice",
+      "text": "\u003e - אחד\n\u003e - two"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cblockquote\u003e\n\u003cul\u003e\n\u003cli dir=\"rtl\"\u003eאחד\u003c/li\u003e\n\u003cli\u003etwo\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/blockquote\u003e\n"
+  },
+  {
+    "name": "indented_code",
+    "input": {
+      "sender_name": "Alice",
+      "text": "    code block\n\ntext"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cpre\u003e\u003ccode\u003ecode block\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003etext\u003c/p\u003e\n"
+  },
+  {
+    "name": "html_block",
+    "input": {
+      "sender_name": "Alice",
+      "text": "\u003cdiv\u003eraw\u003c/div\u003e\n\ntext"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003c!-- raw HTML omitted --\u003e\n\u003cp\u003etext\u003c/p\u003e\n"
+  },
+  {
+    "name": "inline_html",
+    "input": {
+      "sender_name": "Alice",
+      "text": "a \u003cb\u003ex\u003c/b\u003e c"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003ea \u003c!-- raw HTML omitted --\u003ex\u003c!-- raw HTML omitted --\u003e c\u003c/p\u003e\n"
+  },
+  {
+    "name": "image",
+    "input": {
+      "sender_name": "Alice",
+      "text": "![alt](http://x/y.png)"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003e\u003cimg src=\"http://x/y.png\" alt=\"alt\"\u003e\u003c/p\u003e\n"
+  },
+  {
+    "name": "setext",
+    "input": {
+      "sender_name": "Alice",
+      "text": "Title\n=====\n\nbody"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003ch1\u003eTitle\u003c/h1\u003e\n\u003cp\u003ebody\u003c/p\u003e\n"
+  },
+  {
+    "name": "thematic",
+    "input": {
+      "sender_name": "Alice",
+      "text": "a\n\n---\n\nb"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003ea\u003c/p\u003e\n\u003chr\u003e\n\u003cp\u003eb\u003c/p\u003e\n"
+  },
+  {
+    "name": "entities",
+    "input": {
+      "sender_name": "Alice",
+      "text": "\u0026amp; \u0026copy; \u0026#35;"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003e\u0026amp; © #\u003c/p\u003e\n"
+  },
+  {
+    "name": "backslash_break",
+    "input": {
+      "sender_name": "Alice",
+      "text": "line one\\\nline two"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003eline one\u003cbr\u003e\nline two\u003c/p\u003e\n"
+  },
+  {
+    "name": "underscore_in_word",
+    "input": {
+      "sender_name": "Alice",
+      "text": "snake_case_name and 2*3*4"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003esnake_case_name and 2\u003cstrong\u003e3\u003c/strong\u003e4\u003c/p\u003e\n"
+  },
+  {
+    "name": "emphasis_code",
+    "input": {
+      "sender_name": "Alice",
+      "text": "*`code`* and _`code`_"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003e\u003cstrong\u003e\u003ccode\u003ecode\u003c/code\u003e\u003c/strong\u003e and \u003cstrong\u003e\u003ccode\u003ecode\u003c/code\u003e\u003c/strong\u003e\u003c/p\u003e\n"
+  },
+  {
+    "name": "nested_emphasis",
+    "input": {
+      "sender_name": "Alice",
+      "text": "*bold _and italic_ text*"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003e\u003cstrong\u003ebold \u003cem\u003eand italic\u003c/em\u003e text\u003c/strong\u003e\u003c/p\u003e\n"
+  },
+  {
+    "name": "hebrew_bold",
+    "input": {
+      "sender_name": "Alice",
+      "text": "*שלום* עולם"
+    },
+    "output": "\u003cdiv dir=\"rtl\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp dir=\"rtl\"\u003e\u003cstrong\u003eשלום\u003c/strong\u003e עולם\u003c/p\u003e\n"
+  },
+  {
+    "name": "crlf",
+    "input": {
+      "sender_name": "Alice",
+      "text": "line one\r\nline two\r\n\r\npara two"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003eline one\nline two\u003c/p\u003e\n\u003cp\u003epara two\u003c/p\u003e\n"
+  },
+  {
+    "name": "empty",
+    "input": {
+      "sender_name": "Alice",
+      "text": ""
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e"
+  },
+  {
+    "name": "whitespace",
+    "input": {
+      "sender_name": "Alice",
+      "text": "   \n\n  "
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e"
+  },
+  {
+    "name": "sender_Alice_",
+    "input": {
+      "sender_name": "Alice",
+      "sender_phone": "",
+      "text": "hi *there*"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003ehi \u003cstrong\u003ethere\u003c/strong\u003e\u003c/p\u003e\n"
+  },
+  {
+    "name": "sender__",
+    "input": {
+      "sender_name": "",
+      "sender_phone": "",
+      "text": "hi *there*"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eUnknown\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003ehi \u003cstrong\u003ethere\u003c/strong\u003e\u003c/p\u003e\n"
+  },
+  {
+    "name": "sender_Alice_972501234567",
+    "input": {
+      "sender_name": "Alice",
+      "sender_phone": "972501234567",
+      "text": "hi *there*"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003ca href=\"https://wa.me/+972501234567\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/a\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003ehi \u003cstrong\u003ethere\u003c/strong\u003e\u003c/p\u003e\n"
+  },
+  {
+    "name": "sender_+972 50-123-4567_",
+    "input": {
+      "sender_name": "+972 50-123-4567",
+      "sender_phone": "",
+      "text": "hi *there*"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003ca href=\"https://wa.me/+972501234567\"\u003e\u003cb\u003e+972 50-123-4567\u003c/b\u003e\u003c/a\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003ehi \u003cstrong\u003ethere\u003c/strong\u003e\u003c/p\u003e\n"
+  },
+  {
+    "name": "sender_אבי \u003cb\u003e_12345",
+    "input": {
+      "sender_name": "אבי \u003cb\u003e",
+      "sender_phone": "12345",
+      "text": "hi *there*"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eאבי \u0026lt;b\u0026gt;\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003ehi \u003cstrong\u003ethere\u003c/strong\u003e\u003c/p\u003e\n"
+  },
+  {
+    "name": "sender_O'Brien \"Bob\" \u0026 co_",
+    "input": {
+      "sender_name": "O'Brien \"Bob\" \u0026 co",
+      "sender_phone": "",
+      "text": "hi *there*"
+    },
+    "output": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eO\u0026#39;Brien \u0026#34;Bob\u0026#34; \u0026amp; co\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003ehi \u003cstrong\u003ethere\u003c/strong\u003e\u003c/p\u003e\n"
+  }
+]

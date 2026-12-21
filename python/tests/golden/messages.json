@@ -1,0 +1,1058 @@
+[
+  {
+    "name": "single_text",
+    "input": [
+      {
+        "id": "1",
+        "sender_jid": "972501234567@s.whatsapp.net",
+        "sender_name": "Alice",
+        "sender_phone": "972501234567",
+        "timestamp": "2026-03-05T16:30:00Z",
+        "text": "Math homework page 12 exercises 1-5 due tomorrow.",
+        "media_path": "",
+        "media_type": "",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nSender: Alice (+972501234567)\nMessage Text:\n\"\"\"\nMath homework page 12 exercises 1-5 due tomorrow.\n\"\"\"",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Alice (2026-03-05 18:30:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003eMath homework page 12 exercises 1-5 due tomorrow.\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Alice (2026-03-05 18:30:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003eMath homework page 12 exercises 1-5 due tomorrow.\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": null,
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003ca href=\"https://wa.me/+972501234567\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/a\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003eMath homework page 12 exercises 1-5 due tomorrow.\u003c/p\u003e\n",
+      "combined_text": "Math homework page 12 exercises 1-5 due tomorrow.",
+      "per_message": [
+        {
+          "display_body_text": "Math homework page 12 exercises 1-5 due tomorrow.",
+          "phone_digits": "972501234567",
+          "sender_display": "Alice",
+          "sender_with_contact_info": "Alice (+972501234567)"
+        }
+      ],
+      "primary_id": "1",
+      "subject_prompt_body": "Sender: Alice (+972501234567)\nMessage Text:\n\"\"\"\nMath homework page 12 exercises 1-5 due tomorrow.\n\"\"\""
+    }
+  },
+  {
+    "name": "single_hebrew",
+    "input": [
+      {
+        "id": "2",
+        "sender_jid": "972501234567@s.whatsapp.net",
+        "sender_name": "אמא של דני",
+        "sender_phone": "",
+        "timestamp": "2026-03-05T16:30:00Z",
+        "text": "שלום! שיעורי בית בחשבון עמוד 12. מחר יש טיול.",
+        "media_path": "",
+        "media_type": "",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nSender: אמא של דני (972501234567@s.whatsapp.net)\nMessage Text:\n\"\"\"\nשלום! שיעורי בית בחשבון עמוד 12. מחר יש טיול.\n\"\"\"",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: אמא של דני (2026-03-05 18:30:00 IST)\u003c/div\u003e\n  \u003cdiv dir=\"rtl\" style=\"white-space: pre-wrap; margin-top: 4px;\"\u003eשלום! שיעורי בית בחשבון עמוד 12. מחר יש טיול.\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: אמא של דני (2026-03-05 18:30:00 IST)\u003c/div\u003e\n  \u003cdiv dir=\"rtl\" style=\"white-space: pre-wrap; margin-top: 4px;\"\u003eשלום! שיעורי בית בחשבון עמוד 12. מחר יש טיול.\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": null,
+      "bundle_html": "\u003cdiv dir=\"rtl\" style=\"font-size: 18px;\"\u003e\u003ca href=\"https://wa.me/+972501234567\"\u003e\u003cb\u003eאמא של דני\u003c/b\u003e\u003c/a\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp dir=\"rtl\"\u003eשלום! שיעורי בית בחשבון עמוד 12. מחר יש טיול.\u003c/p\u003e\n",
+      "combined_text": "שלום! שיעורי בית בחשבון עמוד 12. מחר יש טיול.",
+      "per_message": [
+        {
+          "display_body_text": "שלום! שיעורי בית בחשבון עמוד 12. מחר יש טיול.",
+          "phone_digits": "972501234567",
+          "sender_display": "אמא של דני",
+          "sender_with_contact_info": "אמא של דני (972501234567@s.whatsapp.net)"
+        }
+      ],
+      "primary_id": "2",
+      "subject_prompt_body": "Sender: אמא של דני (972501234567@s.whatsapp.net)\nMessage Text:\n\"\"\"\nשלום! שיעורי בית בחשבון עמוד 12. מחר יש טיול.\n\"\"\""
+    }
+  },
+  {
+    "name": "single_no_name_phone",
+    "input": [
+      {
+        "id": "3",
+        "sender_jid": "972501234567@s.whatsapp.net",
+        "sender_name": "",
+        "sender_phone": "972501234567",
+        "timestamp": "2026-03-05T16:30:00Z",
+        "text": "hello *world*",
+        "media_path": "",
+        "media_type": "",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nSender: +972501234567\nMessage Text:\n\"\"\"\nhello *world*\n\"\"\"",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: +972501234567 (2026-03-05 18:30:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003ehello *world*\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: +972501234567 (2026-03-05 18:30:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003ehello *world*\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": null,
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003ca href=\"https://wa.me/+972501234567\"\u003e\u003cb\u003e+972501234567\u003c/b\u003e\u003c/a\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003ehello \u003cstrong\u003eworld\u003c/strong\u003e\u003c/p\u003e\n",
+      "combined_text": "hello *world*",
+      "per_message": [
+        {
+          "display_body_text": "hello *world*",
+          "phone_digits": "972501234567",
+          "sender_display": "+972501234567",
+          "sender_with_contact_info": "+972501234567"
+        }
+      ],
+      "primary_id": "3",
+      "subject_prompt_body": "Sender: +972501234567\nMessage Text:\n\"\"\"\nhello *world*\n\"\"\""
+    }
+  },
+  {
+    "name": "single_lid_no_phone",
+    "input": [
+      {
+        "id": "4",
+        "sender_jid": "99887766@lid",
+        "sender_name": "",
+        "sender_phone": "",
+        "timestamp": "2026-03-05T16:30:00Z",
+        "text": "from a hidden user",
+        "media_path": "",
+        "media_type": "",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nSender: 99887766@lid\nMessage Text:\n\"\"\"\nfrom a hidden user\n\"\"\"",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: 99887766 (2026-03-05 18:30:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003efrom a hidden user\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: 99887766 (2026-03-05 18:30:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003efrom a hidden user\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": null,
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003e99887766\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003efrom a hidden user\u003c/p\u003e\n",
+      "combined_text": "from a hidden user",
+      "per_message": [
+        {
+          "display_body_text": "from a hidden user",
+          "phone_digits": "",
+          "sender_display": "99887766",
+          "sender_with_contact_info": "99887766@lid"
+        }
+      ],
+      "primary_id": "4",
+      "subject_prompt_body": "Sender: 99887766@lid\nMessage Text:\n\"\"\"\nfrom a hidden user\n\"\"\""
+    }
+  },
+  {
+    "name": "single_jid_only",
+    "input": [
+      {
+        "id": "5",
+        "sender_jid": "972509999999@s.whatsapp.net",
+        "sender_name": "",
+        "sender_phone": "",
+        "timestamp": "2026-03-05T16:30:00Z",
+        "text": "who am I",
+        "media_path": "",
+        "media_type": "",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nSender: 972509999999@s.whatsapp.net\nMessage Text:\n\"\"\"\nwho am I\n\"\"\"",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: 972509999999 (2026-03-05 18:30:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003ewho am I\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: 972509999999 (2026-03-05 18:30:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003ewho am I\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": null,
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003ca href=\"https://wa.me/+972509999999\"\u003e\u003cb\u003e972509999999\u003c/b\u003e\u003c/a\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003ewho am I\u003c/p\u003e\n",
+      "combined_text": "who am I",
+      "per_message": [
+        {
+          "display_body_text": "who am I",
+          "phone_digits": "972509999999",
+          "sender_display": "972509999999",
+          "sender_with_contact_info": "972509999999@s.whatsapp.net"
+        }
+      ],
+      "primary_id": "5",
+      "subject_prompt_body": "Sender: 972509999999@s.whatsapp.net\nMessage Text:\n\"\"\"\nwho am I\n\"\"\""
+    }
+  },
+  {
+    "name": "single_nobody",
+    "input": [
+      {
+        "id": "6",
+        "sender_jid": "",
+        "sender_name": "",
+        "sender_phone": "",
+        "timestamp": "2026-03-05T16:30:00Z",
+        "text": "anonymous",
+        "media_path": "",
+        "media_type": "",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nSender: Unknown\nMessage Text:\n\"\"\"\nanonymous\n\"\"\"",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Unknown (2026-03-05 18:30:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003eanonymous\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Unknown (2026-03-05 18:30:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003eanonymous\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": null,
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eUnknown\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003eanonymous\u003c/p\u003e\n",
+      "combined_text": "anonymous",
+      "per_message": [
+        {
+          "display_body_text": "anonymous",
+          "phone_digits": "",
+          "sender_display": "Unknown",
+          "sender_with_contact_info": "Unknown"
+        }
+      ],
+      "primary_id": "6",
+      "subject_prompt_body": "Sender: Unknown\nMessage Text:\n\"\"\"\nanonymous\n\"\"\""
+    }
+  },
+  {
+    "name": "single_image_embedded_with_caption",
+    "input": [
+      {
+        "id": "7",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "Bob",
+        "sender_phone": "",
+        "timestamp": "2026-07-01T08:00:00Z",
+        "text": "see photo",
+        "media_path": "python/tests/golden/assets/pixel.png",
+        "media_type": "image",
+        "mime_type": "image/png",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nSender: Bob (1@s.whatsapp.net)\nAttachment: Image\nAttachment File Path: python/tests/golden/assets/pixel.png (use view_file tool to inspect if needed)\nMessage Text:\n\"\"\"\nsee photo\n\"\"\"",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Bob (2026-07-01 11:00:00 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003esee photo\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Image:\u003c/b\u003e python/tests/golden/assets/pixel.png\n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Bob (2026-07-01 11:00:00 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003esee photo\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Image:\u003c/b\u003e python/tests/golden/assets/pixel.png\n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": null,
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eBob\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003esee photo\u003c/p\u003e\n\u003cbr/\u003e\u003cbr/\u003e\u003cimg src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC\" style=\"max-width: 100%; height: auto; border-radius: 4px;\" alt=\"Attached Image\" /\u003e",
+      "combined_text": "see photo",
+      "per_message": [
+        {
+          "display_body_text": "see photo",
+          "phone_digits": "1",
+          "sender_display": "Bob",
+          "sender_with_contact_info": "Bob (1@s.whatsapp.net)"
+        }
+      ],
+      "primary_id": "7",
+      "subject_prompt_body": "Sender: Bob (1@s.whatsapp.net)\nAttachment: Image\nAttachment File Path: python/tests/golden/assets/pixel.png (use view_file tool to inspect if needed)\nMessage Text:\n\"\"\"\nsee photo\n\"\"\""
+    }
+  },
+  {
+    "name": "single_image_embedded_no_caption",
+    "input": [
+      {
+        "id": "8",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "Bob",
+        "sender_phone": "",
+        "timestamp": "2026-07-01T08:00:00Z",
+        "text": "",
+        "media_path": "python/tests/golden/assets/pixel.png",
+        "media_type": "image",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nSender: Bob (1@s.whatsapp.net)\nAttachment: Image\nAttachment File Path: python/tests/golden/assets/pixel.png (use view_file tool to inspect if needed)\nMessage Text:\n\"\"\"\n\n\"\"\"",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Bob (2026-07-01 11:00:00 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(No text caption - image attached: python/tests/golden/assets/pixel.png)\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Image:\u003c/b\u003e python/tests/golden/assets/pixel.png\n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Bob (2026-07-01 11:00:00 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(No text caption - image attached: python/tests/golden/assets/pixel.png)\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Image:\u003c/b\u003e python/tests/golden/assets/pixel.png\n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": null,
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eBob\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cimg src=\"data:image/jpeg;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC\" style=\"max-width: 100%; height: auto; border-radius: 4px;\" alt=\"Attached Image\" /\u003e",
+      "combined_text": "",
+      "per_message": [
+        {
+          "display_body_text": "",
+          "phone_digits": "1",
+          "sender_display": "Bob",
+          "sender_with_contact_info": "Bob (1@s.whatsapp.net)"
+        }
+      ],
+      "primary_id": "8",
+      "subject_prompt_body": "Sender: Bob (1@s.whatsapp.net)\nAttachment: Image\nAttachment File Path: python/tests/golden/assets/pixel.png (use view_file tool to inspect if needed)\nMessage Text:\n\"\"\"\n\n\"\"\""
+    }
+  },
+  {
+    "name": "single_image_missing_file",
+    "input": [
+      {
+        "id": "9",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "Bob",
+        "sender_phone": "",
+        "timestamp": "2026-07-01T08:00:00Z",
+        "text": "pic",
+        "media_path": "/nonexistent/dir/photo.jpg",
+        "media_type": "image",
+        "mime_type": "image/jpeg",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nSender: Bob (1@s.whatsapp.net)\nAttachment: Image\nAttachment File Path: /nonexistent/dir/photo.jpg (use view_file tool to inspect if needed)\nMessage Text:\n\"\"\"\npic\n\"\"\"",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Bob (2026-07-01 11:00:00 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003epic\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Image:\u003c/b\u003e /nonexistent/dir/photo.jpg\n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Bob (2026-07-01 11:00:00 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003epic\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Image:\u003c/b\u003e /nonexistent/dir/photo.jpg\n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": [
+        "/nonexistent/dir/photo.jpg"
+      ],
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eBob\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003epic\u003c/p\u003e\n",
+      "combined_text": "pic",
+      "per_message": [
+        {
+          "display_body_text": "pic",
+          "phone_digits": "1",
+          "sender_display": "Bob",
+          "sender_with_contact_info": "Bob (1@s.whatsapp.net)"
+        }
+      ],
+      "primary_id": "9",
+      "subject_prompt_body": "Sender: Bob (1@s.whatsapp.net)\nAttachment: Image\nAttachment File Path: /nonexistent/dir/photo.jpg (use view_file tool to inspect if needed)\nMessage Text:\n\"\"\"\npic\n\"\"\""
+    }
+  },
+  {
+    "name": "single_pdf",
+    "input": [
+      {
+        "id": "10",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "Carol",
+        "sender_phone": "",
+        "timestamp": "2026-03-06T10:00:00Z",
+        "text": "",
+        "media_path": "/tmp/wa/worksheet.pdf",
+        "media_type": "document",
+        "mime_type": "application/pdf",
+        "file_name": "Worksheet 3.pdf",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nSender: Carol (1@s.whatsapp.net)\nAttachment: Document document (Worksheet 3.pdf)\nAttachment File Path: /tmp/wa/worksheet.pdf (use view_file tool to inspect if needed)\nMessage Text:\n\"\"\"\n\n\"\"\"",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Carol (2026-03-06 12:00:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(No text caption - document attached: /tmp/wa/worksheet.pdf (Worksheet 3.pdf))\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Document:\u003c/b\u003e /tmp/wa/worksheet.pdf\n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Carol (2026-03-06 12:00:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(No text caption - document attached: /tmp/wa/worksheet.pdf (Worksheet 3.pdf))\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Document:\u003c/b\u003e /tmp/wa/worksheet.pdf\n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": [
+        "/tmp/wa/worksheet.pdf"
+      ],
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eCarol\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003e\u003c!-- raw HTML omitted --\u003e(Document attached: Worksheet 3.pdf)\u003c!-- raw HTML omitted --\u003e\u003c/p\u003e\n",
+      "combined_text": "",
+      "per_message": [
+        {
+          "display_body_text": "\u003ci\u003e(Document attached: Worksheet 3.pdf)\u003c/i\u003e",
+          "phone_digits": "1",
+          "sender_display": "Carol",
+          "sender_with_contact_info": "Carol (1@s.whatsapp.net)"
+        }
+      ],
+      "primary_id": "10",
+      "subject_prompt_body": "Sender: Carol (1@s.whatsapp.net)\nAttachment: Document document (Worksheet 3.pdf)\nAttachment File Path: /tmp/wa/worksheet.pdf (use view_file tool to inspect if needed)\nMessage Text:\n\"\"\"\n\n\"\"\""
+    }
+  },
+  {
+    "name": "single_voice",
+    "input": [
+      {
+        "id": "11",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "Dan",
+        "sender_phone": "",
+        "timestamp": "2026-03-06T10:00:00Z",
+        "text": "",
+        "media_path": "/tmp/wa/v.ogg",
+        "media_type": "voice",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nSender: Dan (1@s.whatsapp.net)\nAttachment: Voice\nAttachment File Path: /tmp/wa/v.ogg (use view_file tool to inspect if needed)\nMessage Text:\n\"\"\"\n\n\"\"\"",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Dan (2026-03-06 12:00:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(No text caption - voice attached: /tmp/wa/v.ogg)\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Voice:\u003c/b\u003e /tmp/wa/v.ogg\n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Dan (2026-03-06 12:00:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(No text caption - voice attached: /tmp/wa/v.ogg)\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Voice:\u003c/b\u003e /tmp/wa/v.ogg\n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": [
+        "/tmp/wa/v.ogg"
+      ],
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eDan\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003e\u003c!-- raw HTML omitted --\u003e(Voice attached)\u003c!-- raw HTML omitted --\u003e\u003c/p\u003e\n",
+      "combined_text": "",
+      "per_message": [
+        {
+          "display_body_text": "\u003ci\u003e(Voice attached)\u003c/i\u003e",
+          "phone_digits": "1",
+          "sender_display": "Dan",
+          "sender_with_contact_info": "Dan (1@s.whatsapp.net)"
+        }
+      ],
+      "primary_id": "11",
+      "subject_prompt_body": "Sender: Dan (1@s.whatsapp.net)\nAttachment: Voice\nAttachment File Path: /tmp/wa/v.ogg (use view_file tool to inspect if needed)\nMessage Text:\n\"\"\"\n\n\"\"\""
+    }
+  },
+  {
+    "name": "single_audio",
+    "input": [
+      {
+        "id": "12",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "Dan",
+        "sender_phone": "",
+        "timestamp": "2026-03-06T10:00:00Z",
+        "text": "listen",
+        "media_path": "/tmp/wa/a.mp3",
+        "media_type": "audio",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nSender: Dan (1@s.whatsapp.net)\nAttachment: Audio\nAttachment File Path: /tmp/wa/a.mp3 (use view_file tool to inspect if needed)\nMessage Text:\n\"\"\"\nlisten\n\"\"\"",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Dan (2026-03-06 12:00:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003elisten\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Audio:\u003c/b\u003e /tmp/wa/a.mp3\n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Dan (2026-03-06 12:00:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003elisten\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Audio:\u003c/b\u003e /tmp/wa/a.mp3\n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": [
+        "/tmp/wa/a.mp3"
+      ],
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eDan\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003elisten\u003c/p\u003e\n",
+      "combined_text": "listen",
+      "per_message": [
+        {
+          "display_body_text": "listen",
+          "phone_digits": "1",
+          "sender_display": "Dan",
+          "sender_with_contact_info": "Dan (1@s.whatsapp.net)"
+        }
+      ],
+      "primary_id": "12",
+      "subject_prompt_body": "Sender: Dan (1@s.whatsapp.net)\nAttachment: Audio\nAttachment File Path: /tmp/wa/a.mp3 (use view_file tool to inspect if needed)\nMessage Text:\n\"\"\"\nlisten\n\"\"\""
+    }
+  },
+  {
+    "name": "single_video",
+    "input": [
+      {
+        "id": "13",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "Eve",
+        "sender_phone": "",
+        "timestamp": "2026-03-06T10:00:00Z",
+        "text": "clip",
+        "media_path": "/tmp/wa/v.mp4",
+        "media_type": "video",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nSender: Eve (1@s.whatsapp.net)\nAttachment: Video\nMessage Text:\n\"\"\"\nclip\n\"\"\"",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Eve (2026-03-06 12:00:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003eclip\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Video:\u003c/b\u003e /tmp/wa/v.mp4\n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Eve (2026-03-06 12:00:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003eclip\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Video:\u003c/b\u003e /tmp/wa/v.mp4\n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": [
+        "/tmp/wa/v.mp4"
+      ],
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eEve\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003eclip\u003c/p\u003e\n",
+      "combined_text": "clip",
+      "per_message": [
+        {
+          "display_body_text": "clip",
+          "phone_digits": "1",
+          "sender_display": "Eve",
+          "sender_with_contact_info": "Eve (1@s.whatsapp.net)"
+        }
+      ],
+      "primary_id": "13",
+      "subject_prompt_body": "Sender: Eve (1@s.whatsapp.net)\nAttachment: Video\nMessage Text:\n\"\"\"\nclip\n\"\"\""
+    }
+  },
+  {
+    "name": "single_video_no_path",
+    "input": [
+      {
+        "id": "14",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "Eve",
+        "sender_phone": "",
+        "timestamp": "2026-03-06T10:00:00Z",
+        "text": "",
+        "media_path": "",
+        "media_type": "video",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nSender: Eve (1@s.whatsapp.net)\nAttachment: Video\nMessage Text:\n\"\"\"\n\n\"\"\"",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Eve (2026-03-06 12:00:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(Empty message)\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Eve (2026-03-06 12:00:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(Empty message)\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": null,
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eEve\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003e\u003c!-- raw HTML omitted --\u003e(Video attached)\u003c!-- raw HTML omitted --\u003e\u003c/p\u003e\n\u003cbr/\u003e\u003cbr/\u003e\u003ci\u003e[Note: This message included a video attachment, but the system was unable to attach it to this email.]\u003c/i\u003e",
+      "combined_text": "",
+      "per_message": [
+        {
+          "display_body_text": "\u003ci\u003e(Video attached)\u003c/i\u003e",
+          "phone_digits": "1",
+          "sender_display": "Eve",
+          "sender_with_contact_info": "Eve (1@s.whatsapp.net)"
+        }
+      ],
+      "primary_id": "14",
+      "subject_prompt_body": "Sender: Eve (1@s.whatsapp.net)\nAttachment: Video\nMessage Text:\n\"\"\"\n\n\"\"\""
+    }
+  },
+  {
+    "name": "single_download_error",
+    "input": [
+      {
+        "id": "15",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "Eve",
+        "sender_phone": "",
+        "timestamp": "2026-03-06T10:00:00Z",
+        "text": "",
+        "media_path": "",
+        "media_type": "document",
+        "mime_type": "",
+        "file_name": "x.docx",
+        "download_error": "download failed: \u003ctimeout\u003e \u0026 retry"
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nSender: Eve (1@s.whatsapp.net)\nAttachment: Document document (x.docx)\nMessage Text:\n\"\"\"\n\n\"\"\"",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Eve (2026-03-06 12:00:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(Empty message)\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Eve (2026-03-06 12:00:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(Empty message)\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": null,
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eEve\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003e\u003c!-- raw HTML omitted --\u003e(Document attached: x.docx)\u003c!-- raw HTML omitted --\u003e\u003c/p\u003e\n\u003cbr/\u003e\u003cbr/\u003e\u003ci\u003e[Note: This message included a document attachment, but it could not be attached to this email: download failed: \u0026lt;timeout\u0026gt; \u0026amp; retry]\u003c/i\u003e",
+      "combined_text": "",
+      "per_message": [
+        {
+          "display_body_text": "\u003ci\u003e(Document attached: x.docx)\u003c/i\u003e",
+          "phone_digits": "1",
+          "sender_display": "Eve",
+          "sender_with_contact_info": "Eve (1@s.whatsapp.net)"
+        }
+      ],
+      "primary_id": "15",
+      "subject_prompt_body": "Sender: Eve (1@s.whatsapp.net)\nAttachment: Document document (x.docx)\nMessage Text:\n\"\"\"\n\n\"\"\""
+    }
+  },
+  {
+    "name": "single_media_no_error",
+    "input": [
+      {
+        "id": "16",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "Eve",
+        "sender_phone": "",
+        "timestamp": "2026-03-06T10:00:00Z",
+        "text": "",
+        "media_path": "",
+        "media_type": "audio",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nSender: Eve (1@s.whatsapp.net)\nAttachment: Audio\nMessage Text:\n\"\"\"\n\n\"\"\"",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Eve (2026-03-06 12:00:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(Empty message)\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Eve (2026-03-06 12:00:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(Empty message)\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": null,
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eEve\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003e\u003c!-- raw HTML omitted --\u003e(Audio attached)\u003c!-- raw HTML omitted --\u003e\u003c/p\u003e\n\u003cbr/\u003e\u003cbr/\u003e\u003ci\u003e[Note: This message included a audio attachment, but the system was unable to attach it to this email.]\u003c/i\u003e",
+      "combined_text": "",
+      "per_message": [
+        {
+          "display_body_text": "\u003ci\u003e(Audio attached)\u003c/i\u003e",
+          "phone_digits": "1",
+          "sender_display": "Eve",
+          "sender_with_contact_info": "Eve (1@s.whatsapp.net)"
+        }
+      ],
+      "primary_id": "16",
+      "subject_prompt_body": "Sender: Eve (1@s.whatsapp.net)\nAttachment: Audio\nMessage Text:\n\"\"\"\n\n\"\"\""
+    }
+  },
+  {
+    "name": "single_generic_doc",
+    "input": [
+      {
+        "id": "17",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "Eve",
+        "sender_phone": "",
+        "timestamp": "2026-03-06T10:00:00Z",
+        "text": "",
+        "media_path": "/tmp/wa/data.bin",
+        "media_type": "document",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nSender: Eve (1@s.whatsapp.net)\nAttachment: Document\nAttachment File Path: /tmp/wa/data.bin (use view_file tool to inspect if needed)\nMessage Text:\n\"\"\"\n\n\"\"\"",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Eve (2026-03-06 12:00:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(No text caption - document attached: /tmp/wa/data.bin)\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Document:\u003c/b\u003e /tmp/wa/data.bin\n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Eve (2026-03-06 12:00:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(No text caption - document attached: /tmp/wa/data.bin)\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Document:\u003c/b\u003e /tmp/wa/data.bin\n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": [
+        "/tmp/wa/data.bin"
+      ],
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eEve\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003e\u003c!-- raw HTML omitted --\u003e(Document attached)\u003c!-- raw HTML omitted --\u003e\u003c/p\u003e\n",
+      "combined_text": "",
+      "per_message": [
+        {
+          "display_body_text": "\u003ci\u003e(Document attached)\u003c/i\u003e",
+          "phone_digits": "1",
+          "sender_display": "Eve",
+          "sender_with_contact_info": "Eve (1@s.whatsapp.net)"
+        }
+      ],
+      "primary_id": "17",
+      "subject_prompt_body": "Sender: Eve (1@s.whatsapp.net)\nAttachment: Document\nAttachment File Path: /tmp/wa/data.bin (use view_file tool to inspect if needed)\nMessage Text:\n\"\"\"\n\n\"\"\""
+    }
+  },
+  {
+    "name": "single_whitespace_text",
+    "input": [
+      {
+        "id": "19",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "Eve",
+        "sender_phone": "",
+        "timestamp": "2026-03-06T10:00:00Z",
+        "text": "  \n ",
+        "media_path": "",
+        "media_type": "",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nSender: Eve (1@s.whatsapp.net)\nMessage Text:\n\"\"\"\n\n\"\"\"",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Eve (2026-03-06 12:00:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(Empty message)\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e1\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Eve (2026-03-06 12:00:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(Empty message)\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": null,
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eEve\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e",
+      "combined_text": "  \n ",
+      "per_message": [
+        {
+          "display_body_text": "",
+          "phone_digits": "1",
+          "sender_display": "Eve",
+          "sender_with_contact_info": "Eve (1@s.whatsapp.net)"
+        }
+      ],
+      "primary_id": "19",
+      "subject_prompt_body": "Sender: Eve (1@s.whatsapp.net)\nMessage Text:\n\"\"\"\n\n\"\"\""
+    }
+  },
+  {
+    "name": "batch_mixed",
+    "input": [
+      {
+        "id": "20",
+        "sender_jid": "972501234567@s.whatsapp.net",
+        "sender_name": "Alice",
+        "sender_phone": "972501234567",
+        "timestamp": "2026-03-05T16:30:00Z",
+        "text": "",
+        "media_path": "python/tests/golden/assets/pixel.png",
+        "media_type": "image",
+        "mime_type": "image/png",
+        "file_name": "",
+        "download_error": ""
+      },
+      {
+        "id": "21",
+        "sender_jid": "972501234567@s.whatsapp.net",
+        "sender_name": "Alice",
+        "sender_phone": "972501234567",
+        "timestamp": "2026-03-05T16:30:20Z",
+        "text": "הנה שיעורי הבית למחר\n\n- עמוד 5\n- עמוד 6",
+        "media_path": "",
+        "media_type": "",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      },
+      {
+        "id": "22",
+        "sender_jid": "99887766@lid",
+        "sender_name": "",
+        "sender_phone": "",
+        "timestamp": "2026-03-05T16:31:00Z",
+        "text": "",
+        "media_path": "/tmp/wa/w.pdf",
+        "media_type": "document",
+        "mime_type": "",
+        "file_name": "w.PDF",
+        "download_error": ""
+      },
+      {
+        "id": "23",
+        "sender_jid": "972500000000@s.whatsapp.net",
+        "sender_name": "Bob",
+        "sender_phone": "",
+        "timestamp": "2026-03-05T16:31:30Z",
+        "text": "and also",
+        "media_path": "/tmp/wa/v.ogg",
+        "media_type": "voice",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      },
+      {
+        "id": "24",
+        "sender_jid": "972500000000@s.whatsapp.net",
+        "sender_name": "Bob",
+        "sender_phone": "",
+        "timestamp": "2026-03-05T16:32:00Z",
+        "text": "",
+        "media_path": "/tmp/wa/clip.mp4",
+        "media_type": "video",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      },
+      {
+        "id": "25",
+        "sender_jid": "972500000000@s.whatsapp.net",
+        "sender_name": "Bob",
+        "sender_phone": "",
+        "timestamp": "2026-03-05T16:32:30Z",
+        "text": "",
+        "media_path": "",
+        "media_type": "document",
+        "mime_type": "",
+        "file_name": "gone.pdf",
+        "download_error": "boom"
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n- Often an image or document is sent first and then followed immediately by a caption or explanation in a subsequent message; consider them together as a cohesive update.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nMessages in Batch:\n---\n[Message 1]\nSender: Alice (+972501234567)\nAttachment: Image\nAttachment File Path: python/tests/golden/assets/pixel.png (use view_file tool to inspect if needed)\nText: (none)\n\n[Message 2]\nSender: Alice (+972501234567)\nText: הנה שיעורי הבית למחר\n\n- עמוד 5\n- עמוד 6\n\n[Message 3]\nSender: 99887766@lid\nAttachment: Document document (w.PDF)\nAttachment File Path: /tmp/wa/w.pdf (use view_file tool to inspect if needed)\nText: (none)\n\n[Message 4]\nSender: Bob (972500000000@s.whatsapp.net)\nAttachment: Voice\nAttachment File Path: /tmp/wa/v.ogg (use view_file tool to inspect if needed)\nText: and also\n\n[Message 5]\nSender: Bob (972500000000@s.whatsapp.net)\nAttachment: Video\nText: (none)\n\n[Message 6]\nSender: Bob (972500000000@s.whatsapp.net)\nAttachment: Document document (gone.pdf)\nText: (none)\n\n---",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e6\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Alice (2026-03-05 18:30:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(No text caption - image attached: python/tests/golden/assets/pixel.png)\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Image:\u003c/b\u003e python/tests/golden/assets/pixel.png\n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 2\u003c/b\u003e — From: Alice (2026-03-05 18:30:20 IST)\u003c/div\u003e\n  \u003cdiv dir=\"rtl\" style=\"white-space: pre-wrap; margin-top: 4px;\"\u003eהנה שיעורי הבית למחר\n\n- עמוד 5\n- עמוד 6\u003c/div\u003e\n  \n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 3\u003c/b\u003e — From: 99887766 (2026-03-05 18:31:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(No text caption - document attached: /tmp/wa/w.pdf (w.PDF))\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Document:\u003c/b\u003e /tmp/wa/w.pdf\n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 4\u003c/b\u003e — From: Bob (2026-03-05 18:31:30 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003eand also\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Voice:\u003c/b\u003e /tmp/wa/v.ogg\n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 5\u003c/b\u003e — From: Bob (2026-03-05 18:32:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(No text caption - video attached: /tmp/wa/clip.mp4)\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Video:\u003c/b\u003e /tmp/wa/clip.mp4\n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 6\u003c/b\u003e — From: Bob (2026-03-05 18:32:30 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(Empty message)\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e6\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Alice (2026-03-05 18:30:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(No text caption - image attached: python/tests/golden/assets/pixel.png)\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Image:\u003c/b\u003e python/tests/golden/assets/pixel.png\n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 2\u003c/b\u003e — From: Alice (2026-03-05 18:30:20 IST)\u003c/div\u003e\n  \u003cdiv dir=\"rtl\" style=\"white-space: pre-wrap; margin-top: 4px;\"\u003eהנה שיעורי הבית למחר\n\n- עמוד 5\n- עמוד 6\u003c/div\u003e\n  \n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 3\u003c/b\u003e — From: 99887766 (2026-03-05 18:31:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(No text caption - document attached: /tmp/wa/w.pdf (w.PDF))\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Document:\u003c/b\u003e /tmp/wa/w.pdf\n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 4\u003c/b\u003e — From: Bob (2026-03-05 18:31:30 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003eand also\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Voice:\u003c/b\u003e /tmp/wa/v.ogg\n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 5\u003c/b\u003e — From: Bob (2026-03-05 18:32:00 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(No text caption - video attached: /tmp/wa/clip.mp4)\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Video:\u003c/b\u003e /tmp/wa/clip.mp4\n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 6\u003c/b\u003e — From: Bob (2026-03-05 18:32:30 IST)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(Empty message)\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": [
+        "/tmp/wa/w.pdf",
+        "/tmp/wa/v.ogg",
+        "/tmp/wa/clip.mp4"
+      ],
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003ca href=\"https://wa.me/+972501234567\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/a\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cimg src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC\" style=\"max-width: 100%; height: auto; border-radius: 4px;\" alt=\"Attached Image\" /\u003e\n\u003chr style=\"border: none; border-top: 1px solid #e0e0e0; margin: 16px 0;\" /\u003e\n\u003cdiv dir=\"rtl\" style=\"font-size: 18px;\"\u003e\u003ca href=\"https://wa.me/+972501234567\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/a\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp dir=\"rtl\"\u003eהנה שיעורי הבית למחר\u003c/p\u003e\n\u003cul\u003e\n\u003cli dir=\"rtl\"\u003eעמוד 5\u003c/li\u003e\n\u003cli dir=\"rtl\"\u003eעמוד 6\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003chr style=\"border: none; border-top: 1px solid #e0e0e0; margin: 16px 0;\" /\u003e\n\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003e99887766\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003e\u003c!-- raw HTML omitted --\u003e(Document attached: w.PDF)\u003c!-- raw HTML omitted --\u003e\u003c/p\u003e\n\n\u003chr style=\"border: none; border-top: 1px solid #e0e0e0; margin: 16px 0;\" /\u003e\n\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003ca href=\"https://wa.me/+972500000000\"\u003e\u003cb\u003eBob\u003c/b\u003e\u003c/a\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003eand also\u003c/p\u003e\n\n\u003chr style=\"border: none; border-top: 1px solid #e0e0e0; margin: 16px 0;\" /\u003e\n\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003ca href=\"https://wa.me/+972500000000\"\u003e\u003cb\u003eBob\u003c/b\u003e\u003c/a\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003e\u003c!-- raw HTML omitted --\u003e(Video attached)\u003c!-- raw HTML omitted --\u003e\u003c/p\u003e\n\n\u003chr style=\"border: none; border-top: 1px solid #e0e0e0; margin: 16px 0;\" /\u003e\n\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003ca href=\"https://wa.me/+972500000000\"\u003e\u003cb\u003eBob\u003c/b\u003e\u003c/a\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003e\u003c!-- raw HTML omitted --\u003e(Document attached: gone.pdf)\u003c!-- raw HTML omitted --\u003e\u003c/p\u003e\n\u003cbr/\u003e\u003cbr/\u003e\u003ci\u003e[Note: This message included a document attachment, but it could not be attached to this email: boom]\u003c/i\u003e",
+      "combined_text": "(Attached image)\nAlice: הנה שיעורי הבית למחר\n\n- עמוד 5\n- עמוד 6\n(Attached: w.PDF)\nBob: and also\n(Attached video)\n(Attached: gone.pdf)",
+      "per_message": [
+        {
+          "display_body_text": "",
+          "phone_digits": "972501234567",
+          "sender_display": "Alice",
+          "sender_with_contact_info": "Alice (+972501234567)"
+        },
+        {
+          "display_body_text": "הנה שיעורי הבית למחר\n\n- עמוד 5\n- עמוד 6",
+          "phone_digits": "972501234567",
+          "sender_display": "Alice",
+          "sender_with_contact_info": "Alice (+972501234567)"
+        },
+        {
+          "display_body_text": "\u003ci\u003e(Document attached: w.PDF)\u003c/i\u003e",
+          "phone_digits": "",
+          "sender_display": "99887766",
+          "sender_with_contact_info": "99887766@lid"
+        },
+        {
+          "display_body_text": "and also",
+          "phone_digits": "972500000000",
+          "sender_display": "Bob",
+          "sender_with_contact_info": "Bob (972500000000@s.whatsapp.net)"
+        },
+        {
+          "display_body_text": "\u003ci\u003e(Video attached)\u003c/i\u003e",
+          "phone_digits": "972500000000",
+          "sender_display": "Bob",
+          "sender_with_contact_info": "Bob (972500000000@s.whatsapp.net)"
+        },
+        {
+          "display_body_text": "\u003ci\u003e(Document attached: gone.pdf)\u003c/i\u003e",
+          "phone_digits": "972500000000",
+          "sender_display": "Bob",
+          "sender_with_contact_info": "Bob (972500000000@s.whatsapp.net)"
+        }
+      ],
+      "primary_id": "21",
+      "subject_prompt_body": "Messages in Batch:\n---\n[Message 1]\nSender: Alice (+972501234567)\nAttachment: Image\nAttachment File Path: python/tests/golden/assets/pixel.png (use view_file tool to inspect if needed)\nText: (none)\n\n[Message 2]\nSender: Alice (+972501234567)\nText: הנה שיעורי הבית למחר\n\n- עמוד 5\n- עמוד 6\n\n[Message 3]\nSender: 99887766@lid\nAttachment: Document document (w.PDF)\nAttachment File Path: /tmp/wa/w.pdf (use view_file tool to inspect if needed)\nText: (none)\n\n[Message 4]\nSender: Bob (972500000000@s.whatsapp.net)\nAttachment: Voice\nAttachment File Path: /tmp/wa/v.ogg (use view_file tool to inspect if needed)\nText: and also\n\n[Message 5]\nSender: Bob (972500000000@s.whatsapp.net)\nAttachment: Video\nText: (none)\n\n[Message 6]\nSender: Bob (972500000000@s.whatsapp.net)\nAttachment: Document document (gone.pdf)\nText: (none)\n\n---"
+    }
+  },
+  {
+    "name": "batch_text_only",
+    "input": [
+      {
+        "id": "30",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "Alice",
+        "sender_phone": "",
+        "timestamp": "2026-07-03T08:00:00Z",
+        "text": "First message.",
+        "media_path": "",
+        "media_type": "",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      },
+      {
+        "id": "31",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "Alice",
+        "sender_phone": "",
+        "timestamp": "2026-07-03T08:00:05Z",
+        "text": "Second message! With more.",
+        "media_path": "",
+        "media_type": "",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      },
+      {
+        "id": "32",
+        "sender_jid": "2@s.whatsapp.net",
+        "sender_name": "Unknown",
+        "sender_phone": "",
+        "timestamp": "2026-07-03T08:00:09Z",
+        "text": "",
+        "media_path": "",
+        "media_type": "",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n- Often an image or document is sent first and then followed immediately by a caption or explanation in a subsequent message; consider them together as a cohesive update.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nMessages in Batch:\n---\n[Message 1]\nSender: Alice (1@s.whatsapp.net)\nText: First message.\n\n[Message 2]\nSender: Alice (1@s.whatsapp.net)\nText: Second message! With more.\n\n[Message 3]\nSender: Unknown (2@s.whatsapp.net)\nText: (none)\n\n---",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e3\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Alice (2026-07-03 11:00:00 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003eFirst message.\u003c/div\u003e\n  \n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 2\u003c/b\u003e — From: Alice (2026-07-03 11:00:05 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003eSecond message! With more.\u003c/div\u003e\n  \n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 3\u003c/b\u003e — From: Unknown (2026-07-03 11:00:09 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(Empty message)\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e3\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: Alice (2026-07-03 11:00:00 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003eFirst message.\u003c/div\u003e\n  \n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 2\u003c/b\u003e — From: Alice (2026-07-03 11:00:05 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003eSecond message! With more.\u003c/div\u003e\n  \n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 3\u003c/b\u003e — From: Unknown (2026-07-03 11:00:09 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(Empty message)\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": null,
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003eFirst message.\u003c/p\u003e\n\n\u003chr style=\"border: none; border-top: 1px solid #e0e0e0; margin: 16px 0;\" /\u003e\n\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eAlice\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003eSecond message! With more.\u003c/p\u003e\n\n\u003chr style=\"border: none; border-top: 1px solid #e0e0e0; margin: 16px 0;\" /\u003e\n\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eUnknown\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e",
+      "combined_text": "Alice: First message.\nAlice: Second message! With more.",
+      "per_message": [
+        {
+          "display_body_text": "First message.",
+          "phone_digits": "1",
+          "sender_display": "Alice",
+          "sender_with_contact_info": "Alice (1@s.whatsapp.net)"
+        },
+        {
+          "display_body_text": "Second message! With more.",
+          "phone_digits": "1",
+          "sender_display": "Alice",
+          "sender_with_contact_info": "Alice (1@s.whatsapp.net)"
+        },
+        {
+          "display_body_text": "",
+          "phone_digits": "2",
+          "sender_display": "Unknown",
+          "sender_with_contact_info": "Unknown (2@s.whatsapp.net)"
+        }
+      ],
+      "primary_id": "31",
+      "subject_prompt_body": "Messages in Batch:\n---\n[Message 1]\nSender: Alice (1@s.whatsapp.net)\nText: First message.\n\n[Message 2]\nSender: Alice (1@s.whatsapp.net)\nText: Second message! With more.\n\n[Message 3]\nSender: Unknown (2@s.whatsapp.net)\nText: (none)\n\n---"
+    }
+  },
+  {
+    "name": "batch_longest_is_later",
+    "input": [
+      {
+        "id": "40",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "A",
+        "sender_phone": "",
+        "timestamp": "2026-07-03T08:00:00Z",
+        "text": "short",
+        "media_path": "",
+        "media_type": "",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      },
+      {
+        "id": "41",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "B",
+        "sender_phone": "",
+        "timestamp": "2026-07-03T08:00:05Z",
+        "text": "the much longer message wins",
+        "media_path": "",
+        "media_type": "",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      },
+      {
+        "id": "42",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "C",
+        "sender_phone": "",
+        "timestamp": "2026-07-03T08:00:09Z",
+        "text": "mid length",
+        "media_path": "",
+        "media_type": "",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n- Often an image or document is sent first and then followed immediately by a caption or explanation in a subsequent message; consider them together as a cohesive update.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nMessages in Batch:\n---\n[Message 1]\nSender: A (1@s.whatsapp.net)\nText: short\n\n[Message 2]\nSender: B (1@s.whatsapp.net)\nText: the much longer message wins\n\n[Message 3]\nSender: C (1@s.whatsapp.net)\nText: mid length\n\n---",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e3\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: A (2026-07-03 11:00:00 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003eshort\u003c/div\u003e\n  \n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 2\u003c/b\u003e — From: B (2026-07-03 11:00:05 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003ethe much longer message wins\u003c/div\u003e\n  \n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 3\u003c/b\u003e — From: C (2026-07-03 11:00:09 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003emid length\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e3\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: A (2026-07-03 11:00:00 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003eshort\u003c/div\u003e\n  \n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 2\u003c/b\u003e — From: B (2026-07-03 11:00:05 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003ethe much longer message wins\u003c/div\u003e\n  \n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 3\u003c/b\u003e — From: C (2026-07-03 11:00:09 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003emid length\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": null,
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eA\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003eshort\u003c/p\u003e\n\n\u003chr style=\"border: none; border-top: 1px solid #e0e0e0; margin: 16px 0;\" /\u003e\n\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eB\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003ethe much longer message wins\u003c/p\u003e\n\n\u003chr style=\"border: none; border-top: 1px solid #e0e0e0; margin: 16px 0;\" /\u003e\n\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eC\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003emid length\u003c/p\u003e\n",
+      "combined_text": "A: short\nB: the much longer message wins\nC: mid length",
+      "per_message": [
+        {
+          "display_body_text": "short",
+          "phone_digits": "1",
+          "sender_display": "A",
+          "sender_with_contact_info": "A (1@s.whatsapp.net)"
+        },
+        {
+          "display_body_text": "the much longer message wins",
+          "phone_digits": "1",
+          "sender_display": "B",
+          "sender_with_contact_info": "B (1@s.whatsapp.net)"
+        },
+        {
+          "display_body_text": "mid length",
+          "phone_digits": "1",
+          "sender_display": "C",
+          "sender_with_contact_info": "C (1@s.whatsapp.net)"
+        }
+      ],
+      "primary_id": "41",
+      "subject_prompt_body": "Messages in Batch:\n---\n[Message 1]\nSender: A (1@s.whatsapp.net)\nText: short\n\n[Message 2]\nSender: B (1@s.whatsapp.net)\nText: the much longer message wins\n\n[Message 3]\nSender: C (1@s.whatsapp.net)\nText: mid length\n\n---"
+    }
+  },
+  {
+    "name": "batch_no_text_media_only",
+    "input": [
+      {
+        "id": "50",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "A",
+        "sender_phone": "",
+        "timestamp": "2026-07-03T08:00:00Z",
+        "text": "",
+        "media_path": "/tmp/a.jpg",
+        "media_type": "image",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      },
+      {
+        "id": "51",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "A",
+        "sender_phone": "",
+        "timestamp": "2026-07-03T08:00:05Z",
+        "text": "",
+        "media_path": "/tmp/b.pdf",
+        "media_type": "document",
+        "mime_type": "",
+        "file_name": "b.pdf",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n- Often an image or document is sent first and then followed immediately by a caption or explanation in a subsequent message; consider them together as a cohesive update.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nMessages in Batch:\n---\n[Message 1]\nSender: A (1@s.whatsapp.net)\nAttachment: Image\nAttachment File Path: /tmp/a.jpg (use view_file tool to inspect if needed)\nText: (none)\n\n[Message 2]\nSender: A (1@s.whatsapp.net)\nAttachment: Document document (b.pdf)\nAttachment File Path: /tmp/b.pdf (use view_file tool to inspect if needed)\nText: (none)\n\n---",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: A (2026-07-03 11:00:00 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(No text caption - image attached: /tmp/a.jpg)\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Image:\u003c/b\u003e /tmp/a.jpg\n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 2\u003c/b\u003e — From: A (2026-07-03 11:00:05 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(No text caption - document attached: /tmp/b.pdf (b.pdf))\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Document:\u003c/b\u003e /tmp/b.pdf\n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: A (2026-07-03 11:00:00 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(No text caption - image attached: /tmp/a.jpg)\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Image:\u003c/b\u003e /tmp/a.jpg\n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 2\u003c/b\u003e — From: A (2026-07-03 11:00:05 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(No text caption - document attached: /tmp/b.pdf (b.pdf))\u003c/div\u003e\n  \u003cbr/\u003e\u003cb\u003eAttached Document:\u003c/b\u003e /tmp/b.pdf\n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": [
+        "/tmp/a.jpg",
+        "/tmp/b.pdf"
+      ],
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eA\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\n\u003chr style=\"border: none; border-top: 1px solid #e0e0e0; margin: 16px 0;\" /\u003e\n\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eA\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003e\u003c!-- raw HTML omitted --\u003e(Document attached: b.pdf)\u003c!-- raw HTML omitted --\u003e\u003c/p\u003e\n",
+      "combined_text": "(Attached image)\n(Attached: b.pdf)",
+      "per_message": [
+        {
+          "display_body_text": "",
+          "phone_digits": "1",
+          "sender_display": "A",
+          "sender_with_contact_info": "A (1@s.whatsapp.net)"
+        },
+        {
+          "display_body_text": "\u003ci\u003e(Document attached: b.pdf)\u003c/i\u003e",
+          "phone_digits": "1",
+          "sender_display": "A",
+          "sender_with_contact_info": "A (1@s.whatsapp.net)"
+        }
+      ],
+      "primary_id": "51",
+      "subject_prompt_body": "Messages in Batch:\n---\n[Message 1]\nSender: A (1@s.whatsapp.net)\nAttachment: Image\nAttachment File Path: /tmp/a.jpg (use view_file tool to inspect if needed)\nText: (none)\n\n[Message 2]\nSender: A (1@s.whatsapp.net)\nAttachment: Document document (b.pdf)\nAttachment File Path: /tmp/b.pdf (use view_file tool to inspect if needed)\nText: (none)\n\n---"
+    }
+  },
+  {
+    "name": "batch_video_then_nothing",
+    "input": [
+      {
+        "id": "60",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "A",
+        "sender_phone": "",
+        "timestamp": "2026-07-03T08:00:00Z",
+        "text": "",
+        "media_path": "",
+        "media_type": "video",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      },
+      {
+        "id": "61",
+        "sender_jid": "1@s.whatsapp.net",
+        "sender_name": "A",
+        "sender_phone": "",
+        "timestamp": "2026-07-03T08:00:05Z",
+        "text": "",
+        "media_path": "",
+        "media_type": "",
+        "mime_type": "",
+        "file_name": "",
+        "download_error": ""
+      }
+    ],
+    "output": {
+      "agy_subject_prompt": "You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.\n\nInstructions:\n1. Summarize the main topic or purpose of the message into a single concise email subject line.\n- Often an image or document is sent first and then followed immediately by a caption or explanation in a subsequent message; consider them together as a cohesive update.\n2. Keep the subject short and informative (ideally 3 to 8 words).\n3. Output the subject in the same language as the message (e.g. Hebrew if the message is in Hebrew, English if in English).\n4. Do NOT include the group name or any prefix in brackets.\n5. Do NOT include quotes, bullet points, markdown, or any introductory phrases like \"Subject:\".\n6. Output ONLY the plain subject text on a single line.\n\nGroup Name: כיתה ב2 / Class\n\nMessages in Batch:\n---\n[Message 1]\nSender: A (1@s.whatsapp.net)\nAttachment: Video\nText: (none)\n\n[Message 2]\nSender: A (1@s.whatsapp.net)\nText: (none)\n\n---",
+      "batch_timeout_html": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eכיתה ב2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003econtext deadline exceeded\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: A (2026-07-03 11:00:00 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(Empty message)\u003c/div\u003e\n  \n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 2\u003c/b\u003e — From: A (2026-07-03 11:00:05 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(Empty message)\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ethe \u0026lt;prompt\u0026gt;\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003e(No output captured from agy before process was killed)\u003c/pre\u003e\n",
+      "batch_timeout_html_transcript": "\u003ch2\u003e⚠️ Antigravity Agent Timed Out (20m Limit Exceeded)\u003c/h2\u003e\n\u003cp\u003eAn automated Antigravity agent process exceeded the 20-minute execution timeout and was terminated.\u003c/p\u003e\n\u003ctable border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse: collapse; font-family: sans-serif; font-size: 14px;\"\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eGroup Name\u003c/b\u003e\u003c/td\u003e\u003ctd\u003eG\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eMessages in Batch\u003c/b\u003e\u003c/td\u003e\u003ctd\u003e2\u003c/td\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003e\u003cb\u003eError\u003c/b\u003e\u003c/td\u003e\u003ctd\u003ee\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e\n\n\u003ch3\u003eOriginal WhatsApp Messages\u003c/h3\u003e\n\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 1\u003c/b\u003e — From: A (2026-07-03 11:00:00 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(Empty message)\u003c/div\u003e\n  \n\u003c/div\u003e\n\u003cdiv style=\"margin-bottom: 12px; border-left: 4px solid #2196F3; padding: 8px 12px; background-color: #f5f5f5;\"\u003e\n  \u003cdiv\u003e\u003cb\u003eMessage 2\u003c/b\u003e — From: A (2026-07-03 11:00:05 IDT)\u003c/div\u003e\n  \u003cdiv style=\"white-space: pre-wrap; margin-top: 4px;\"\u003e(Empty message)\u003c/div\u003e\n  \n\u003c/div\u003e\n\n\u003ch3\u003ePrompt Sent to Agent\u003c/h3\u003e\n\u003cpre style=\"background-color: #f8f9fa; padding: 12px; border: 1px solid #e9ecef; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 13px;\"\u003ep\u003c/pre\u003e\n\n\u003ch3\u003eFull Execution Transcript / Output\u003c/h3\u003e\n\u003cpre style=\"background-color: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 4px; white-space: pre-wrap; font-family: monospace; font-size: 12px;\"\u003eline1\nline2 \u0026amp; \u0026lt;b\u0026gt;\u003c/pre\u003e\n",
+      "bundle_attachments": null,
+      "bundle_html": "\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eA\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e\u003cp\u003e\u003c!-- raw HTML omitted --\u003e(Video attached)\u003c!-- raw HTML omitted --\u003e\u003c/p\u003e\n\u003cbr/\u003e\u003cbr/\u003e\u003ci\u003e[Note: This message included a video attachment, but the system was unable to attach it to this email.]\u003c/i\u003e\n\u003chr style=\"border: none; border-top: 1px solid #e0e0e0; margin: 16px 0;\" /\u003e\n\u003cdiv dir=\"ltr\" style=\"font-size: 18px;\"\u003e\u003cb\u003eA\u003c/b\u003e\u003c/div\u003e\u003cbr/\u003e\u003cbr/\u003e",
+      "combined_text": "(Attached video)",
+      "per_message": [
+        {
+          "display_body_text": "\u003ci\u003e(Video attached)\u003c/i\u003e",
+          "phone_digits": "1",
+          "sender_display": "A",
+          "sender_with_contact_info": "A (1@s.whatsapp.net)"
+        },
+        {
+          "display_body_text": "",
+          "phone_digits": "1",
+          "sender_display": "A",
+          "sender_with_contact_info": "A (1@s.whatsapp.net)"
+        }
+      ],
+      "primary_id": "60",
+      "subject_prompt_body": "Messages in Batch:\n---\n[Message 1]\nSender: A (1@s.whatsapp.net)\nAttachment: Video\nText: (none)\n\n[Message 2]\nSender: A (1@s.whatsapp.net)\nText: (none)\n\n---"
+    }
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "name": "reconnect_a",
+    "input": {
+      "account": "primary",
+      "seconds": 300,
+      "error": "dial tcp: i/o timeout"
+    },
+    "output": {
+      "message": "WhatsApp account \"primary\" has been disconnected and failing to reconnect for 5m0s.\nLast error: dial tcp: i/o timeout",
+      "subject": "[ALERT] Waypost: Account \"primary\" failed to reconnect after 5m0s"
+    }
+  },
+  {
+    "name": "reconnect_b",
+    "input": {
+      "account": "secondary",
+      "seconds": 90.4,
+      "error": ""
+    },
+    "output": {
+      "message": "WhatsApp account \"secondary\" has been disconnected and failing to reconnect for 1m30s.\nLast error: Unknown reconnection error",
+      "subject": "[ALERT] Waypost: Account \"secondary\" failed to reconnect after 1m30s"
+    }
+  },
+  {
+    "name": "reconnect_c",
+    "input": {
+      "account": "p",
+      "seconds": 90.5,
+      "error": "e"
+    },
+    "output": {
+      "message": "WhatsApp account \"p\" has been disconnected and failing to reconnect for 1m31s.\nLast error: e",
+      "subject": "[ALERT] Waypost: Account \"p\" failed to reconnect after 1m31s"
+    }
+  },
+  {
+    "name": "reconnect_d",
+    "input": {
+      "account": "p",
+      "seconds": 3600,
+      "error": "x"
+    },
+    "output": {
+      "message": "WhatsApp account \"p\" has been disconnected and failing to reconnect for 1h0m0s.\nLast error: x",
+      "subject": "[ALERT] Waypost: Account \"p\" failed to reconnect after 1h0m0s"
+    }
+  },
+  {
+    "name": "reconnect_e",
+    "input": {
+      "account": "p",
+      "seconds": 7384.6,
+      "error": "y"
+    },
+    "output": {
+      "message": "WhatsApp account \"p\" has been disconnected and failing to reconnect for 2h3m5s.\nLast error: y",
+      "subject": "[ALERT] Waypost: Account \"p\" failed to reconnect after 2h3m5s"
+    }
+  },
+  {
+    "name": "reconnect_f",
+    "input": {
+      "account": "עברית",
+      "seconds": 45,
+      "error": "שגיאה"
+    },
+    "output": {
+      "message": "WhatsApp account \"עברית\" has been disconnected and failing to reconnect for 45s.\nLast error: שגיאה",
+      "subject": "[ALERT] Waypost: Account \"עברית\" failed to reconnect after 45s"
+    }
+  },
+  {
+    "name": "reconnect_g",
+    "input": {
+      "account": "p",
+      "seconds": 0.4,
+      "error": "z"
+    },
+    "output": {
+      "message": "WhatsApp account \"p\" has been disconnected and failing to reconnect for 0s.\nLast error: z",
+      "subject": "[ALERT] Waypost: Account \"p\" failed to reconnect after 0s"
+    }
+  },
+  {
+    "name": "reconnect_h",
+    "input": {
+      "account": "p",
+      "seconds": 59.5,
+      "error": "z"
+    },
+    "output": {
+      "message": "WhatsApp account \"p\" has been disconnected and failing to reconnect for 1m0s.\nLast error: z",
+      "subject": "[ALERT] Waypost: Account \"p\" failed to reconnect after 1m0s"
+    }
+  },
+  {
+    "name": "reconnect_i",
+    "input": {
+      "account": "quo\"te",
+      "seconds": 3599.5,
+      "error": "z"
+    },
+    "output": {
+      "message": "WhatsApp account \"quo\\\"te\" has been disconnected and failing to reconnect for 1h0m0s.\nLast error: z",
+      "subject": "[ALERT] Waypost: Account \"quo\\\"te\" failed to reconnect after 1h0m0s"
+    }
+  },
+  {
+    "name": "reconnect_j",
+    "input": {
+      "account": "p",
+      "seconds": 86400,
+      "error": "z"
+    },
+    "output": {
+      "message": "WhatsApp account \"p\" has been disconnected and failing to reconnect for 24h0m0s.\nLast error: z",
+      "subject": "[ALERT] Waypost: Account \"p\" failed to reconnect after 24h0m0s"
+    }
+  }
+]

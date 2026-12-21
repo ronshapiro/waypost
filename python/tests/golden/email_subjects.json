@@ -1,0 +1,307 @@
+[
+  {
+    "name": "first_sentence_a",
+    "input": "",
+    "output": "New Message"
+  },
+  {
+    "name": "first_sentence_b",
+    "input": "   ",
+    "output": "New Message"
+  },
+  {
+    "name": "first_sentence_c",
+    "input": "Hello world",
+    "output": "Hello world"
+  },
+  {
+    "name": "first_sentence_d",
+    "input": "Hello. World follows",
+    "output": "Hello."
+  },
+  {
+    "name": "first_sentence_e",
+    "input": "Is this a question? Yes",
+    "output": "Is this a question?"
+  },
+  {
+    "name": "first_sentence_f",
+    "input": "Wow! Great",
+    "output": "Wow!"
+  },
+  {
+    "name": "first_sentence_g",
+    "input": "First line\nSecond line",
+    "output": "First line"
+  },
+  {
+    "name": "first_sentence_h",
+    "input": "\n\nleading blank lines\nthen text",
+    "output": "leading blank lines"
+  },
+  {
+    "name": "first_sentence_i",
+    "input": "no separator but a very long line that goes past the eighty character limit for sure, yes it does",
+    "output": "no separator but a very long line that goes past the eighty character limit f..."
+  },
+  {
+    "name": "first_sentence_j",
+    "input": "שלום לכולם. זה משפט שני",
+    "output": "שלום לכולם."
+  },
+  {
+    "name": "first_sentence_k",
+    "input": "עברית ארוכה מאוד מאוד מאוד מאוד מאוד מאוד מאוד מאוד מאוד מאוד מאוד מאוד מאוד מאוד מאוד מאוד מאוד",
+    "output": "עברית ארוכה מאוד מאוד מאוד מאוד מאוד מאוד מאוד מאוד מאוד מאוד מאוד מאוד מאוד ..."
+  },
+  {
+    "name": "first_sentence_l",
+    "input": "ends with period.",
+    "output": "ends with period."
+  },
+  {
+    "name": "first_sentence_m",
+    "input": "trailing space after dot. ",
+    "output": "trailing space after dot."
+  },
+  {
+    "name": "first_sentence_n",
+    "input": "a.b.c no space",
+    "output": "a.b.c no space"
+  },
+  {
+    "name": "first_sentence_o",
+    "input": "Mr. Smith went",
+    "output": "Mr."
+  },
+  {
+    "name": "first_sentence_p",
+    "input": "exactly 80 chars: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "output": "exactly 80 chars: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..."
+  },
+  {
+    "name": "build_subject_a",
+    "input": {
+      "no_prefix": false,
+      "prefix": "",
+      "has_action": true,
+      "group": "Class 3B",
+      "text": "Homework due tomorrow. Please read.",
+      "media_type": "",
+      "file_name": ""
+    },
+    "output": "[Class 3B]: Homework due tomorrow."
+  },
+  {
+    "name": "build_subject_b",
+    "input": {
+      "no_prefix": true,
+      "prefix": "",
+      "has_action": true,
+      "group": "Class 3B",
+      "text": "Homework due tomorrow. Please read.",
+      "media_type": "",
+      "file_name": ""
+    },
+    "output": "Homework due tomorrow."
+  },
+  {
+    "name": "build_subject_c",
+    "input": {
+      "no_prefix": false,
+      "prefix": "  Custom  ",
+      "has_action": true,
+      "group": "Class 3B",
+      "text": "Hello",
+      "media_type": "",
+      "file_name": ""
+    },
+    "output": "[Custom]: Hello"
+  },
+  {
+    "name": "build_subject_d",
+    "input": {
+      "no_prefix": false,
+      "prefix": "",
+      "has_action": false,
+      "group": "Class 3B",
+      "text": "Hello",
+      "media_type": "",
+      "file_name": ""
+    },
+    "output": "[Class 3B]: Hello"
+  },
+  {
+    "name": "build_subject_e",
+    "input": {
+      "no_prefix": false,
+      "prefix": "",
+      "has_action": true,
+      "group": "כיתה ב",
+      "text": "",
+      "media_type": "image",
+      "file_name": ""
+    },
+    "output": "[כיתה ב]: Attached Image"
+  },
+  {
+    "name": "build_subject_f",
+    "input": {
+      "no_prefix": false,
+      "prefix": "",
+      "has_action": true,
+      "group": "כיתה ב",
+      "text": "",
+      "media_type": "document",
+      "file_name": "plan.pdf"
+    },
+    "output": "[כיתה ב]: Attached Document (plan.pdf)"
+  },
+  {
+    "name": "build_subject_g",
+    "input": {
+      "no_prefix": false,
+      "prefix": "",
+      "has_action": true,
+      "group": "G",
+      "text": "   ",
+      "media_type": "voice",
+      "file_name": ""
+    },
+    "output": "[G]: Attached Voice"
+  },
+  {
+    "name": "build_subject_h",
+    "input": {
+      "no_prefix": true,
+      "prefix": "",
+      "has_action": true,
+      "group": "G",
+      "text": "",
+      "media_type": "video",
+      "file_name": ""
+    },
+    "output": "Attached Video"
+  },
+  {
+    "name": "build_subject_i",
+    "input": {
+      "no_prefix": false,
+      "prefix": "",
+      "has_action": true,
+      "group": "G",
+      "text": "",
+      "media_type": "",
+      "file_name": ""
+    },
+    "output": "[G]: New Message"
+  },
+  {
+    "name": "build_subject_j",
+    "input": {
+      "no_prefix": false,
+      "prefix": "P",
+      "has_action": true,
+      "group": "G",
+      "text": "text wins",
+      "media_type": "image",
+      "file_name": "f.jpg"
+    },
+    "output": "[P]: text wins"
+  },
+  {
+    "name": "clean_subject_a",
+    "input": "Subject: Hello",
+    "output": "Hello"
+  },
+  {
+    "name": "clean_subject_b",
+    "input": "subject - Hello",
+    "output": "Hello"
+  },
+  {
+    "name": "clean_subject_c",
+    "input": "**Subject:** Hello",
+    "output": "Hello"
+  },
+  {
+    "name": "clean_subject_d",
+    "input": "\"Subject: Quoted\"",
+    "output": "Quoted"
+  },
+  {
+    "name": "clean_subject_e",
+    "input": "נושא: שלום",
+    "output": "שלום"
+  },
+  {
+    "name": "clean_subject_f",
+    "input": "Re: Subject: Hello",
+    "output": "Re: Subject: Hello"
+  },
+  {
+    "name": "clean_subject_g",
+    "input": "Subject:",
+    "output": ""
+  },
+  {
+    "name": "clean_subject_h",
+    "input": "Subject: Line one\nLine two",
+    "output": "Line one"
+  },
+  {
+    "name": "clean_subject_i",
+    "input": "  `# Subject – Dash`  ",
+    "output": "Dash"
+  },
+  {
+    "name": "clean_subject_j",
+    "input": "Subjective: not a prefix",
+    "output": "Subjective: not a prefix"
+  },
+  {
+    "name": "clean_subject_k",
+    "input": "Plain subject line",
+    "output": "Plain subject line"
+  },
+  {
+    "name": "clean_subject_l",
+    "input": "*bold subject*",
+    "output": "bold subject"
+  },
+  {
+    "name": "clean_subject_m",
+    "input": "'single quoted'",
+    "output": "single quoted"
+  },
+  {
+    "name": "clean_subject_n",
+    "input": "~_#mixed#_~",
+    "output": "mixed"
+  },
+  {
+    "name": "clean_subject_o",
+    "input": "SUBJECT: UPPER",
+    "output": "UPPER"
+  },
+  {
+    "name": "clean_subject_p",
+    "input": "Subject: Subject: nested",
+    "output": "nested"
+  },
+  {
+    "name": "clean_subject_q",
+    "input": "",
+    "output": ""
+  },
+  {
+    "name": "clean_subject_r",
+    "input": "   \n  \n",
+    "output": ""
+  },
+  {
+    "name": "clean_subject_s",
+    "input": "Subject — em dash title",
+    "output": "em dash title"
+  }
+]
