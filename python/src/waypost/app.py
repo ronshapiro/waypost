@@ -842,6 +842,7 @@ async def run_service(
   config_poll_interval: timedelta = _CONFIG_RETRY_POLL_INTERVAL,
   backend_factory: BackendFactory = neonize_backend_factory,
   clock: Callable[[], datetime] = local_now,
+  git: GitClient | None = None,
   gog_factory: Callable[[str], GogClient] = GogCli,
   stop_requested: asyncio.Event | None = None,
 ) -> None:
@@ -879,6 +880,7 @@ async def run_service(
       loaded,
       backend_factory=backend_factory,
       clock=clock,
+      git=git,
       gog=gog_factory(loaded.settings.gog_path),
     )
     await service.start()
