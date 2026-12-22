@@ -5,7 +5,7 @@ description = "Local-first WhatsApp automation daemon with a typed plugin API an
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-  "neonize==0.10.0",
+  "neonize==0.13.0",
   "pydantic>=2.9",
   "pyyaml>=6.0",
   "markdown-it-py>=3.0",
