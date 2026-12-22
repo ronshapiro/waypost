@@ -225,30 +225,19 @@ class AppConfig(_Model):
 
   ollama_url: str = "http://127.0.0.1:11434"
 
-  prayer_doc_id: str = "1Dzr24MYKBmDveVVizXVdONPzGByk5ZDen_vYt5_ulsA"
-  prayer_active_tab: str = "t.0"
-  prayer_archive_tab: str = "t.8ef6drt1ly83"
-  prayer_ollama_model: str = "gemma4:e2b"
-  prayer_spreadsheet_id: str = "1B1aitqOqHsz7l6BIGiAb8OXxXihTRwFKaQ57CJqRa3Q"
-
   commit_check: CommitCheckConfig | None = None
   socket_path: str = ""
   plugins: list[PluginEntry] = []
   rules: list[RawRule] = []
   home_assistant: HomeAssistantConfig | None = None
 
-  # Go's LoadConfig treats an empty string like "not set" for these.
+  # Treat an empty string like "not set" for these.
   def model_post_init(self, _context: object) -> None:
     for name, default in (
       ("db_path", "./whatsapp.db"),
       ("agy_path", "agy"),
       ("gog_path", "gog"),
       ("ollama_url", "http://127.0.0.1:11434"),
-      ("prayer_doc_id", "1Dzr24MYKBmDveVVizXVdONPzGByk5ZDen_vYt5_ulsA"),
-      ("prayer_active_tab", "t.0"),
-      ("prayer_archive_tab", "t.8ef6drt1ly83"),
-      ("prayer_ollama_model", "gemma4:e2b"),
-      ("prayer_spreadsheet_id", "1B1aitqOqHsz7l6BIGiAb8OXxXihTRwFKaQ57CJqRa3Q"),
     ):
       if not getattr(self, name):
         setattr(self, name, default)
@@ -284,11 +273,6 @@ class AppConfig(_Model):
       google_calendar_id=self.google_calendar_id,
       alert_email=self.alert_email,
       ollama_url=self.ollama_url,
-      prayer_doc_id=self.prayer_doc_id,
-      prayer_active_tab=self.prayer_active_tab,
-      prayer_archive_tab=self.prayer_archive_tab,
-      prayer_ollama_model=self.prayer_ollama_model,
-      prayer_spreadsheet_id=self.prayer_spreadsheet_id,
       idle_window=self.get_idle_window(),
       thread_retention=self.get_thread_retention(),
     )

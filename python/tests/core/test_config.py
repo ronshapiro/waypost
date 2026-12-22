@@ -239,13 +239,8 @@ def test_defaults_match_go():
   assert settings.agy_model == ""
   assert settings.gog_path == "gog"
   assert settings.ollama_url == "http://127.0.0.1:11434"
-  assert settings.prayer_doc_id == "1Dzr24MYKBmDveVVizXVdONPzGByk5ZDen_vYt5_ulsA"
-  assert settings.prayer_active_tab == "t.0"
-  assert settings.prayer_archive_tab == "t.8ef6drt1ly83"
-  assert settings.prayer_ollama_model == "gemma4:e2b"
   assert settings.device_name == "waypost"
   assert settings.get_app_db_path() == "./whatsapp.db"
-  assert settings.defaults.prayer_ollama_model == "gemma4:e2b"
 
 
 # --- TestConfig_Durations -------------------------------------------------------------
@@ -302,12 +297,12 @@ def test_alert_buffer_window_override():
 # --- TestConfig_CalendarResolution ----------------------------------------------------
 
 
-# --- TestConfig_RemovedTopLevelPrayerField ----------------------------------------------
+# --- TestConfig_RejectsUnknownTopLevelField ---------------------------------------------
 
 
-def test_top_level_rejects_removed_full_size_tab():
-  top_level_text = error_text('prayer_full_size_tab: "t.a4vuwxi16tp6"\n' + ONE_EMAIL_RULE)
-  assert "unknown field 'prayer_full_size_tab'" in top_level_text
+def test_top_level_rejects_unknown_field():
+  top_level_text = error_text('unknown_top_level_field: "value"\n' + ONE_EMAIL_RULE)
+  assert "unknown field 'unknown_top_level_field'" in top_level_text
 
 
 # --- TestConfig_CrossActionParameterRejections ----------------------------------------
@@ -316,7 +311,10 @@ def test_top_level_rejects_removed_full_size_tab():
 @pytest.mark.parametrize(
   ("action_yaml", "field"),
   [
-    ('email:\n          target: "test@example.com"\n          shul_name: "My Shul"', "shul_name"),
+    (
+      'email:\n          target: "test@example.com"\n          target_group_jid: "456@g.us"',
+      "target_group_jid",
+    ),
     ('email:\n          target: "test@example.com"\n          doc_id: "doc-123"', "doc_id"),
     (
       'group_echo:\n          target_group_jid: "456@g.us"\n          target: "t@example.com"',

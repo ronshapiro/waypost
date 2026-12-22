@@ -31,8 +31,8 @@ _MAX_WHATSAPP_MESSAGE_CHARS = 1000
 class AlertEvent:
   timestamp: datetime
   level: str  # "ERROR" or "WARNING" (case-insensitive)
-  source: str  # e.g. "PrayerTimes", "Email", "Antigravity"
-  context: str  # e.g. group name, shul name
+  source: str  # e.g. "Email", "GroupEcho", "Reconnection"
+  context: str  # e.g. group name, account name
   message: str
 
 
