@@ -1,7 +1,9 @@
 """End-to-end wiring of `Service` with fake WhatsApp backends (startup, routing, shutdown)."""
 
 import asyncio
+import logging
 import uuid
+from collections.abc import Callable
 from datetime import UTC, datetime, time, timedelta
 from functools import partial
 from pathlib import Path
@@ -495,7 +497,23 @@ unknown_top_level: true
   assert fake_gog.calls[0][0] == "gmail_send"
 
 
-async def test_run_service_parks_on_fatal_config_error_and_recovers_on_fix(tmp_path: Path):
+async def _wait_until(
+  predicate: Callable[[], bool],
+  *,
+  timeout: float = 5.0,
+  interval: float = 0.01,
+) -> None:
+  deadline = asyncio.get_running_loop().time() + timeout
+  while not predicate():
+    if asyncio.get_running_loop().time() >= deadline:
+      raise TimeoutError(f"condition not met within {timeout}s")
+    await asyncio.sleep(interval)
+
+
+async def test_run_service_parks_on_fatal_config_error_and_recovers_on_fix(
+  tmp_path: Path, caplog: pytest.LogCaptureFixture
+):
+  caplog.set_level(logging.ERROR, logger="waypost.app")
   config_file = tmp_path / "config.yaml"
   socket_path = f"/tmp/waypost_test_{uuid.uuid4().hex[:12]}.sock"
   config_file.write_text(
@@ -520,6 +538,9 @@ rules: []
     backends.append(backend)
     return backend
 
+  def parked_count() -> int:
+    return sum("Waiting for" in record.message for record in caplog.records)
+
   fake_gog = FakeGog()
   stop_requested = asyncio.Event()
   task = asyncio.create_task(
@@ -529,26 +550,28 @@ rules: []
       config_poll_interval=timedelta(milliseconds=20),
       backend_factory=factory,
       clock=lambda: NOW,
+      git=FakeGit(),
       gog_factory=lambda _path: fake_gog,
       stop_requested=stop_requested,
     )
   )
 
-  await asyncio.sleep(0.1)
-  assert not task.done()  # parked instead of exiting/crash-looping
-  assert len(fake_gog.calls) == 1  # alerted once, no spam
+  try:
+    await _wait_until(lambda: task.done() or parked_count() >= 1)
+    assert not task.done()  # parked instead of exiting/crash-looping
+    assert len(fake_gog.calls) == 1  # alerted once, no spam
 
-  # Writing a different comment with the exact same error must not send a duplicate alert.
-  config_file.write_text(
-    config_file.read_text(encoding="utf-8") + "# still broken\n", encoding="utf-8"
-  )
-  await asyncio.sleep(0.1)
-  assert not task.done()
-  assert len(fake_gog.calls) == 1
+    # Writing a different comment with the exact same error must not send a duplicate alert.
+    config_file.write_text(
+      config_file.read_text(encoding="utf-8") + "# still broken\n", encoding="utf-8"
+    )
+    await _wait_until(lambda: task.done() or parked_count() >= 2)
+    assert not task.done()
+    assert len(fake_gog.calls) == 1
 
-  # Fixing the config lets the service start automatically.
-  config_file.write_text(
-    f"""
+    # Fixing the config lets the service start automatically.
+    config_file.write_text(
+      f"""
 db_path: "{tmp_path / "primary.db"}"
 app_db_path: "{tmp_path / "app.db"}"
 alert_email: "alerts@example.com"
@@ -558,16 +581,25 @@ commit_check:
   enabled: false
 rules: []
 """,
-    encoding="utf-8",
-  )
-  await asyncio.sleep(0.15)
-  assert any((ALERT_GROUP, "🟢 *Waypost Started*") in backend.sent for backend in backends)
+      encoding="utf-8",
+    )
+    await _wait_until(
+      lambda: (
+        task.done()
+        or any((ALERT_GROUP, "🟢 *Waypost Started*") in backend.sent for backend in backends)
+      )
+    )
+    assert not task.done()
+    assert any((ALERT_GROUP, "🟢 *Waypost Started*") in backend.sent for backend in backends)
+  finally:
+    stop_requested.set()
+    await asyncio.wait_for(task, timeout=5)
 
-  stop_requested.set()
-  await asyncio.wait_for(task, timeout=5)
 
-
-async def test_run_service_exits_cleanly_on_stop_signal_while_parked(tmp_path: Path):
+async def test_run_service_exits_cleanly_on_stop_signal_while_parked(
+  tmp_path: Path, caplog: pytest.LogCaptureFixture
+):
+  caplog.set_level(logging.ERROR, logger="waypost.app")
   config_file = tmp_path / "config.yaml"
   config_file.write_text("unknown_top_level: true\n", encoding="utf-8")
 
@@ -579,15 +611,20 @@ async def test_run_service_exits_cleanly_on_stop_signal_while_parked(tmp_path: P
       config_poll_interval=timedelta(milliseconds=20),
       backend_factory=lambda *_: FakeBackend(),
       clock=lambda: NOW,
+      git=FakeGit(),
       gog_factory=lambda _path: FakeGog(),
       stop_requested=stop_requested,
     )
   )
 
-  await asyncio.sleep(0.05)
-  assert not task.done()
-  stop_requested.set()
-  await asyncio.wait_for(task, timeout=2)
+  try:
+    await _wait_until(
+      lambda: task.done() or any("Waiting for" in record.message for record in caplog.records)
+    )
+    assert not task.done()
+  finally:
+    stop_requested.set()
+    await asyncio.wait_for(task, timeout=2)
 
 
 async def test_run_service_no_wait_flag_alerts_and_raises_immediately(tmp_path: Path):
