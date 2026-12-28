@@ -336,6 +336,9 @@ class Defaults:
   google_calendar_id: str = ""
   alert_email: str = ""
   ollama_url: str = ""
+  subject_comparison_group_jid: str = ""
+  subject_comparison_whatsapp_account: str = ""
+  subject_comparison_ollama_models: tuple[str, ...] = ()
   idle_window: timedelta = timedelta(minutes=2)
   thread_retention: timedelta = timedelta(days=30)
 
