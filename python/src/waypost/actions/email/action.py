@@ -23,6 +23,7 @@ from waypost.actions.email.subject import (
   clean_subject_line,
   select_primary_message_for_subject,
 )
+from waypost.actions.email.subject_comparison import read_message_images, run_subject_comparison
 from waypost.actions.email.threadstore import ThreadRecord, ThreadStore
 from waypost.api import (
   Action,
@@ -44,6 +45,8 @@ _MAX_ALERT_DETAILS = 500
 
 # One lock per (chat, recipient): two batches for the same thread must not both start one.
 _thread_locks: dict[tuple[str, str], asyncio.Lock] = {}
+# Keep strong references to background subject comparison tasks until they finish.
+_comparison_tasks: set[asyncio.Task[None]] = set()
 
 
 class EmailAction(Action):
@@ -288,9 +291,33 @@ class EmailAction(Action):
         group_name,
         f"agy subject extraction failed: {details}. Falling back to default subject.",
       )
+      await self._schedule_subject_comparison(ctx, group_name, messages, "", str(error))
       return ""
     ctx.log.info("[Handler] Successfully extracted agy subject: %r", subject)
+    await self._schedule_subject_comparison(ctx, group_name, messages, subject, "")
     return subject
+
+  async def _schedule_subject_comparison(
+    self,
+    ctx: ActionContext,
+    group_name: str,
+    messages: list[IncomingMessage],
+    agy_subject: str,
+    agy_error: str,
+  ) -> None:
+    if (
+      not ctx.defaults.subject_comparison_group_jid
+      or not ctx.defaults.subject_comparison_ollama_models
+      or not ctx.defaults.ollama_url
+    ):
+      return
+    prompt = build_agy_batch_subject_prompt(group_name, messages, include_file_path=False)
+    images = await ctx.run_blocking(read_message_images, messages)
+    task = asyncio.create_task(
+      run_subject_comparison(ctx, group_name, len(messages), agy_subject, agy_error, prompt, images)
+    )
+    _comparison_tasks.add(task)
+    task.add_done_callback(_comparison_tasks.discard)
 
   def _with_prefix(self, group_name: str, subject: str) -> str:
     if self.config.no_prefix:

@@ -224,6 +224,9 @@ class AppConfig(_Model):
   message_retention: Duration | None = None
 
   ollama_url: str = "http://127.0.0.1:11434"
+  subject_comparison_group_jid: str = ""
+  subject_comparison_whatsapp_account: str = ""
+  subject_comparison_ollama_models: list[str] = []
 
   commit_check: CommitCheckConfig | None = None
   socket_path: str = ""
@@ -273,6 +276,11 @@ class AppConfig(_Model):
       google_calendar_id=self.google_calendar_id,
       alert_email=self.alert_email,
       ollama_url=self.ollama_url,
+      subject_comparison_group_jid=self.subject_comparison_group_jid.strip(),
+      subject_comparison_whatsapp_account=self.subject_comparison_whatsapp_account.strip(),
+      subject_comparison_ollama_models=tuple(
+        model.strip() for model in self.subject_comparison_ollama_models if model.strip()
+      ),
       idle_window=self.get_idle_window(),
       thread_retention=self.get_thread_retention(),
     )

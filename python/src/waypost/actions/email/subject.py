@@ -111,7 +111,7 @@ def build_combined_batch_text(messages: list[IncomingMessage]) -> str:
   return "\n".join(lines)
 
 
-def _attachment_lines(msg: IncomingMessage) -> list[str]:
+def _attachment_lines(msg: IncomingMessage, *, include_file_path: bool = True) -> list[str]:
   """`Attachment:` lines shared by the single- and multi-message prompt formats."""
   media = msg.media
   if media is None:
@@ -122,15 +122,19 @@ def _attachment_lines(msg: IncomingMessage) -> list[str]:
     lines.append(f"Attachment: {label} document ({media.file_name})")
   else:
     lines.append(f"Attachment: {label}")
-  if media.path and media.media_type != MediaType.VIDEO:
+  if include_file_path and media.path and media.media_type != MediaType.VIDEO:
     lines.append(f"Attachment File Path: {media.path} (use view_file tool to inspect if needed)")
   return lines
 
 
-def format_messages_for_subject_prompt(messages: list[IncomingMessage]) -> str:
+def format_messages_for_subject_prompt(
+  messages: list[IncomingMessage], *, include_file_path: bool = True
+) -> str:
   if len(messages) == 1:
     msg = messages[0]
-    media_information = "".join(f"\n{line}" for line in _attachment_lines(msg))
+    media_information = "".join(
+      f"\n{line}" for line in _attachment_lines(msg, include_file_path=include_file_path)
+    )
     return (
       f"Sender: {msg.sender_with_contact_info()}{media_information}\n"
       f'Message Text:\n"""\n{msg.text.strip()}\n"""'
@@ -140,7 +144,7 @@ def format_messages_for_subject_prompt(messages: list[IncomingMessage]) -> str:
   for index, msg in enumerate(messages, start=1):
     out.append(f"\n[Message {index}]\n")
     out.append(f"Sender: {msg.sender_with_contact_info()}\n")
-    for line in _attachment_lines(msg):
+    for line in _attachment_lines(msg, include_file_path=include_file_path):
       out.append(f"{line}\n")
     text = msg.text.strip()
     out.append(f"Text: {text}\n" if text else "Text: (none)\n")
@@ -148,7 +152,9 @@ def format_messages_for_subject_prompt(messages: list[IncomingMessage]) -> str:
   return "".join(out)
 
 
-def build_agy_batch_subject_prompt(group_name: str, messages: list[IncomingMessage]) -> str:
+def build_agy_batch_subject_prompt(
+  group_name: str, messages: list[IncomingMessage], *, include_file_path: bool = True
+) -> str:
   if not messages:
     return ""
   batch_notice = ""
@@ -157,7 +163,7 @@ def build_agy_batch_subject_prompt(group_name: str, messages: list[IncomingMessa
       "\n- Often an image or document is sent first and then followed immediately by a caption "
       "or explanation in a subsequent message; consider them together as a cohesive update."
     )
-  content = format_messages_for_subject_prompt(messages)
+  content = format_messages_for_subject_prompt(messages, include_file_path=include_file_path)
   return f"""You are an email subject line generator. Extract a concise, informative subject line for an email forwarding the WhatsApp message below.
 
 Instructions:
