@@ -191,6 +191,7 @@ uv run --project python --no-sync waypost sync-plugins --config config.yaml
 Actions can also opt into:
 - **Media downloads** (`needs_media(media_type)`) — Waypost downloads once and gives each action its own auto-cleaned temp file.
 - **Reactions** (`handle_reaction(ctx, reaction)`) — React to emoji reactions in monitored groups.
+- **Read receipts** (`mark_as_read: true/false` globally or per action, plus `ctx.whatsapp.mark_read()`, `ctx.whatsapp.mark_chat_read()`, and `mark_messages_read()`) — Automatically mark messages claimed by an action as read (with per-action overrides of the global default), or mark specific messages and entire chats/threads as read from code.
 - **Daily schedules** (`schedules()`) — Return `DailySchedule` jobs executed by the built-in scheduler and triggerable manually with `waypost run-jobs <type_name>`.
 - **SQLite persistence** (`ctx.storage`), **group history** (`ctx.messages`), **cache pruning** (`trim_cache()`), and **custom developer subcommands** (`commands()` via `waypost action-command`).
 

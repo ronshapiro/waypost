@@ -84,6 +84,7 @@ class MessageRouter:
     sender_resolver: Callable[[str, str], Awaitable[str]] | None = None,
     backends: Mapping[str, WhatsAppBackend] | None = None,
     clock: Callable[[], datetime],
+    mark_as_read: bool = False,
   ) -> None:
     self._rules = rules
     self._backend = backend
@@ -103,6 +104,7 @@ class MessageRouter:
     self._message_store = message_store
     self._sender_resolver = sender_resolver
     self._clock = clock
+    self._mark_as_read = mark_as_read
     self._batcher = MessageBatcher(buffer_window, self._dispatch_batch, tracker)
     self._group_names: dict[str, str] = {}
     self._chat_locks: dict[tuple[str, str], asyncio.Lock] = {}
@@ -221,8 +223,34 @@ class MessageRouter:
           quoted_message_id=extracted.quoted_message_id or None,
           quoted_sender=extracted.quoted_sender or None,
           quoted_text=extracted.quoted_text or None,
+          is_from_me=raw.is_from_me,
         )
         self._deliver(item, message, group_name)
+
+    if (
+      not raw.is_from_me
+      and raw.id
+      and any(self._should_mark_as_read(item.action) for item in deliveries)
+    ):
+      await self._mark_message_read(raw, account_name, backend)
+
+  def _should_mark_as_read(self, action: Action) -> bool:
+    override = action.mark_as_read()
+    return self._mark_as_read if override is None else override
+
+  async def _mark_message_read(
+    self, raw: RawMessage, account_name: str, backend: WhatsAppBackend
+  ) -> None:
+    try:
+      await backend.mark_read(raw.chat_jid, [raw.id], raw.sender_jid, self._clock())
+    except Exception as error:
+      log.warning(
+        "[Handler Warning] Failed to mark message %s as read in %s (account %s): %s",
+        raw.id,
+        raw.chat_jid,
+        account_name,
+        error,
+      )
 
   async def _resolve_sender(self, sender_jid: str, sender_alt_jid: str) -> str:
     if self._sender_resolver is not None:

@@ -69,6 +69,31 @@ class RecordingSender:
       raise RuntimeError("offline")
     self.sent.append((account, jid, f"[reaction:{message_id}:{sender_jid}:{emoji}]"))
 
+  async def mark_read(
+    self,
+    account: AccountName,
+    jid: str,
+    message_ids: object,
+    sender_jid: str,
+    *,
+    timestamp: object = None,
+  ) -> None:
+    if self.fail:
+      raise RuntimeError("offline")
+
+  async def mark_chat_read(
+    self,
+    account: AccountName,
+    jid: str,
+    *,
+    last_message_timestamp: object = None,
+    last_message_id: str = "",
+    last_message_sender_jid: str = "",
+    last_message_from_me: bool = False,
+  ) -> None:
+    if self.fail:
+      raise RuntimeError("offline")
+
   def send_text_from_thread(
     self,
     account: AccountName,

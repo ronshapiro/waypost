@@ -7,8 +7,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from collections.abc import Awaitable, Callable
-from datetime import timedelta
+from collections.abc import Awaitable, Callable, Sequence
+from datetime import datetime, timedelta
 from typing import Any
 
 from waypost.api import AccountName, AlertLevel, AlertSink, WrongThreadError
@@ -165,6 +165,69 @@ class WhatsAppService:
       record_sent=False,
     )
 
+  def mark_read(
+    self,
+    account: AccountName,
+    jid: str,
+    message_ids: str | Sequence[str],
+    sender_jid: str,
+    *,
+    timestamp: datetime | None = None,
+  ) -> Awaitable[None]:
+    """Plain `def` so a call from the wrong thread fails immediately, not silently."""
+    if not self._on_loop_thread():
+      raise self._wrong_thread(
+        "mark_read", f"mark_read called off the service loop. {_WRONG_THREAD_HINT}"
+      )
+    raw_message_ids = (message_ids,) if isinstance(message_ids, str) else message_ids
+    cleaned_message_ids = tuple(
+      message_id.strip() for message_id in raw_message_ids if message_id.strip()
+    )
+    if not cleaned_message_ids:
+      return _noop()
+    return self._send_with_retry(
+      account,
+      jid,
+      lambda client: client.backend.mark_read(jid, cleaned_message_ids, sender_jid, timestamp),
+      outbox_text=None,
+      sent_text="",
+      record_sent=False,
+      operation_label="mark messages as read",
+      success_message=f"Marked {len(cleaned_message_ids)} message(s) as read in {jid}",
+    )
+
+  def mark_chat_read(
+    self,
+    account: AccountName,
+    jid: str,
+    *,
+    last_message_timestamp: datetime | None = None,
+    last_message_id: str = "",
+    last_message_sender_jid: str = "",
+    last_message_from_me: bool = False,
+  ) -> Awaitable[None]:
+    """Plain `def` so a call from the wrong thread fails immediately, not silently."""
+    if not self._on_loop_thread():
+      raise self._wrong_thread(
+        "mark_chat_read", f"mark_chat_read called off the service loop. {_WRONG_THREAD_HINT}"
+      )
+    return self._send_with_retry(
+      account,
+      jid,
+      lambda client: client.backend.mark_chat_read(
+        jid,
+        last_message_timestamp=last_message_timestamp,
+        last_message_id=last_message_id,
+        last_message_sender_jid=last_message_sender_jid,
+        last_message_from_me=last_message_from_me,
+      ),
+      outbox_text=None,
+      sent_text="",
+      record_sent=False,
+      operation_label="mark chat as read",
+      success_message=f"Marked chat {jid} as read",
+    )
+
   def send_text_from_thread(
     self,
     account: AccountName,
@@ -209,11 +272,13 @@ class WhatsAppService:
     self,
     account: AccountName,
     jid: str,
-    send_fn: Callable[[Any], Awaitable[SendResult]],
+    send_fn: Callable[[Any], Awaitable[SendResult | None]],
     *,
     outbox_text: str | None,
     sent_text: str,
     record_sent: bool = True,
+    operation_label: str = "send message",
+    success_message: str | None = None,
   ) -> None:
     client = self._accounts.get(account)
     if client is None:
@@ -239,7 +304,9 @@ class WhatsAppService:
     try:
       await client.ensure_connected(_PRE_SEND_RECONNECT_TIMEOUT)
     except ConnectionError as error:
-      log.warning("[%s Warning] ensure_connected failed before send: %s", client.name, error)
+      log.warning(
+        "[%s Warning] ensure_connected failed before %s: %s", client.name, operation_label, error
+      )
       if await add_to_outbox(extra_text=" before send"):
         return
     if not await client.backend.is_connected():
@@ -255,7 +322,9 @@ class WhatsAppService:
         last_error = error
         if await add_to_outbox(extra_text=f" during send attempt {attempt}"):
           return
-        log.warning("[WhatsApp Message Warning] send attempt %d failed: %s", attempt, error)
+        log.warning(
+          "[WhatsApp Message Warning] %s attempt %d failed: %s", operation_label, attempt, error
+        )
         if "not connected" in str(error):
           try:
             await client.ensure_connected(_RETRY_RECONNECT_TIMEOUT)
@@ -264,7 +333,11 @@ class WhatsAppService:
         if attempt < _SEND_ATTEMPTS:
           await asyncio.sleep(self._retry_delay.total_seconds())
       else:
-        log.info("[WhatsApp Message Success] Sent message to %s via account %s", jid, client.name)
+        log.info(
+          "[WhatsApp Message Success] %s via account %s",
+          success_message or f"Sent message to {jid}",
+          client.name,
+        )
         if record_sent and self._on_sent is not None and result is not None:
           try:
             await self._on_sent(account, jid, sent_text, result)
@@ -273,4 +346,10 @@ class WhatsAppService:
         return
     if await add_to_outbox(extra_text=" after send attempts"):
       return
-    raise WhatsAppSendError(f"failed to send message after {_SEND_ATTEMPTS} attempts: {last_error}")
+    raise WhatsAppSendError(
+      f"failed to {operation_label} after {_SEND_ATTEMPTS} attempts: {last_error}"
+    )
+
+
+async def _noop() -> None:
+  return None

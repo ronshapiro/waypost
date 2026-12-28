@@ -550,6 +550,41 @@ def test_message_retention_default():
   assert load(ONE_EMAIL_RULE).settings.get_message_retention() == timedelta(hours=72)
 
 
+# --- mark_as_read ---------------------------------------------------------------------
+
+
+def test_mark_as_read_global_and_action_overrides():
+  default_config = load(ONE_EMAIL_RULE)
+  assert default_config.settings.mark_as_read is False
+  assert default_config.settings.defaults.mark_as_read is False
+  assert default_config.rules[0].actions[0].mark_as_read() is None
+
+  overridden = load("""
+mark_as_read: true
+rules:
+  - group_jid: "123@g.us"
+    actions:
+      - email:
+          target: "inherit@example.com"
+      - email:
+          target: "disabled@example.com"
+          mark_as_read: false
+      - group_echo:
+          target_group_jid: "456@g.us"
+          source_to_target:
+            - "972501234567"
+          mark_as_read: true
+""")
+  assert overridden.settings.mark_as_read is True
+  assert overridden.settings.defaults.mark_as_read is True
+  inherit_action, disabled_action, enabled_action = overridden.rules[0].actions
+  assert inherit_action.mark_as_read() is None
+  assert disabled_action.mark_as_read() is False
+  assert enabled_action.mark_as_read() is True
+
+  assert "field 'mark_as_read'" in error_text('mark_as_read: "not-a-bool"\n' + ONE_EMAIL_RULE)
+
+
 # --- degraded loading, best-effort alert extraction & plugin-only parsing --------------
 
 

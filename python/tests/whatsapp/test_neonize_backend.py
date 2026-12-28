@@ -11,15 +11,22 @@ from neonize.proto.Neonize_pb2 import (
   GroupInfoEvent,
   GroupParticipant,
   GroupParticipantRequest,
+  PatchInfo,
 )
 from neonize.proto.Neonize_pb2 import Message as MessageEv
-from neonize.utils.enum import GroupMemberAddMode, ParticipantChange, ParticipantRequestChange
+from neonize.utils.enum import (
+  GroupMemberAddMode,
+  ParticipantChange,
+  ParticipantRequestChange,
+  ReceiptType,
+)
 
 from waypost.whatsapp import neonize_backend as backend_module
 from waypost.whatsapp.backend import (
   CreateGroupSpec,
   GroupSettingsUpdate,
   WhatsAppGroupError,
+  WhatsAppSendError,
   normalize_jid,
   normalize_participant_jid,
   validate_group_update,
@@ -54,6 +61,7 @@ def test_message_event_conversion():
   event.Info.MessageSource.SenderAlt.User = "972501234567"
   event.Info.MessageSource.SenderAlt.Server = "s.whatsapp.net"
   event.Info.MessageSource.IsGroup = True
+  event.Info.MessageSource.IsFromMe = True
   event.Message.conversation = "hello"
 
   raw = backend_module._raw_message(event)  # pyright: ignore[reportPrivateUsage]
@@ -64,6 +72,7 @@ def test_message_event_conversion():
   assert raw.push_name == "Pat"
   assert raw.timestamp == datetime.fromtimestamp(1_772_366_400, tz=UTC)
   assert raw.is_group
+  assert raw.is_from_me
   assert raw.content.conversation == "hello"
 
 
@@ -387,3 +396,118 @@ async def test_send_reaction(tmp_path: Path):
   assert send_name == "send_message"
   assert (send_chat.User, send_chat.Server) == ("120363001", "g.us")
   assert send_msg == {"reaction": "✅"}
+
+
+async def test_mark_read(tmp_path: Path):
+  class FakeReadClient:
+    def __init__(self) -> None:
+      self.calls: list[tuple[tuple[str, ...], dict[str, Any]]] = []
+      self.fail_error: Exception | None = None
+
+    async def mark_read(self, *message_ids: str, **kwargs: Any) -> None:
+      self.calls.append((message_ids, kwargs))
+      if self.fail_error is not None:
+        raise self.fail_error
+
+  backend = NeonizeBackend(str(tmp_path / "session.db"), "primary", "waypost")
+  fake_client = FakeReadClient()
+  backend._client = fake_client  # type: ignore[assignment]
+
+  read_time = datetime(2026, 3, 1, 12, 0, tzinfo=UTC)
+  await backend.mark_read(
+    "120363001@g.us",
+    ["msg-1", " msg-2 ", ""],
+    "972501234567@s.whatsapp.net",
+    read_time,
+  )
+  assert len(fake_client.calls) == 1
+  message_ids, kwargs = fake_client.calls[0]
+  assert message_ids == ("msg-1", "msg-2")
+  assert (kwargs["chat"].User, kwargs["chat"].Server) == ("120363001", "g.us")
+  assert (kwargs["sender"].User, kwargs["sender"].Server) == ("972501234567", "s.whatsapp.net")
+  assert kwargs["receipt"] is ReceiptType.READ
+  assert kwargs["timestamp"] == int(read_time.timestamp())
+
+  # Empty IDs are a no-op.
+  await backend.mark_read("120363001@g.us", ["", "  "], "972501234567@s.whatsapp.net")
+  assert len(fake_client.calls) == 1
+
+  # Empty sender falls back to chat JID (e.g. DM chats).
+  await backend.mark_read("972501234567@s.whatsapp.net", ["dm-1"], "")
+  dm_ids, dm_kwargs = fake_client.calls[1]
+  assert dm_ids == ("dm-1",)
+  assert (dm_kwargs["sender"].User, dm_kwargs["sender"].Server) == (
+    "972501234567",
+    "s.whatsapp.net",
+  )
+  assert dm_kwargs["timestamp"] is None
+
+  fake_client.fail_error = RuntimeError("receipt rejected")
+  with pytest.raises(WhatsAppSendError, match="receipt rejected"):
+    await backend.mark_read("120363001@g.us", ["msg-3"], "972501234567@s.whatsapp.net")
+
+
+async def test_mark_chat_read(tmp_path: Path):
+  class FakeAppStateClient:
+    def __init__(self) -> None:
+      self.patches: list[PatchInfo] = []
+      self.fail_error: Exception | None = None
+
+    async def send_app_state(self, patch_info: PatchInfo) -> None:
+      self.patches.append(patch_info)
+      if self.fail_error is not None:
+        raise self.fail_error
+
+  backend = NeonizeBackend(str(tmp_path / "session.db"), "primary", "waypost")
+  fake_client = FakeAppStateClient()
+  backend._client = fake_client  # type: ignore[assignment]
+
+  last_time = datetime(2026, 3, 1, 12, 30, tzinfo=UTC)
+  await backend.mark_chat_read(
+    "120363001.0:1@g.us",
+    last_message_timestamp=last_time,
+    last_message_id="msg-99",
+    last_message_sender_jid="972501234567.0:2@s.whatsapp.net",
+  )
+  assert len(fake_client.patches) == 1
+  patch = fake_client.patches[0]
+  assert patch.HasField("Timestamp")
+  assert patch.Timestamp > 1_000_000_000_000_000_000  # nanoseconds
+  assert patch.Type == PatchInfo.WAPatchName.REGULAR_LOW
+  assert len(patch.Mutations) == 1
+  mutation = patch.Mutations[0]
+  assert list(mutation.Index) == ["markChatAsRead", "120363001@g.us"]
+  assert mutation.Version == 3
+  action = mutation.Value.markChatAsReadAction
+  assert action.read is True
+  assert action.messageRange.lastMessageTimestamp == int(last_time.timestamp())
+  assert len(action.messageRange.messages) == 1
+  key = action.messageRange.messages[0].key
+  assert key.remoteJID == "120363001@g.us"
+  assert key.fromMe is False
+  assert key.ID == "msg-99"
+  assert key.participant == "972501234567@s.whatsapp.net"
+
+  # Without a last message key, sends chat-level range only.
+  await backend.mark_chat_read("972501234567@s.whatsapp.net")
+  dm_action = fake_client.patches[1].Mutations[0].Value.markChatAsReadAction
+  assert dm_action.read is True
+  assert list(dm_action.messageRange.messages) == []
+
+  # When last_message_from_me is True, participant is omitted.
+  await backend.mark_chat_read(
+    "120363001@g.us",
+    last_message_timestamp=last_time,
+    last_message_id="own-1",
+    last_message_sender_jid="972501234567@s.whatsapp.net",
+    last_message_from_me=True,
+  )
+  own_key = (
+    fake_client.patches[2].Mutations[0].Value.markChatAsReadAction.messageRange.messages[0].key
+  )
+  assert own_key.fromMe is True
+  assert not own_key.HasField("participant")
+
+  fake_client.fail_error = RuntimeError("app state failed")
+  with pytest.raises(WhatsAppSendError, match="app state failed"):
+    await backend.mark_chat_read("120363001@g.us")

@@ -14,7 +14,7 @@ import shlex
 import shutil
 import signal
 import sys
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timedelta
@@ -256,6 +256,7 @@ class Service:
       sender_resolver=self._message_history.resolve_sender_jid,
       backends={normalize_account_name(account.name): account.backend for account in self.accounts},
       clock=self.clock,
+      mark_as_read=settings.mark_as_read,
     )
     await self._connect_accounts(listen=not one_shot)
 
@@ -937,6 +938,29 @@ class _OfflineWhatsApp:
 
   def send_reaction(
     self, account: AccountName, jid: str, message_id: str, sender_jid: str, emoji: str
+  ) -> Awaitable[None]:
+    raise WhatsAppSendError("WhatsApp is not connected in action commands")
+
+  def mark_read(
+    self,
+    account: AccountName,
+    jid: str,
+    message_ids: str | Sequence[str],
+    sender_jid: str,
+    *,
+    timestamp: datetime | None = None,
+  ) -> Awaitable[None]:
+    raise WhatsAppSendError("WhatsApp is not connected in action commands")
+
+  def mark_chat_read(
+    self,
+    account: AccountName,
+    jid: str,
+    *,
+    last_message_timestamp: datetime | None = None,
+    last_message_id: str = "",
+    last_message_sender_jid: str = "",
+    last_message_from_me: bool = False,
   ) -> Awaitable[None]:
     raise WhatsAppSendError("WhatsApp is not connected in action commands")
 

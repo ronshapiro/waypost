@@ -7,7 +7,7 @@ This is what keeps neonize's quirks (plan §7) in one file and everything else t
 
 from __future__ import annotations
 
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -196,6 +196,7 @@ class RawMessage:
   timestamp: datetime  # tz-aware
   is_group: bool
   content: Any  # the waE2E `Message` protobuf
+  is_from_me: bool = False
 
 
 @dataclass(frozen=True)
@@ -298,6 +299,31 @@ class WhatsAppBackend(Protocol):
     self, jid: str, message_id: str, sender_jid: str, emoji: str
   ) -> SendResult:
     """React to a message with an emoji. Raises `WhatsAppSendError`."""
+    ...
+
+  async def mark_read(
+    self,
+    chat_jid: str,
+    message_ids: Sequence[str],
+    sender_jid: str,
+    timestamp: datetime | None = None,
+  ) -> None:
+    """Send read receipts for `message_ids` from `sender_jid` in `chat_jid`.
+
+    Raises `WhatsAppSendError`.
+    """
+    ...
+
+  async def mark_chat_read(
+    self,
+    chat_jid: str,
+    *,
+    last_message_timestamp: datetime | None = None,
+    last_message_id: str = "",
+    last_message_sender_jid: str = "",
+    last_message_from_me: bool = False,
+  ) -> None:
+    """Mark an entire chat/thread as read via app-state sync. Raises `WhatsAppSendError`."""
     ...
 
   async def download_media(self, kind: str, media: Any) -> bytes:

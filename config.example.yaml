@@ -33,6 +33,9 @@ alert_buffer_window: 2m
 # Global message bundling window
 buffer_window: 60s
 
+# Automatically mark messages claimed by actions as read (actions can override with mark_as_read)
+# mark_as_read: false
+
 # Routing rules map WhatsApp groups to actions
 rules:
   - group_jid: "120363000000000002@g.us" # Email Forwarding Group
