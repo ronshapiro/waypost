@@ -262,10 +262,12 @@ class Service:
     self._scheduler = DailyScheduler(self._action_tracker, self.clock)
     if one_shot:
       return
-    await self._prune_expired_messages_on_startup(settings.get_message_retention())
+    message_retention = settings.get_message_retention()
+    retention_by_group = self._message_retention_by_group(message_retention)
+    await self._prune_expired_messages_on_startup(message_retention, retention_by_group)
     await self._trim_action_caches(phase="startup")
     self._prune_task = asyncio.get_running_loop().create_task(
-      self._periodic_prune_loop(settings.get_message_retention()),
+      self._periodic_prune_loop(message_retention, retention_by_group),
       name="message-store-prune",
     )
     self._start_action_schedules()
@@ -473,30 +475,56 @@ class Service:
     message_id = result.message_id or f"sent_{int(sent_at.timestamp() * 1_000_000_000)}"
     await self._message_store.record_message(clean_chat, message_id, sender_jid, text, sent_at)
 
-  async def _prune_expired_messages_on_startup(self, retention: timedelta) -> None:
+  def _message_retention_by_group(self, default_retention: timedelta) -> dict[str, timedelta]:
+    by_group: dict[str, timedelta] = {}
+    for rule in self.loaded.rules:
+      clean_chat = to_non_agent_device(rule.group_jid)
+      effective_retention = (
+        rule.message_retention if rule.message_retention is not None else default_retention
+      )
+      if clean_chat in by_group:
+        by_group[clean_chat] = max(by_group[clean_chat], effective_retention)
+      else:
+        by_group[clean_chat] = effective_retention
+    return {
+      chat_jid: retention
+      for chat_jid, retention in by_group.items()
+      if retention != default_retention
+    }
+
+  async def _prune_expired_messages_on_startup(
+    self, retention: timedelta, retention_by_group: dict[str, timedelta] | None = None
+  ) -> None:
     try:
-      pruned = await self._message_store.prune_old_messages(retention, self.clock())
+      pruned = await self._message_store.prune_old_messages(
+        retention, self.clock(), retention_by_chat=retention_by_group
+      )
     except Exception as error:
       log.warning("[Main Warning] Failed to prune expired messages on startup: %s", error)
       return
     if pruned:
       log.info(
-        "[Main] Pruned %d expired message/reaction record(s) older than %s on startup",
+        "[Main] Pruned %d expired message/reaction record(s) on startup (default retention %s)",
         pruned,
         retention,
       )
 
-  async def _periodic_prune_loop(self, retention: timedelta) -> None:
+  async def _periodic_prune_loop(
+    self, retention: timedelta, retention_by_group: dict[str, timedelta] | None = None
+  ) -> None:
     while True:
       await asyncio.sleep(_MESSAGE_PRUNE_INTERVAL.total_seconds())
       try:
-        pruned = await self._message_store.prune_old_messages(retention, self.clock())
+        pruned = await self._message_store.prune_old_messages(
+          retention, self.clock(), retention_by_chat=retention_by_group
+        )
       except Exception as error:
         log.warning("[Main Warning] Periodic message prune failed: %s", error)
       else:
         if pruned:
           log.info(
-            "[Main] Periodically pruned %d expired message/reaction record(s) older than %s",
+            "[Main] Periodically pruned %d expired message/reaction record(s)"
+            " (default retention %s)",
             pruned,
             retention,
           )

@@ -88,6 +88,36 @@ async def test_prune_disabled_for_non_positive_retention(tmp_path: Path):
     storage.close()
 
 
+async def test_prune_old_messages_respects_per_chat_overrides(tmp_path: Path):
+  store, storage = await open_store(tmp_path / "messages.db")
+  short_chat = "short@g.us"
+  long_chat = "long@g.us"
+  default_chat = "default@g.us"
+  try:
+    for chat in (short_chat, long_chat, default_chat):
+      await store.record_message(chat, "m1", "222@s.whatsapp.net", "Old", NOW)
+      await store.record_reaction(chat, "m1", "333@s.whatsapp.net", "👍", NOW)
+
+    # 3 hours later: short (1h) and default (2h) are pruned; long (5h) is kept.
+    pruned = await store.prune_old_messages(
+      timedelta(hours=2),
+      NOW + timedelta(hours=3),
+      retention_by_chat={
+        short_chat: timedelta(hours=1),
+        long_chat: timedelta(hours=5),
+      },
+    )
+    assert pruned == 4
+    assert await store.get_messages_since(short_chat, NOW) == []
+    assert await store.get_reactions_for_message(short_chat, "m1") == []
+    assert await store.get_messages_since(default_chat, NOW) == []
+    assert await store.get_reactions_for_message(default_chat, "m1") == []
+    assert len(await store.get_messages_since(long_chat, NOW)) == 1
+    assert len(await store.get_reactions_for_message(long_chat, "m1")) == 1
+  finally:
+    storage.close()
+
+
 def test_sender_matches():
   assert sender_matches("111:3@s.whatsapp.net", ["111@s.whatsapp.net"])
   assert sender_matches("111@s.whatsapp.net", ["111"])
