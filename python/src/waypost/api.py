@@ -230,8 +230,9 @@ _DURATION_UNITS = {
   "s": 1.0,
   "m": 60.0,
   "h": 3600.0,
+  "d": 86400.0,
 }
-_DURATION_PART = re.compile(r"(\d+(?:\.\d+)?|\.\d+)(ns|us|µs|ms|s|m|h)")
+_DURATION_PART = re.compile(r"(\d+(?:\.\d+)?|\.\d+)(ns|us|µs|ms|s|m|h|d)")
 
 
 @dataclass(frozen=True)
@@ -249,11 +250,11 @@ class IncomingReaction:
 
 
 def parse_duration(value: object) -> timedelta:
-  """Accept Go duration strings ("5s", "2m", "1h30m", "720h") with explicit units."""
+  """Accept duration strings ("5s", "2m", "1h30m", "720h", "7d") with explicit units."""
   if isinstance(value, timedelta):
     return value
   if not isinstance(value, str):
-    raise ValueError(f"invalid duration format {value!r} (e.g. '5s', '15m')")
+    raise ValueError(f"invalid duration format {value!r} (e.g. '5s', '15m', '7d')")
   text = value.strip()
   sign = -1 if text.startswith("-") else 1
   body = text[1:] if text[:1] in ("+", "-") else text
@@ -262,11 +263,11 @@ def parse_duration(value: object) -> timedelta:
   while position < len(body):
     match = _DURATION_PART.match(body, position)
     if match is None:
-      raise ValueError(f"invalid duration format {value!r} (e.g. '5s', '15m')")
+      raise ValueError(f"invalid duration format {value!r} (e.g. '5s', '15m', '7d')")
     seconds += float(match.group(1)) * _DURATION_UNITS[match.group(2)]
     position = match.end()
   if position == 0:
-    raise ValueError(f"invalid duration format {value!r} (e.g. '5s', '15m')")
+    raise ValueError(f"invalid duration format {value!r} (e.g. '5s', '15m', '7d')")
   return timedelta(seconds=sign * seconds)
 
 
