@@ -177,3 +177,62 @@ async def test_mark_read_and_mark_chat_read_retry_and_enforce_loop_thread():
     await asyncio.to_thread(service.mark_read, None, GROUP, "msg-2", "111@s.whatsapp.net")
   with pytest.raises(WrongThreadError, match="mark_chat_read"):
     await asyncio.to_thread(service.mark_chat_read, None, GROUP)
+
+
+@pytest.mark.parametrize(
+  ("method_name", "arguments"),
+  [
+    ("send_text", (None, GROUP, "hi")),
+    ("send_image", (None, GROUP, b"img")),
+    ("send_video", (None, GROUP, b"vid")),
+    ("send_audio", (None, GROUP, b"aud")),
+    ("send_document", (None, GROUP, b"doc")),
+    ("send_reaction", (None, GROUP, "msg-1", "111@s.whatsapp.net", "👍")),
+    ("mark_read", (None, GROUP, "msg-1", "111@s.whatsapp.net")),
+    ("mark_chat_read", (None, GROUP)),
+  ],
+)
+async def test_all_loop_bound_methods_fail_synchronously_off_loop_and_alert(
+  method_name: str, arguments: tuple[object, ...]
+):
+  service, _ = await make_service()
+  alerts = RecordingAlerts()
+  service._alerts = alerts  # pyright: ignore[reportPrivateUsage]
+  method = getattr(service, method_name)
+
+  with pytest.raises(WrongThreadError, match=method_name):
+    await asyncio.to_thread(method, *arguments)
+
+  assert [(level, source, context) for level, source, context, _ in alerts.reports] == [
+    ("error", "WrongThread", method_name)
+  ]
+
+
+async def test_media_sends_record_sent_text_and_reactions_do_not():
+  service, backend = await make_service()
+  recorded_sent: list[tuple[object, ...]] = []
+
+  async def on_sent(account: object, jid: str, text: str, result: SendResult) -> None:
+    recorded_sent.append((account, jid, text, result.message_id))
+
+  service._on_sent = on_sent  # pyright: ignore[reportPrivateUsage]
+
+  await service.send_image(None, GROUP, b"img")
+  await service.send_video(None, GROUP, b"vid", caption="clip")
+  await service.send_audio(None, GROUP, b"aud", ptt=True)
+  await service.send_document(None, GROUP, b"doc", file_name="notes.pdf")
+  await service.send_reaction(None, GROUP, "msg-1", "111@s.whatsapp.net", "✅")
+
+  assert backend.sent == [
+    (GROUP, "[image]"),
+    (GROUP, "clip"),
+    (GROUP, "[voice]"),
+    (GROUP, "notes.pdf"),
+    (GROUP, "[reaction:msg-1:111@s.whatsapp.net:✅]"),
+  ]
+  assert [(jid, text) for _, jid, text, _ in recorded_sent] == [
+    (GROUP, "[image]"),
+    (GROUP, "clip"),
+    (GROUP, "[voice]"),
+    (GROUP, "notes.pdf"),
+  ]
