@@ -188,6 +188,7 @@ class RawRule(_Model):
 
   group_jid: str = ""
   whatsapp_account: str = ""
+  message_retention: Duration | None = None
   actions: list[Any] = []
 
 
@@ -382,6 +383,9 @@ class AppConfig(_Model):
         f"invalid alert_whatsapp_account {alert_account!r}: account not found in accounts list"
       )
 
+    if self.message_retention is not None and self.message_retention <= timedelta(0):
+      errors.append(f"invalid message_retention {self.message_retention}: must be positive")
+
     if self.google_account and not is_valid_email_address(self.google_account):
       errors.append(f"invalid google_account {self.google_account!r}")
 
@@ -430,6 +434,7 @@ class Rule:
   info: RuleInfo
   actions: list[Action]
   whatsapp_account: str = PRIMARY_ACCOUNT
+  message_retention: timedelta | None = None
 
 
 @dataclass(frozen=True)
@@ -871,6 +876,12 @@ def load_config_data(
           f"{_rule_snippet(index, raw_entry)}"
         )
         continue
+      if raw_rule.message_retention is not None and raw_rule.message_retention <= timedelta(0):
+        rule_errors.append(
+          f"{info.description}: 'message_retention' must be positive\n"
+          f"{_rule_snippet(index, raw_entry)}"
+        )
+        continue
       if not raw_rule.actions:
         rule_errors.append(
           f"{info.description}: 'actions' is required and must not be empty\n"
@@ -903,6 +914,7 @@ def load_config_data(
             info=info,
             actions=valid_actions,
             whatsapp_account=resolved_account,
+            message_retention=raw_rule.message_retention,
           )
         )
     return LoadedConfig(
@@ -926,6 +938,8 @@ def load_config_data(
     rule_account = raw_rule.whatsapp_account.strip()
     if rule_account and not settings.has_account(rule_account):
       errors.append(f"{info.description}: whatsapp_account {rule_account!r} not found in accounts")
+    if raw_rule.message_retention is not None and raw_rule.message_retention <= timedelta(0):
+      errors.append(f"{info.description}: 'message_retention' must be positive")
     if not raw_rule.actions:
       errors.append(f"{info.description}: 'actions' is required and must not be empty")
       continue
@@ -951,6 +965,7 @@ def load_config_data(
         info=info,
         actions=actions,
         whatsapp_account=resolved_account,
+        message_retention=raw_rule.message_retention,
       )
     )
 

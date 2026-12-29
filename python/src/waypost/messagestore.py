@@ -8,7 +8,7 @@ this history and resolve participant identities through `waypost.api.MessageHist
 from __future__ import annotations
 
 import logging
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from datetime import datetime, timedelta
 
 from waypost.api import (
@@ -221,18 +221,69 @@ class MessageStore:
     )
     return [_reaction_from_row(row) for row in rows]
 
-  async def prune_old_messages(self, retention: timedelta, now: datetime) -> int:
-    """Delete messages and reactions older than `retention`. Returns total rows deleted."""
-    if retention <= timedelta(0):
-      return 0
-    cutoff = encode_timestamp(now - retention)
-    deleted_messages = await self._storage.fetch_all(
-      "DELETE FROM chat_messages WHERE created_at < ? RETURNING message_id", (cutoff,)
-    )
-    deleted_reactions = await self._storage.fetch_all(
-      "DELETE FROM chat_reactions WHERE created_at < ? RETURNING target_message_id", (cutoff,)
-    )
-    return len(deleted_messages) + len(deleted_reactions)
+  async def prune_old_messages(
+    self,
+    retention: timedelta,
+    now: datetime,
+    retention_by_chat: Mapping[str, timedelta] | None = None,
+  ) -> int:
+    """Delete messages and reactions older than `retention` (or per-chat override).
+
+    Returns total rows deleted.
+    """
+    normalized_overrides: dict[str, timedelta] = {}
+    if retention_by_chat:
+      for chat_jid, chat_retention in retention_by_chat.items():
+        clean_chat = to_non_agent_device(chat_jid)
+        if not clean_chat:
+          continue
+        normalized_overrides[clean_chat] = chat_retention
+
+    if not normalized_overrides:
+      if retention <= timedelta(0):
+        return 0
+      cutoff = encode_timestamp(now - retention)
+      deleted_messages = await self._storage.fetch_all(
+        "DELETE FROM chat_messages WHERE created_at < ? RETURNING message_id", (cutoff,)
+      )
+      deleted_reactions = await self._storage.fetch_all(
+        "DELETE FROM chat_reactions WHERE created_at < ? RETURNING target_message_id", (cutoff,)
+      )
+      return len(deleted_messages) + len(deleted_reactions)
+
+    total_deleted = 0
+    for chat_jid, chat_retention in normalized_overrides.items():
+      if chat_retention <= timedelta(0):
+        continue
+      cutoff = encode_timestamp(now - chat_retention)
+      deleted_messages = await self._storage.fetch_all(
+        "DELETE FROM chat_messages WHERE chat_jid = ? AND created_at < ? RETURNING message_id",
+        (chat_jid, cutoff),
+      )
+      deleted_reactions = await self._storage.fetch_all(
+        "DELETE FROM chat_reactions WHERE chat_jid = ? AND created_at < ?"
+        " RETURNING target_message_id",
+        (chat_jid, cutoff),
+      )
+      total_deleted += len(deleted_messages) + len(deleted_reactions)
+
+    if retention > timedelta(0):
+      override_chats = tuple(normalized_overrides)
+      placeholders = ", ".join("?" for _ in override_chats)
+      cutoff = encode_timestamp(now - retention)
+      deleted_messages = await self._storage.fetch_all(
+        f"DELETE FROM chat_messages WHERE chat_jid NOT IN ({placeholders}) AND created_at < ?"
+        " RETURNING message_id",
+        (*override_chats, cutoff),
+      )
+      deleted_reactions = await self._storage.fetch_all(
+        f"DELETE FROM chat_reactions WHERE chat_jid NOT IN ({placeholders}) AND created_at < ?"
+        " RETURNING target_message_id",
+        (*override_chats, cutoff),
+      )
+      total_deleted += len(deleted_messages) + len(deleted_reactions)
+
+    return total_deleted
 
 
 class MessageHistoryService:
