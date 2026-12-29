@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import re
 import time
 from dataclasses import dataclass
 from datetime import timedelta
@@ -13,8 +14,11 @@ import aiohttp
 from waypost.actions.email.subject import clean_subject_line
 from waypost.api import ActionContext, IncomingMessage, MediaType
 
-OLLAMA_SUBJECT_TIMEOUT = timedelta(seconds=120)
+OLLAMA_SUBJECT_TIMEOUT = timedelta(minutes=5)
+OLLAMA_SUBJECT_NUM_PREDICT = 8192
 _MAX_ERROR_LENGTH = 200
+_INLINE_THINK_BLOCK = re.compile(r"<think>.*?(?:</think>|$)", re.DOTALL | re.IGNORECASE)
+_THINK_PREFERENCE: tuple[str | bool | None, ...] = ("high", True, None)
 
 
 class OllamaSubjectError(RuntimeError):
@@ -46,51 +50,96 @@ def read_message_images(messages: list[IncomingMessage]) -> list[str]:
   return encoded_images
 
 
+def _strip_inline_thinking(text: str) -> str:
+  """Remove any `<think>...</think>` (or unclosed `<think>...`) blocks from model content."""
+  return _INLINE_THINK_BLOCK.sub("", text).strip()
+
+
+def _is_unsupported_think_error(status: int, error_message: str) -> bool:
+  return status == 400 and "think" in error_message.lower()
+
+
+async def _post_ollama_chat(
+  session: aiohttp.ClientSession,
+  url: str,
+  model: str,
+  user_message: dict[str, object],
+  *,
+  num_predict: int,
+) -> dict[str, object]:
+  """Call `/api/chat`, trying high thinking first and falling back if the model rejects `think`."""
+  for index, think_value in enumerate(_THINK_PREFERENCE):
+    payload: dict[str, object] = {
+      "model": model,
+      "messages": [user_message],
+      "stream": False,
+      "options": {"num_predict": num_predict},
+    }
+    if think_value is not None:
+      payload["think"] = think_value
+
+    async with session.post(url, json=payload) as response:
+      if response.status != 200:
+        error_detail = ""
+        try:
+          error_body = await response.json(content_type=None)
+          if isinstance(error_body, dict) and error_body.get("error"):
+            error_detail = str(error_body["error"])
+        except (aiohttp.ClientError, ValueError):
+          error_detail = ""
+        has_fallback = index + 1 < len(_THINK_PREFERENCE)
+        if has_fallback and _is_unsupported_think_error(response.status, error_detail):
+          continue
+        if error_detail:
+          raise OllamaSubjectError(f"ollama returned HTTP status {response.status}: {error_detail}")
+        raise OllamaSubjectError(f"ollama returned HTTP status {response.status}")
+      reply = await response.json(content_type=None)
+      if not isinstance(reply, dict):
+        raise OllamaSubjectError("decode ollama response: not a JSON object")
+      return reply
+  raise OllamaSubjectError("ollama request failed")
+
+
 async def extract_subject_with_ollama(
   ollama_url: str,
   model: str,
   prompt: str,
   images: list[str],
   timeout: timedelta = OLLAMA_SUBJECT_TIMEOUT,
+  *,
+  num_predict: int = OLLAMA_SUBJECT_NUM_PREDICT,
 ) -> tuple[str, float]:
   """Call Ollama `/api/chat` for one model and return `(subject, elapsed_seconds)`."""
   user_message: dict[str, object] = {"role": "user", "content": prompt}
   if images:
     user_message["images"] = images
-  payload: dict[str, object] = {
-    "model": model,
-    "messages": [user_message],
-    "stream": False,
-    "options": {"temperature": 0.0, "num_predict": 1024},
-  }
   url = ollama_url.rstrip("/") + "/api/chat"
   client_timeout = aiohttp.ClientTimeout(total=timeout.total_seconds())
   started_at = time.monotonic()
   try:
-    async with (
-      aiohttp.ClientSession(timeout=client_timeout) as session,
-      session.post(url, json=payload) as response,
-    ):
-      if response.status != 200:
-        raise OllamaSubjectError(f"ollama returned HTTP status {response.status}")
-      reply = await response.json(content_type=None)
+    async with aiohttp.ClientSession(timeout=client_timeout) as session:
+      reply = await _post_ollama_chat(session, url, model, user_message, num_predict=num_predict)
   except (aiohttp.ClientError, TimeoutError) as error:
     raise OllamaSubjectError(f"call ollama: {error or type(error).__name__}") from error
   except ValueError as error:
     raise OllamaSubjectError(f"decode ollama response: {error}") from error
   elapsed_seconds = time.monotonic() - started_at
 
-  if not isinstance(reply, dict):
-    raise OllamaSubjectError("decode ollama response: not a JSON object")
   if error_value := reply.get("error"):
     raise OllamaSubjectError(f"ollama error: {error_value}")
 
   message = reply.get("message")
   raw_content = ""
+  thinking_text = ""
   if isinstance(message, dict):
-    raw_content = str(message.get("content") or message.get("thinking") or "")
-  subject = clean_subject_line(raw_content)
+    raw_content = str(message.get("content") or "")
+    thinking_text = str(message.get("thinking") or "")
+  subject = clean_subject_line(_strip_inline_thinking(raw_content))
   if not subject:
+    if thinking_text and reply.get("done_reason") == "length":
+      raise OllamaSubjectError("ollama exhausted token budget while thinking")
+    if thinking_text:
+      raise OllamaSubjectError("ollama returned thinking without a final subject")
     raise OllamaSubjectError("ollama returned empty subject")
   return subject, elapsed_seconds
 
