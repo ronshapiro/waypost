@@ -6,6 +6,7 @@ import asyncio
 import base64
 from pathlib import Path
 
+import pytest
 from aiohttp import web
 
 from fakes import FakeClock, FakeContext
@@ -13,7 +14,9 @@ from waypost.actions.email import EmailAction
 from waypost.actions.email.config import EmailConfig
 from waypost.actions.email.subject import build_agy_batch_subject_prompt
 from waypost.actions.email.subject_comparison import (
+  OLLAMA_SUBJECT_NUM_PREDICT,
   ModelComparisonResult,
+  OllamaSubjectError,
   extract_subject_with_ollama,
   format_comparison_report,
   read_message_images,
@@ -123,9 +126,100 @@ async def test_extract_subject_with_ollama_calls_chat_api():
   assert elapsed >= 0.0
   assert len(seen_payloads) == 1
   assert seen_payloads[0]["model"] == "gemma4:e2b"
+  assert seen_payloads[0]["think"] == "high"
+  options = seen_payloads[0]["options"]
+  assert isinstance(options, dict)
+  assert options == {"num_predict": OLLAMA_SUBJECT_NUM_PREDICT}
   messages = seen_payloads[0]["messages"]
   assert isinstance(messages, list)
   assert messages[0]["images"] == ["abc123"]
+
+
+async def test_extract_subject_with_ollama_falls_back_when_think_level_unsupported():
+  seen_think_values: list[object] = []
+
+  async def handle_chat(request: web.Request) -> web.Response:
+    payload = await request.json()
+    think_value = payload.get("think", "<omitted>")
+    seen_think_values.append(think_value)
+    if think_value == "high":
+      return web.json_response(
+        {"error": 'think value "high" is not supported for this model'}, status=400
+      )
+    if think_value is True:
+      return web.json_response({"error": "model does not support thinking"}, status=400)
+    return web.json_response({"message": {"content": "School trip update"}})
+
+  application = web.Application()
+  application.router.add_post("/api/chat", handle_chat)
+  runner = web.AppRunner(application)
+  await runner.setup()
+  site = web.TCPSite(runner, "127.0.0.1", 0)
+  await site.start()
+  try:
+    port = site._server.sockets[0].getsockname()[1]  # type: ignore[union-attr]
+    subject, _ = await extract_subject_with_ollama(
+      f"http://127.0.0.1:{port}", "plain-model", "Prompt text", []
+    )
+  finally:
+    await runner.cleanup()
+
+  assert subject == "School trip update"
+  assert seen_think_values == ["high", True, "<omitted>"]
+
+
+async def test_extract_subject_with_ollama_never_uses_thinking_as_subject():
+  async def handle_chat(_request: web.Request) -> web.Response:
+    return web.json_response(
+      {
+        "done_reason": "length",
+        "message": {
+          "content": "",
+          "thinking": "Thinking Process:\n\n1. Analyze the request...",
+        },
+      }
+    )
+
+  application = web.Application()
+  application.router.add_post("/api/chat", handle_chat)
+  runner = web.AppRunner(application)
+  await runner.setup()
+  site = web.TCPSite(runner, "127.0.0.1", 0)
+  await site.start()
+  try:
+    port = site._server.sockets[0].getsockname()[1]  # type: ignore[union-attr]
+    with pytest.raises(OllamaSubjectError, match="exhausted token budget while thinking"):
+      await extract_subject_with_ollama(f"http://127.0.0.1:{port}", "qwen3.5:4b", "Prompt text", [])
+  finally:
+    await runner.cleanup()
+
+
+async def test_extract_subject_with_ollama_strips_inline_think_tags():
+  async def handle_chat(_request: web.Request) -> web.Response:
+    return web.json_response(
+      {
+        "done_reason": "stop",
+        "message": {
+          "content": "<think>\nThinking Process:\nStep 1...\n</think>\nהרשמה לפסטיבל מוזיקה"
+        },
+      }
+    )
+
+  application = web.Application()
+  application.router.add_post("/api/chat", handle_chat)
+  runner = web.AppRunner(application)
+  await runner.setup()
+  site = web.TCPSite(runner, "127.0.0.1", 0)
+  await site.start()
+  try:
+    port = site._server.sockets[0].getsockname()[1]  # type: ignore[union-attr]
+    subject, _ = await extract_subject_with_ollama(
+      f"http://127.0.0.1:{port}", "qwen3.5:4b", "Prompt text", []
+    )
+  finally:
+    await runner.cleanup()
+
+  assert subject == "הרשמה לפסטיבל מוזיקה"
 
 
 async def test_run_subject_comparison_posts_report_to_group(tmp_path: Path):
