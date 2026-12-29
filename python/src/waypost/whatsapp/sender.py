@@ -6,15 +6,16 @@ Implements `api.WhatsAppSender`, including the wrong-thread safety net from plan
 from __future__ import annotations
 
 import asyncio
+import functools
 import logging
 from collections.abc import Awaitable, Callable, Sequence
 from datetime import datetime, timedelta
-from typing import Any
+from typing import Concatenate
 
 from waypost.api import AccountName, AlertLevel, AlertSink, WrongThreadError
 from waypost.outbox import Outbox
 from waypost.whatsapp.accounts import AccountRegistry
-from waypost.whatsapp.backend import SendResult, WhatsAppSendError
+from waypost.whatsapp.backend import SendResult, WhatsAppBackend, WhatsAppSendError
 
 log = logging.getLogger(__name__)
 
@@ -32,6 +33,25 @@ _WRONG_THREAD_HINT = (
 
 
 SentMessageCallback = Callable[[AccountName, str, str, SendResult], Awaitable[None]]
+
+
+def _require_loop_thread[**Parameters, ReturnType](
+  method: Callable[Concatenate[WhatsAppService, Parameters], ReturnType],
+) -> Callable[Concatenate[WhatsAppService, Parameters], ReturnType]:
+  """Fail synchronously with `WrongThreadError` if called off the service's event loop."""
+  method_name = method.__name__
+
+  @functools.wraps(method)
+  def wrapper(
+    self: WhatsAppService, *arguments: Parameters.args, **keyword_arguments: Parameters.kwargs
+  ) -> ReturnType:
+    if not self._on_loop_thread():
+      raise self._wrong_thread(
+        method_name, f"{method_name} called off the service loop. {_WRONG_THREAD_HINT}"
+      )
+    return method(self, *arguments, **keyword_arguments)
+
+  return wrapper
 
 
 class WhatsAppService:
@@ -57,56 +77,50 @@ class WhatsAppService:
     except RuntimeError:
       return False
 
+  @_require_loop_thread
   def send_text(self, account: AccountName, jid: str, text: str) -> Awaitable[None]:
-    """Plain `def` so a call from the wrong thread fails immediately, not silently."""
-    if not self._on_loop_thread():
-      raise self._wrong_thread(
-        "send_text", f"send_text called off the service loop. {_WRONG_THREAD_HINT}"
-      )
     return self._send_with_retry(
       account,
       jid,
-      lambda client: client.backend.send_text(jid, text),
+      lambda backend: backend.send_text(jid, text),
       outbox_text=text,
       sent_text=text,
     )
 
+  @_require_loop_thread
   def send_image(
     self, account: AccountName, jid: str, image: bytes, caption: str = ""
   ) -> Awaitable[None]:
-    """Plain `def` so a call from the wrong thread fails immediately, not silently."""
-    return self._enqueue_send(
-      "send_image",
+    return self._send_with_retry(
       account,
       jid,
-      lambda client: client.backend.send_image(jid, image, caption),
+      lambda backend: backend.send_image(jid, image, caption),
       sent_text=caption or "[image]",
     )
 
+  @_require_loop_thread
   def send_video(
     self, account: AccountName, jid: str, video: bytes, caption: str = ""
   ) -> Awaitable[None]:
-    """Plain `def` so a call from the wrong thread fails immediately, not silently."""
-    return self._enqueue_send(
-      "send_video",
+    return self._send_with_retry(
       account,
       jid,
-      lambda client: client.backend.send_video(jid, video, caption),
+      lambda backend: backend.send_video(jid, video, caption),
       sent_text=caption or "[video]",
     )
 
+  @_require_loop_thread
   def send_audio(
     self, account: AccountName, jid: str, audio: bytes, ptt: bool = False
   ) -> Awaitable[None]:
-    """Plain `def` so a call from the wrong thread fails immediately, not silently."""
-    return self._enqueue_send(
-      "send_audio",
+    return self._send_with_retry(
       account,
       jid,
-      lambda client: client.backend.send_audio(jid, audio, ptt=ptt),
+      lambda backend: backend.send_audio(jid, audio, ptt=ptt),
       sent_text="[voice]" if ptt else "[audio]",
     )
 
+  @_require_loop_thread
   def send_document(
     self,
     account: AccountName,
@@ -116,55 +130,26 @@ class WhatsAppService:
     file_name: str = "",
     mime_type: str = "",
   ) -> Awaitable[None]:
-    """Plain `def` so a call from the wrong thread fails immediately, not silently."""
-    return self._enqueue_send(
-      "send_document",
+    return self._send_with_retry(
       account,
       jid,
-      lambda client: client.backend.send_document(
+      lambda backend: backend.send_document(
         jid, document, caption=caption, file_name=file_name, mime_type=mime_type
       ),
       sent_text=caption or file_name or "[document]",
     )
 
-  def _enqueue_send(
-    self,
-    method: str,
-    account: AccountName,
-    jid: str,
-    operation: Callable[[Any], Awaitable[SendResult]],
-    *,
-    sent_text: str,
-  ) -> Awaitable[None]:
-    if not self._on_loop_thread():
-      raise self._wrong_thread(
-        method, f"{method} called off the service loop. {_WRONG_THREAD_HINT}"
-      )
-    return self._send_with_retry(
-      account,
-      jid,
-      operation,
-      outbox_text=None,
-      sent_text=sent_text,
-    )
-
+  @_require_loop_thread
   def send_reaction(
     self, account: AccountName, jid: str, message_id: str, sender_jid: str, emoji: str
   ) -> Awaitable[None]:
-    """Plain `def` so a call from the wrong thread fails immediately, not silently."""
-    if not self._on_loop_thread():
-      raise self._wrong_thread(
-        "send_reaction", f"send_reaction called off the service loop. {_WRONG_THREAD_HINT}"
-      )
     return self._send_with_retry(
       account,
       jid,
-      lambda client: client.backend.send_reaction(jid, message_id, sender_jid, emoji),
-      outbox_text=None,
-      sent_text="",
-      record_sent=False,
+      lambda backend: backend.send_reaction(jid, message_id, sender_jid, emoji),
     )
 
+  @_require_loop_thread
   def mark_read(
     self,
     account: AccountName,
@@ -174,11 +159,6 @@ class WhatsAppService:
     *,
     timestamp: datetime | None = None,
   ) -> Awaitable[None]:
-    """Plain `def` so a call from the wrong thread fails immediately, not silently."""
-    if not self._on_loop_thread():
-      raise self._wrong_thread(
-        "mark_read", f"mark_read called off the service loop. {_WRONG_THREAD_HINT}"
-      )
     raw_message_ids = (message_ids,) if isinstance(message_ids, str) else message_ids
     cleaned_message_ids = tuple(
       message_id.strip() for message_id in raw_message_ids if message_id.strip()
@@ -188,14 +168,12 @@ class WhatsAppService:
     return self._send_with_retry(
       account,
       jid,
-      lambda client: client.backend.mark_read(jid, cleaned_message_ids, sender_jid, timestamp),
-      outbox_text=None,
-      sent_text="",
-      record_sent=False,
+      lambda backend: backend.mark_read(jid, cleaned_message_ids, sender_jid, timestamp),
       operation_label="mark messages as read",
       success_message=f"Marked {len(cleaned_message_ids)} message(s) as read in {jid}",
     )
 
+  @_require_loop_thread
   def mark_chat_read(
     self,
     account: AccountName,
@@ -206,24 +184,16 @@ class WhatsAppService:
     last_message_sender_jid: str = "",
     last_message_from_me: bool = False,
   ) -> Awaitable[None]:
-    """Plain `def` so a call from the wrong thread fails immediately, not silently."""
-    if not self._on_loop_thread():
-      raise self._wrong_thread(
-        "mark_chat_read", f"mark_chat_read called off the service loop. {_WRONG_THREAD_HINT}"
-      )
     return self._send_with_retry(
       account,
       jid,
-      lambda client: client.backend.mark_chat_read(
+      lambda backend: backend.mark_chat_read(
         jid,
         last_message_timestamp=last_message_timestamp,
         last_message_id=last_message_id,
         last_message_sender_jid=last_message_sender_jid,
         last_message_from_me=last_message_from_me,
       ),
-      outbox_text=None,
-      sent_text="",
-      record_sent=False,
       operation_label="mark chat as read",
       success_message=f"Marked chat {jid} as read",
     )
@@ -246,7 +216,7 @@ class WhatsAppService:
       self._send_with_retry(
         account,
         jid,
-        lambda client: client.backend.send_text(jid, text),
+        lambda backend: backend.send_text(jid, text),
         outbox_text=text,
         sent_text=text,
       ),
@@ -272,11 +242,10 @@ class WhatsAppService:
     self,
     account: AccountName,
     jid: str,
-    send_fn: Callable[[Any], Awaitable[SendResult | None]],
+    operation: Callable[[WhatsAppBackend], Awaitable[SendResult | None]],
     *,
-    outbox_text: str | None,
-    sent_text: str,
-    record_sent: bool = True,
+    outbox_text: str | None = None,
+    sent_text: str | None = None,
     operation_label: str = "send message",
     success_message: str | None = None,
   ) -> None:
@@ -317,7 +286,7 @@ class WhatsAppService:
     last_error: WhatsAppSendError | None = None
     for attempt in range(1, _SEND_ATTEMPTS + 1):
       try:
-        result = await send_fn(client)
+        result = await operation(client.backend)
       except WhatsAppSendError as error:
         last_error = error
         if await add_to_outbox(extra_text=f" during send attempt {attempt}"):
@@ -338,7 +307,7 @@ class WhatsAppService:
           success_message or f"Sent message to {jid}",
           client.name,
         )
-        if record_sent and self._on_sent is not None and result is not None:
+        if sent_text is not None and self._on_sent is not None and result is not None:
           try:
             await self._on_sent(account, jid, sent_text, result)
           except Exception:
