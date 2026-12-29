@@ -550,6 +550,73 @@ def test_message_retention_default():
   assert load(ONE_EMAIL_RULE).settings.get_message_retention() == timedelta(hours=72)
 
 
+@pytest.mark.parametrize("value", ["0s", "-1h"])
+def test_message_retention_non_positive_global_error(value: str):
+  with pytest.raises(ConfigError, match="message_retention.*must be positive"):
+    load(f'message_retention: "{value}"\n' + ONE_EMAIL_RULE)
+
+
+def test_message_retention_rule_override():
+  config = load(
+    """
+message_retention: "48h"
+rules:
+  - group_jid: "123@g.us"
+    message_retention: "168h"
+    actions:
+      - email:
+          target: "test@example.com"
+  - group_jid: "456@g.us"
+    actions:
+      - email:
+          target: "test@example.com"
+"""
+  )
+  assert config.rules[0].message_retention == timedelta(hours=168)
+  assert config.rules[1].message_retention is None
+
+
+@pytest.mark.parametrize("value", ["0s", "-30m"])
+def test_message_retention_non_positive_rule_error(value: str):
+  with pytest.raises(ConfigError, match="message_retention.*must be positive"):
+    load(
+      f"""
+rules:
+  - group_jid: "123@g.us"
+    message_retention: "{value}"
+    actions:
+      - email:
+          target: "test@example.com"
+"""
+    )
+
+
+def test_message_retention_non_positive_rule_skipped_in_degraded_mode():
+  config = load_config_data(
+    yaml.safe_load(
+      """
+rules:
+  - group_jid: "123@g.us"
+    message_retention: "0s"
+    actions:
+      - email:
+          target: "test@example.com"
+  - group_jid: "456@g.us"
+    message_retention: "24h"
+    actions:
+      - email:
+          target: "test@example.com"
+"""
+    ),
+    build_registry(),
+    skip_invalid_rules=True,
+  )
+  assert len(config.rules) == 1
+  assert config.rules[0].group_jid == "456@g.us"
+  assert config.rules[0].message_retention == timedelta(hours=24)
+  assert any("message_retention" in error for error in config.validation_errors)
+
+
 # --- mark_as_read ---------------------------------------------------------------------
 
 
@@ -765,7 +832,7 @@ def test_skip_invalid_rules_includes_group_jid_allowed_fields_and_source_lines(t
   rule_error, action_error = loaded.validation_errors
   assert 'rule #2 (group_jid: "456@g.us")' in rule_error
   assert "unknown field 'bogus_rule_field'" in rule_error
-  assert "allowed: group_jid, whatsapp_account, actions" in rule_error
+  assert "allowed: group_jid, whatsapp_account, message_retention, actions" in rule_error
   assert "Source (lines 10-14):" in rule_error
   assert "11:     bogus_rule_field: true" in rule_error
 
