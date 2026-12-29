@@ -166,6 +166,7 @@ class IncomingMessage:
   quoted_message_id: str | None = None
   quoted_sender: str | None = None
   quoted_text: str | None = None
+  is_from_me: bool = False
 
   def sender_display(self) -> str:
     """Name, else formatted phone, else the JID user part, else "Unknown"."""
@@ -277,6 +278,8 @@ class ActionConfig(BaseModel):
 
   model_config = ConfigDict(extra="forbid")
 
+  mark_as_read: bool | None = None
+
   def with_defaults(self, defaults: Defaults) -> Self:
     """Return a copy with unset fields filled from the global `defaults`.
 
@@ -341,6 +344,7 @@ class Defaults:
   subject_comparison_ollama_models: tuple[str, ...] = ()
   idle_window: timedelta = timedelta(minutes=2)
   thread_retention: timedelta = timedelta(days=30)
+  mark_as_read: bool = False
 
 
 class AppConfigView(Protocol):
@@ -431,6 +435,14 @@ class Action(ABC):
   def max_buffer(self) -> timedelta | None:
     """Maximum wait from a batch's first message; None uses 4x window (at least 10s)."""
     return None
+
+  def mark_as_read(self) -> bool | None:
+    """Whether messages wanted by this action should be marked as read.
+
+    Returns `self.config.mark_as_read` by default; `None` falls back to the global
+    `mark_as_read` setting.
+    """
+    return self.config.mark_as_read
 
   async def handle(self, ctx: ActionContext, messages: list[IncomingMessage]) -> None:
     """Process messages (length 1 unless `batching` is BUFFERED). Schedule-only actions omit."""
@@ -535,6 +547,31 @@ class WhatsAppSender(Protocol):
     self, account: AccountName, jid: str, message_id: str, sender_jid: str, emoji: str
   ) -> Awaitable[None]: ...
 
+  def mark_read(
+    self,
+    account: AccountName,
+    jid: str,
+    message_ids: str | Sequence[str],
+    sender_jid: str,
+    *,
+    timestamp: datetime | None = None,
+  ) -> Awaitable[None]:
+    """Send read receipts for one or more messages from `sender_jid` in `jid`."""
+    ...
+
+  def mark_chat_read(
+    self,
+    account: AccountName,
+    jid: str,
+    *,
+    last_message_timestamp: datetime | None = None,
+    last_message_id: str = "",
+    last_message_sender_jid: str = "",
+    last_message_from_me: bool = False,
+  ) -> Awaitable[None]:
+    """Mark an entire chat/thread as read via WhatsApp app-state sync."""
+    ...
+
   def send_text_from_thread(
     self,
     account: AccountName,
@@ -542,6 +579,34 @@ class WhatsAppSender(Protocol):
     text: str,
     timeout: timedelta = timedelta(seconds=30),
   ) -> None: ...
+
+
+async def mark_messages_read(
+  whatsapp: WhatsAppSender,
+  account: AccountName,
+  messages: IncomingMessage | Sequence[IncomingMessage],
+  *,
+  timestamp: datetime | None = None,
+) -> None:
+  """Mark one or more `IncomingMessage`s as read via `whatsapp.mark_read`.
+
+  Groups messages by `(chat_jid, sender_jid)` to satisfy WhatsApp's single-sender-per-receipt
+  requirement, skipping messages sent by the account itself or missing a message ID.
+  """
+  items: Sequence[IncomingMessage] = (
+    (messages,) if isinstance(messages, IncomingMessage) else messages
+  )
+  grouped_message_ids: dict[tuple[str, str], list[str]] = {}
+  for message in items:
+    if message.is_from_me:
+      continue
+    message_id = message.id.strip()
+    if not message_id:
+      continue
+    key = (message.chat_jid, message.sender_jid)
+    grouped_message_ids.setdefault(key, []).append(message_id)
+  for (chat_jid, sender_jid), message_ids in grouped_message_ids.items():
+    await whatsapp.mark_read(account, chat_jid, message_ids, sender_jid, timestamp=timestamp)
 
 
 @dataclass(frozen=True)

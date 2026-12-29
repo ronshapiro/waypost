@@ -735,3 +735,84 @@ async def test_prune_table_before_deletes_expired_rows_and_validates_identifiers
       await prune_table_before(storage, "sample_cache", "updated_at; --", NOW)
   finally:
     storage.close()
+
+
+async def test_service_mark_as_read_global_override_and_code_api(tmp_path: Path):
+  class PreciseReadAction(Action):
+    type_name = "precise_read"
+    Config = ActionConfig
+
+    def validate(self, app: AppConfigView) -> list[str]:
+      return []
+
+    async def handle(self, ctx: ActionContext, messages: list[IncomingMessage]) -> None:
+      for message in messages:
+        if "read-msg" in message.text:
+          await ctx.whatsapp.mark_read(None, message.chat_jid, message.id, message.sender_jid)
+        if "read-chat" in message.text:
+          await ctx.whatsapp.mark_chat_read(
+            None,
+            message.chat_jid,
+            last_message_timestamp=message.timestamp,
+            last_message_id=message.id,
+            last_message_sender_jid=message.sender_jid,
+          )
+
+  other_group = "120363000000000003@g.us"
+  service, backends = make_service(
+    tmp_path,
+    PreciseReadAction,
+    mark_as_read=True,
+    rules=[
+      # Inherits global mark_as_read=True
+      {"group_jid": RULE_GROUP, "actions": [{"echo": {"reply": "pong"}}]},
+      # Overrides global mark_as_read=True with False, and marks explicitly from code
+      {"group_jid": other_group, "actions": [{"precise_read": {"mark_as_read": False}}]},
+    ],
+  )
+  await service.start()
+  try:
+    await backends["Primary"].deliver(group_message("auto read"))
+    await asyncio.sleep(0.05)
+    assert backends["Primary"].read_receipts == [
+      (RULE_GROUP, ("M1",), "972501234567@s.whatsapp.net", NOW)
+    ]
+
+    backends["Primary"].read_receipts.clear()
+    await backends["Primary"].deliver(
+      RawMessage(
+        id="M2",
+        chat_jid=other_group,
+        sender_jid="972501234567@s.whatsapp.net",
+        sender_alt_jid="",
+        push_name="Pat",
+        timestamp=NOW,
+        is_group=True,
+        content=Message(conversation="ignore me"),
+      )
+    )
+    await asyncio.sleep(0.05)
+    assert backends["Primary"].read_receipts == []
+    assert backends["Primary"].read_chats == []
+
+    await backends["Primary"].deliver(
+      RawMessage(
+        id="M3",
+        chat_jid=other_group,
+        sender_jid="972501234567@s.whatsapp.net",
+        sender_alt_jid="",
+        push_name="Pat",
+        timestamp=NOW,
+        is_group=True,
+        content=Message(conversation="read-msg and read-chat"),
+      )
+    )
+    await asyncio.sleep(0.05)
+    assert backends["Primary"].read_receipts == [
+      (other_group, ("M3",), "972501234567@s.whatsapp.net", None)
+    ]
+    assert backends["Primary"].read_chats == [
+      (other_group, NOW, "M3", "972501234567@s.whatsapp.net", False)
+    ]
+  finally:
+    await service.stop()

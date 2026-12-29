@@ -223,6 +223,7 @@ class AppConfig(_Model):
   idle_window: Duration | None = None
   thread_retention: Duration | None = None
   message_retention: Duration | None = None
+  mark_as_read: bool = False
 
   ollama_url: str = "http://127.0.0.1:11434"
   subject_comparison_group_jid: str = ""
@@ -284,6 +285,7 @@ class AppConfig(_Model):
       ),
       idle_window=self.get_idle_window(),
       thread_retention=self.get_thread_retention(),
+      mark_as_read=self.mark_as_read,
     )
 
   def get_calendar(self) -> str:

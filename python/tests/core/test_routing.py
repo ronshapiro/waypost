@@ -22,10 +22,17 @@ SENDER = "972501234567@s.whatsapp.net"
 NOW = datetime(2026, 3, 1, 12, 0, tzinfo=UTC)
 
 
-def text_message(text: str, chat: str = CHAT, is_group: bool = True) -> RawMessage:
+def text_message(
+  text: str,
+  chat: str = CHAT,
+  is_group: bool = True,
+  *,
+  message_id: str = "MSG1",
+  is_from_me: bool = False,
+) -> RawMessage:
   return RawMessage(
-    id="MSG1", chat_jid=chat, sender_jid=SENDER, sender_alt_jid="", push_name="Pat",
-    timestamp=NOW, is_group=is_group, content=Message(conversation=text),
+    id=message_id, chat_jid=chat, sender_jid=SENDER, sender_alt_jid="", push_name="Pat",
+    timestamp=NOW, is_group=is_group, content=Message(conversation=text), is_from_me=is_from_me,
   )  # fmt: skip
 
 
@@ -53,6 +60,8 @@ class Harness:
     self,
     actions: list[RecordingAction],
     buffer_window: timedelta | float = timedelta(seconds=0.03),
+    *,
+    mark_as_read: bool = False,
   ) -> None:
     self.backend = FakeBackend(connected=True, group_names={CHAT: "Test Group"})
     self.alerts = RecordingAlerts()
@@ -71,6 +80,7 @@ class Harness:
       tracker=self.tracker,
       buffer_window=window,
       clock=lambda: NOW,
+      mark_as_read=mark_as_read,
     )
 
   async def send(self, raw: RawMessage) -> None:
@@ -420,3 +430,87 @@ async def test_router_dispatches_reactions_to_actions_that_handle_reactions():
   assert reaction.target_message_id == "MSG1"
   assert reaction.emoji == "👍"
   assert reaction.sender_phone == "222"
+
+
+async def test_mark_as_read_defaults_off_and_respects_action_opt_in():
+  default_harness = Harness([RecordingAction()])
+  await default_harness.send(text_message("hello"))
+  assert default_harness.backend.read_receipts == []
+
+  opt_in_harness = Harness([RecordingAction(mark_as_read=True)])
+  await opt_in_harness.send(text_message("hello", message_id="M42"))
+  assert opt_in_harness.backend.read_receipts == [(CHAT, ("M42",), SENDER, NOW)]
+
+
+async def test_mark_as_read_global_and_action_override():
+  global_on = Harness([RecordingAction()], mark_as_read=True)
+  await global_on.send(text_message("hello", message_id="M1"))
+  assert global_on.backend.read_receipts == [(CHAT, ("M1",), SENDER, NOW)]
+
+  overridden_off = Harness([RecordingAction(mark_as_read=False)], mark_as_read=True)
+  await overridden_off.send(text_message("hello", message_id="M2"))
+  assert overridden_off.backend.read_receipts == []
+
+
+async def test_mark_as_read_only_applies_to_claimed_incoming_messages():
+  unclaimed = Harness([RecordingAction(wants=False, mark_as_read=True)], mark_as_read=True)
+  await unclaimed.send(text_message("ignored", message_id="M1"))
+  assert unclaimed.backend.read_receipts == []
+
+  # Action that wants the message opted out, while the action with mark_as_read=True skipped it.
+  split = Harness(
+    [
+      RecordingAction(wants=False, mark_as_read=True),
+      RecordingAction(wants=True, mark_as_read=False),
+    ],
+    mark_as_read=False,
+  )
+  await split.send(text_message("only second wants", message_id="M2"))
+  assert split.backend.read_receipts == []
+
+  # Multiple actions wanting the same message with mark_as_read=True only send one receipt.
+  deduped = Harness(
+    [RecordingAction(mark_as_read=True), RecordingAction(mark_as_read=True)],
+    mark_as_read=True,
+  )
+  await deduped.send(text_message("both want", message_id="M3"))
+  assert deduped.backend.read_receipts == [(CHAT, ("M3",), SENDER, NOW)]
+
+  # Own messages are never marked as read.
+  own_harness = Harness([RecordingAction(mark_as_read=True)], mark_as_read=True)
+  await own_harness.send(text_message("from me", message_id="M4", is_from_me=True))
+  assert own_harness.backend.read_receipts == []
+  assert own_harness.actions[0].calls[0][0].is_from_me is True
+
+
+async def test_mark_as_read_failure_does_not_block_action_delivery():
+  action = RecordingAction(mark_as_read=True)
+  harness = Harness([action])
+  harness.backend.send_errors.append("receipt failed")
+  await harness.send(text_message("still delivered", message_id="M5"))
+  assert len(action.calls) == 1
+  assert action.calls[0][0].text == "still delivered"
+  assert harness.backend.read_receipts == []
+
+
+async def test_mark_as_read_uses_receiving_account_backend():
+  primary_backend = FakeBackend(connected=True, group_names={CHAT: "Primary"})
+  second_backend = FakeBackend(connected=True, group_names={CHAT: "Second"})
+  second_action = RecordingAction(mark_as_read=True)
+  tracker = TaskTracker()
+  router = MessageRouter(
+    rules=[Rule(CHAT, RuleInfo(CHAT, 1), [second_action], whatsapp_account="second")],
+    backend=primary_backend,
+    contacts=ContactResolver(primary_backend),
+    backends={"primary": primary_backend, "second": second_backend},
+    context_for=lambda action: None,  # type: ignore[arg-type,return-value]
+    alerts=RecordingAlerts(),
+    tracker=tracker,
+    buffer_window=timedelta(seconds=0.01),
+    clock=lambda: NOW,
+  )
+
+  await router.handle_message(text_message("hi", message_id="M9"), account_name="second")
+  await tracker.wait(2)
+  assert primary_backend.read_receipts == []
+  assert second_backend.read_receipts == [(CHAT, ("M9",), SENDER, NOW)]

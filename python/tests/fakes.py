@@ -299,6 +299,10 @@ class FakeBackend:
   connect_error: Exception | None = None
   send_errors: list[str] = field(default_factory=list)  # one popped per failed send
   sent: list[tuple[str, str]] = field(default_factory=list)
+  read_receipts: list[tuple[str, tuple[str, ...], str, datetime | None]] = field(
+    default_factory=list
+  )
+  read_chats: list[tuple[str, datetime | None, str, str, bool]] = field(default_factory=list)
   connect_calls: int = 0
   disconnect_calls: int = 0
   group_names: dict[str, str] = field(default_factory=dict)
@@ -395,6 +399,40 @@ class FakeBackend:
     self.sent.append((jid, f"[reaction:{message_id}:{sender_jid}:{emoji}]"))
     self.sent_counter += 1
     return SendResult(message_id=f"sent_{self.sent_counter}", timestamp=None)
+
+  async def mark_read(
+    self,
+    chat_jid: str,
+    message_ids: Sequence[str],
+    sender_jid: str,
+    timestamp: datetime | None = None,
+  ) -> None:
+    if self.send_errors:
+      raise WhatsAppSendError(self.send_errors.pop(0))
+    cleaned_ids = tuple(message_id.strip() for message_id in message_ids if message_id.strip())
+    if cleaned_ids:
+      self.read_receipts.append((chat_jid, cleaned_ids, sender_jid, timestamp))
+
+  async def mark_chat_read(
+    self,
+    chat_jid: str,
+    *,
+    last_message_timestamp: datetime | None = None,
+    last_message_id: str = "",
+    last_message_sender_jid: str = "",
+    last_message_from_me: bool = False,
+  ) -> None:
+    if self.send_errors:
+      raise WhatsAppSendError(self.send_errors.pop(0))
+    self.read_chats.append(
+      (
+        chat_jid,
+        last_message_timestamp,
+        last_message_id,
+        last_message_sender_jid,
+        last_message_from_me,
+      )
+    )
 
   async def download_media(self, kind: str, media: object) -> bytes:
     if self.media_bytes is None:
@@ -558,7 +596,8 @@ class RecordingAction(Action):
   Config = ActionConfig
 
   def __init__(self, key: str = "", type_name: str = "recording", **options: object) -> None:
-    super().__init__(ActionConfig(), None)  # type: ignore[arg-type]
+    mark_as_read_option: bool | None = options.get("mark_as_read")  # type: ignore[assignment]
+    super().__init__(ActionConfig(mark_as_read=mark_as_read_option), None)  # type: ignore[arg-type]
     # Real actions set these as class attributes; the fake sets them per instance.
     setattr(self, "type_name", type_name)  # noqa: B010
     self.key = key
@@ -666,6 +705,29 @@ class SentReaction:
   emoji: str
 
 
+@dataclass(frozen=True)
+class MarkedRead:
+  """One recorded `FakeWhatsApp.mark_read` call."""
+
+  account: AccountName
+  jid: str
+  message_ids: tuple[str, ...]
+  sender_jid: str
+  timestamp: datetime | None = None
+
+
+@dataclass(frozen=True)
+class MarkedChatRead:
+  """One recorded `FakeWhatsApp.mark_chat_read` call."""
+
+  account: AccountName
+  jid: str
+  last_message_timestamp: datetime | None = None
+  last_message_id: str = ""
+  last_message_sender_jid: str = ""
+  last_message_from_me: bool = False
+
+
 @dataclass
 class FakeWhatsApp:
   """A `WhatsAppSender` that records (account, jid, text); `fail_with` makes sends raise."""
@@ -676,6 +738,8 @@ class FakeWhatsApp:
   sent_audios: list[SentAudio] = field(default_factory=list)
   sent_documents: list[SentDocument] = field(default_factory=list)
   sent_reactions: list[SentReaction] = field(default_factory=list)
+  marked_read: list[MarkedRead] = field(default_factory=list)
+  marked_chats_read: list[MarkedChatRead] = field(default_factory=list)
   fail_with: str | None = None
 
   def send_text(self, account: AccountName, jid: str, text: str) -> Awaitable[None]:
@@ -748,6 +812,52 @@ class FakeWhatsApp:
       if self.fail_with is not None:
         raise WhatsAppSendError(self.fail_with)
       self.sent_reactions.append(SentReaction(account, jid, message_id, sender_jid, emoji))
+
+    return send()
+
+  def mark_read(
+    self,
+    account: AccountName,
+    jid: str,
+    message_ids: str | Sequence[str],
+    sender_jid: str,
+    *,
+    timestamp: datetime | None = None,
+  ) -> Awaitable[None]:
+    raw_ids = (message_ids,) if isinstance(message_ids, str) else message_ids
+    cleaned_ids = tuple(message_id.strip() for message_id in raw_ids if message_id.strip())
+
+    async def send() -> None:
+      if self.fail_with is not None:
+        raise WhatsAppSendError(self.fail_with)
+      if cleaned_ids:
+        self.marked_read.append(MarkedRead(account, jid, cleaned_ids, sender_jid, timestamp))
+
+    return send()
+
+  def mark_chat_read(
+    self,
+    account: AccountName,
+    jid: str,
+    *,
+    last_message_timestamp: datetime | None = None,
+    last_message_id: str = "",
+    last_message_sender_jid: str = "",
+    last_message_from_me: bool = False,
+  ) -> Awaitable[None]:
+    async def send() -> None:
+      if self.fail_with is not None:
+        raise WhatsAppSendError(self.fail_with)
+      self.marked_chats_read.append(
+        MarkedChatRead(
+          account,
+          jid,
+          last_message_timestamp,
+          last_message_id,
+          last_message_sender_jid,
+          last_message_from_me,
+        )
+      )
 
     return send()
 

@@ -15,7 +15,8 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import logging
-from collections.abc import Awaitable, Callable, Iterable
+import time
+from collections.abc import Awaitable, Callable, Iterable, Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -31,13 +32,31 @@ from neonize.aioze.events import (
   PairStatusEv,
   StreamReplacedEv,
 )
-from neonize.proto.Neonize_pb2 import JID, GroupLinkedParent, GroupParent
+from neonize.proto.Neonize_pb2 import (
+  JID,
+  GroupLinkedParent,
+  GroupParent,
+  MutationInfo,
+  PatchInfo,
+)
+from neonize.proto.waCommon.WACommon_pb2 import MessageKey
 from neonize.proto.waCompanionReg.WAWebProtobufsCompanionReg_pb2 import DeviceProps
 from neonize.proto.waE2E.WAWebProtobufsE2E_pb2 import Message
-from neonize.utils.enum import GroupMemberAddMode, ParticipantChange, ParticipantRequestChange
+from neonize.proto.waSyncAction.WAWebProtobufSyncAction_pb2 import (
+  MarkChatAsReadAction,
+  SyncActionMessage,
+  SyncActionMessageRange,
+  SyncActionValue,
+)
+from neonize.utils.enum import (
+  GroupMemberAddMode,
+  ParticipantChange,
+  ParticipantRequestChange,
+  ReceiptType,
+)
 from neonize.utils.jid import Jid2String, build_jid
 
-from waypost.api import split_jid
+from waypost.api import is_group, split_jid
 from waypost.groupcache import GroupRecord, SubgroupRecord
 from waypost.whatsapp.backend import (
   BackendListener,
@@ -247,6 +266,51 @@ class NeonizeBackend(WhatsAppBackend):
       return await self._client.send_message(chat, reaction)
 
     return await _run_send(send())
+
+  async def mark_read(
+    self,
+    chat_jid: str,
+    message_ids: Sequence[str],
+    sender_jid: str,
+    timestamp: datetime | None = None,
+  ) -> None:
+    cleaned_message_ids = [message_id.strip() for message_id in message_ids if message_id.strip()]
+    if not cleaned_message_ids:
+      return
+    chat = to_neonize_jid(chat_jid)
+    sender = to_neonize_jid(sender_jid or chat_jid)
+    timestamp_seconds = int(timestamp.timestamp()) if timestamp is not None else None
+    try:
+      await self._client.mark_read(
+        *cleaned_message_ids,
+        chat=chat,
+        sender=sender,
+        receipt=ReceiptType.READ,
+        timestamp=timestamp_seconds,
+      )
+    except Exception as error:
+      raise WhatsAppSendError(str(error) or type(error).__name__) from error
+
+  async def mark_chat_read(
+    self,
+    chat_jid: str,
+    *,
+    last_message_timestamp: datetime | None = None,
+    last_message_id: str = "",
+    last_message_sender_jid: str = "",
+    last_message_from_me: bool = False,
+  ) -> None:
+    patch = _build_mark_chat_read_patch(
+      chat_jid,
+      last_message_timestamp=last_message_timestamp,
+      last_message_id=last_message_id,
+      last_message_sender_jid=last_message_sender_jid,
+      last_message_from_me=last_message_from_me,
+    )
+    try:
+      await self._client.send_app_state(patch)
+    except Exception as error:
+      raise WhatsAppSendError(str(error) or type(error).__name__) from error
 
   async def download_media(self, kind: str, media: Any) -> bytes:
     field = _DOWNLOAD_FIELD.get(kind, kind)
@@ -590,6 +654,78 @@ def _parse_send_timestamp(raw_timestamp: int) -> datetime | None:
   return datetime.fromtimestamp(seconds, tz=UTC)
 
 
+def _build_mark_chat_read_patch(
+  chat_jid: str,
+  *,
+  last_message_timestamp: datetime | None = None,
+  last_message_id: str = "",
+  last_message_sender_jid: str = "",
+  last_message_from_me: bool = False,
+  now_nanoseconds: int | None = None,
+) -> PatchInfo:
+  """Build the App State Sync `PatchInfo` protobuf that marks a chat as read across devices.
+
+  WhatsApp has two distinct "read" operations:
+  - `client.mark_read(...)` sends read receipts for specific message IDs (blue ticks).
+  - Marking an entire chat/thread as read (clearing its unread badge across linked devices
+    without needing every message ID) is an App State Sync mutation (`markChatAsRead` in the
+    `regular_low` collection), the same mechanism WhatsApp uses to sync pin/archive/mute state.
+
+  `whatsmeow` provides `appstate.BuildMarkChatAsRead` (in `appstate/encode.go`) to construct
+  this mutation, but `neonize` does not wrap that helper — it only exposes the raw
+  `client.send_app_state(PatchInfo)` call. This function constructs the equivalent `PatchInfo`
+  protobuf payload in Python.
+
+  Note: `goneonize`'s `DecodePatchInfo` dereferences `PatchInfo.Timestamp` without a nil check
+  and interprets it as Unix nanoseconds (`time.Unix(0, *patchInfo.Timestamp)`), so `Timestamp`
+  must always be populated.
+  """
+  normalized_chat_jid = normalize_jid(chat_jid)
+  current_nanoseconds = time.time_ns() if now_nanoseconds is None else now_nanoseconds
+  current_milliseconds = current_nanoseconds // 1_000_000
+  last_timestamp_seconds = (
+    int(last_message_timestamp.timestamp())
+    if last_message_timestamp is not None
+    else current_nanoseconds // 1_000_000_000
+  )
+  cleaned_message_id = last_message_id.strip()
+  if cleaned_message_id:
+    participant = (
+      normalize_jid(last_message_sender_jid)
+      if not last_message_from_me
+      and is_group(normalized_chat_jid)
+      and last_message_sender_jid.strip()
+      else None
+    )
+    message_key = MessageKey(
+      remoteJID=normalized_chat_jid,
+      fromMe=last_message_from_me,
+      ID=cleaned_message_id,
+      participant=participant,
+    )
+    message_range = SyncActionMessageRange(
+      lastMessageTimestamp=last_timestamp_seconds,
+      messages=[SyncActionMessage(key=message_key, timestamp=last_timestamp_seconds)],
+    )
+  else:
+    message_range = SyncActionMessageRange(lastMessageTimestamp=last_timestamp_seconds)
+
+  return PatchInfo(
+    Timestamp=current_nanoseconds,
+    Type=PatchInfo.WAPatchName.REGULAR_LOW,
+    Mutations=[
+      MutationInfo(
+        Index=["markChatAsRead", normalized_chat_jid],
+        Version=3,
+        Value=SyncActionValue(
+          timestamp=current_milliseconds,
+          markChatAsReadAction=MarkChatAsReadAction(read=True, messageRange=message_range),
+        ),
+      )
+    ],
+  )
+
+
 def _raw_message(event: Any) -> RawMessage:
   info = event.Info
   source = info.MessageSource
@@ -602,6 +738,7 @@ def _raw_message(event: Any) -> RawMessage:
     timestamp=datetime.fromtimestamp(info.Timestamp / 1000, tz=UTC),  # Unix milliseconds
     is_group=source.IsGroup,
     content=event.Message,
+    is_from_me=source.IsFromMe,
   )
 
 

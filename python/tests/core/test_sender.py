@@ -1,7 +1,7 @@
 """WhatsAppService: retries, and the wrong-thread safety net (plan §4.4)."""
 
 import asyncio
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -134,3 +134,46 @@ async def test_send_text_from_thread_cancels_future_on_timeout():
 
   await asyncio.wait_for(cancelled_event.wait(), timeout=1.0)
   assert cancelled_event.is_set()
+
+
+async def test_mark_read_accepts_single_or_multiple_ids_and_skips_empty():
+  service, backend = await make_service()
+  recorded_sent: list[tuple[object, ...]] = []
+
+  async def on_sent(*args: object) -> None:
+    recorded_sent.append(args)
+
+  service._on_sent = on_sent  # pyright: ignore[reportPrivateUsage]
+  timestamp = datetime(2026, 3, 1, 12, 0, tzinfo=UTC)
+
+  await service.mark_read(None, GROUP, "msg-1", "111@s.whatsapp.net", timestamp=timestamp)
+  await service.mark_read(None, GROUP, ["msg-2", " ", "msg-3"], "111@s.whatsapp.net")
+  await service.mark_read(None, GROUP, ["", "  "], "111@s.whatsapp.net")
+
+  assert backend.read_receipts == [
+    (GROUP, ("msg-1",), "111@s.whatsapp.net", timestamp),
+    (GROUP, ("msg-2", "msg-3"), "111@s.whatsapp.net", None),
+  ]
+  assert recorded_sent == []
+
+
+async def test_mark_read_and_mark_chat_read_retry_and_enforce_loop_thread():
+  service, backend = await make_service(FakeBackend(connected=True, send_errors=["transient"]))
+  await service.mark_read(None, GROUP, "msg-1", "111@s.whatsapp.net")
+  assert backend.read_receipts == [(GROUP, ("msg-1",), "111@s.whatsapp.net", None)]
+
+  backend.send_errors.append("transient-chat")
+  timestamp = datetime(2026, 3, 1, 13, 0, tzinfo=UTC)
+  await service.mark_chat_read(
+    None,
+    GROUP,
+    last_message_timestamp=timestamp,
+    last_message_id="msg-9",
+    last_message_sender_jid="111@s.whatsapp.net",
+  )
+  assert backend.read_chats == [(GROUP, timestamp, "msg-9", "111@s.whatsapp.net", False)]
+
+  with pytest.raises(WrongThreadError, match="mark_read"):
+    await asyncio.to_thread(service.mark_read, None, GROUP, "msg-2", "111@s.whatsapp.net")
+  with pytest.raises(WrongThreadError, match="mark_chat_read"):
+    await asyncio.to_thread(service.mark_chat_read, None, GROUP)
