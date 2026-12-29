@@ -663,10 +663,22 @@ def _build_mark_chat_read_patch(
   last_message_from_me: bool = False,
   now_nanoseconds: int | None = None,
 ) -> PatchInfo:
-  """Build a WhatsApp `markChatAsRead` app-state sync patch matching whatsmeow's encoder.
+  """Build the App State Sync `PatchInfo` protobuf that marks a chat as read across devices.
 
-  `goneonize`'s `DecodePatchInfo` dereferences `PatchInfo.Timestamp` directly as Unix
-  nanoseconds (`time.Unix(0, *patchInfo.Timestamp)`), so it must always be set.
+  WhatsApp has two distinct "read" operations:
+  - `client.mark_read(...)` sends read receipts for specific message IDs (blue ticks).
+  - Marking an entire chat/thread as read (clearing its unread badge across linked devices
+    without needing every message ID) is an App State Sync mutation (`markChatAsRead` in the
+    `regular_low` collection), the same mechanism WhatsApp uses to sync pin/archive/mute state.
+
+  `whatsmeow` provides `appstate.BuildMarkChatAsRead` (in `appstate/encode.go`) to construct
+  this mutation, but `neonize` does not wrap that helper — it only exposes the raw
+  `client.send_app_state(PatchInfo)` call. This function constructs the equivalent `PatchInfo`
+  protobuf payload in Python.
+
+  Note: `goneonize`'s `DecodePatchInfo` dereferences `PatchInfo.Timestamp` without a nil check
+  and interprets it as Unix nanoseconds (`time.Unix(0, *patchInfo.Timestamp)`), so `Timestamp`
+  must always be populated.
   """
   normalized_chat_jid = normalize_jid(chat_jid)
   current_nanoseconds = time.time_ns() if now_nanoseconds is None else now_nanoseconds
