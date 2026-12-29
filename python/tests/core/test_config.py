@@ -272,6 +272,9 @@ def test_config_durations_require_units():
 @pytest.mark.parametrize(
   ("text", "expected"),
   [
+    ("7d", timedelta(days=7)),
+    ("1d12h", timedelta(hours=36)),
+    ("0.5d", timedelta(hours=12)),
     ("720h", timedelta(hours=720)),
     ("1h30m", timedelta(minutes=90)),
     ("1.5s", timedelta(seconds=1.5)),
