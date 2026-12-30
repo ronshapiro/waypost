@@ -45,7 +45,7 @@ def parse_duration(value: object) -> timedelta:
   return timedelta(seconds=sign * seconds)
 
 
-def parse_hh_mm(text: str) -> time | None:
+def _parse_hh_mm(text: str) -> time | None:
   """Parse a 24-hour ASCII `HH:MM` clock string; return None if empty or malformed."""
   match = _HH_MM_PATTERN.fullmatch(text.strip())
   if match is None:
@@ -61,7 +61,7 @@ def parse_clock_time(text: str, *, field_name: str = "time") -> time:
   stripped = text.strip()
   if not stripped:
     raise ValueError(f"missing {field_name}")
-  parsed = parse_hh_mm(stripped)
+  parsed = _parse_hh_mm(stripped)
   if parsed is None:
     raise ValueError(f"invalid {field_name} {stripped!r}: expected HH:MM format")
   return parsed
@@ -78,8 +78,8 @@ def parse_time_range(
   parts = stripped.split("-")
   if len(parts) != 2:
     raise ValueError(f"invalid {field_name} {stripped!r}: expected HH:MM-HH:MM format")
-  start_time = parse_hh_mm(parts[0])
-  end_time = parse_hh_mm(parts[1])
+  start_time = _parse_hh_mm(parts[0])
+  end_time = _parse_hh_mm(parts[1])
   if start_time is None or end_time is None:
     raise ValueError(f"invalid {field_name} {stripped!r}: expected HH:MM-HH:MM format")
   if allow_equal:

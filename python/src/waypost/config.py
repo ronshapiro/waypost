@@ -28,7 +28,7 @@ from waypost.api import (
   is_valid_email_address,
   split_jid,
 )
-from waypost.parsing import parse_hh_mm
+from waypost.parsing import parse_clock_time
 from waypost.registry import ActionRegistry
 
 PRIMARY_ACCOUNT = "primary"
@@ -325,10 +325,7 @@ class AppConfig(_Model):
     text = self.commit_check.schedule_time.strip() if self.commit_check else ""
     if not text:
       return time(9, 0)
-    parsed = parse_hh_mm(text)
-    if parsed is None:
-      raise ValueError(f"invalid commit_check schedule_time {text!r}: expected HH:MM format")
-    return parsed
+    return parse_clock_time(text, field_name="commit_check schedule_time")
 
   def get_commit_check_repo_url(self) -> str:
     value = self.commit_check.repo_url.strip() if self.commit_check else ""

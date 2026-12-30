@@ -10,7 +10,6 @@ from waypost.parsing import (
   extract_doc_id,
   parse_clock_time,
   parse_duration,
-  parse_hh_mm,
   parse_time_range,
 )
 
@@ -44,8 +43,7 @@ def test_parse_duration_invalid(raw_value: object) -> None:
     (" 23:59 ", time(23, 59)),
   ],
 )
-def test_parse_hh_mm_and_clock_time(text: str, expected: time) -> None:
-  assert parse_hh_mm(text) == expected
+def test_parse_clock_time(text: str, expected: time) -> None:
   assert parse_clock_time(text) == expected
 
 
@@ -53,8 +51,7 @@ def test_parse_hh_mm_and_clock_time(text: str, expected: time) -> None:
   "text",
   ["", "   ", "24:00", "11:60", "11:5", "009:00", "1130", "aa:bb", "11:30:00", "١٢:٣٠"],
 )
-def test_parse_hh_mm_and_clock_time_invalid(text: str) -> None:
-  assert parse_hh_mm(text) is None
+def test_parse_clock_time_invalid(text: str) -> None:
   with pytest.raises(ValueError):
     parse_clock_time(text, field_name="schedule_time")
 
