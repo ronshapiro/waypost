@@ -52,13 +52,16 @@ def test_core_does_not_import_actions_except_build_registry():
     assert not offenders, f"{_relative(path)} imports {offenders}"
 
 
+PUBLIC_API_MODULES = {"waypost.api", "waypost.parsing"}
+
+
 def test_actions_import_only_the_public_api():
   for path in _action_files():
     for name in _imports(path):
       if name == "waypost" or name.startswith("waypost."):
         if name == "waypost.actions" or name.startswith("waypost.actions."):
           continue
-        assert name == "waypost.api", f"{_relative(path)} imports {name}"
+        assert name in PUBLIC_API_MODULES, f"{_relative(path)} imports {name}"
 
 
 def test_actions_do_not_import_each_other():

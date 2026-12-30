@@ -13,9 +13,9 @@ from pathlib import Path
 
 import yaml
 
-from waypost.config import parse_duration
 from waypost.groupcache import GroupCacheStore, GroupDiff, GroupRecord, diff_groups
 from waypost.ipc.client import IpcClient, IpcError
+from waypost.parsing import parse_duration
 from waypost.storage import SqliteStorage
 from waypost.text.gostr import quote_string
 from waypost.whatsapp.account import sanitize_account_name

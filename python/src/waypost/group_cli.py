@@ -9,7 +9,6 @@ from pathlib import Path
 
 import yaml
 
-from waypost.config import parse_duration
 from waypost.findgroup import (
   DEFAULT_SOCKET_PATH,
   FindGroupError,
@@ -22,6 +21,7 @@ from waypost.ipc.types import (
   CreateGroupRequest,
   GroupDetailsResponse,
 )
+from waypost.parsing import parse_duration
 from waypost.text.gostr import quote_string
 from waypost.whatsapp.backend import MEMBER_ADD_MODES, GroupDetails
 

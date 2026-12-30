@@ -9,7 +9,6 @@ Error messages keep the Go wording where a test or an operator might depend on i
 
 from __future__ import annotations
 
-import re
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from datetime import time, timedelta
@@ -27,9 +26,9 @@ from waypost.api import (
   is_group,
   is_placeholder,
   is_valid_email_address,
-  parse_duration,
   split_jid,
 )
+from waypost.parsing import parse_clock_time
 from waypost.registry import ActionRegistry
 
 PRIMARY_ACCOUNT = "primary"
@@ -51,17 +50,6 @@ class ConfigError(Exception):
 
 def _is_primary(account: str) -> bool:
   return account.strip().casefold() == PRIMARY_ACCOUNT
-
-
-def parse_hh_mm(text: str) -> time | None:
-  """Parse "HH:MM" (24h, like Go's "15:04"); None if malformed."""
-  match = re.fullmatch(r"(\d{1,2}):(\d{2})", text.strip())
-  if match is None:
-    return None
-  hour, minute = int(match.group(1)), int(match.group(2))
-  if hour > 23 or minute > 59:
-    return None
-  return time(hour, minute)
 
 
 def _is_group_jid(jid: str) -> bool:
@@ -337,10 +325,7 @@ class AppConfig(_Model):
     text = self.commit_check.schedule_time.strip() if self.commit_check else ""
     if not text:
       return time(9, 0)
-    parsed = parse_hh_mm(text)
-    if parsed is None:
-      raise ValueError(f"invalid commit_check schedule_time {text!r}: expected HH:MM format")
-    return parsed
+    return parse_clock_time(text, field_name="commit_check schedule_time")
 
   def get_commit_check_repo_url(self) -> str:
     value = self.commit_check.repo_url.strip() if self.commit_check else ""
@@ -1023,5 +1008,4 @@ __all__ = [
   "load_config",
   "load_config_data",
   "load_plugin_configs",
-  "parse_duration",
 ]
