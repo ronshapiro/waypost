@@ -1,4 +1,4 @@
-"""The public plugin API: the ONLY `waypost` module that actions may import.
+"""The public plugin API (alongside `waypost.parsing`): the `waypost` modules actions may import.
 
 Everything an action needs is defined here: the incoming message model, the `Action` contract,
 and the `ActionContext` services. Keeping this surface small and typed is what lets an action
@@ -25,6 +25,7 @@ from typing import Annotated, ClassVar, Protocol, Self, TypeVar
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict
 
+from waypost.parsing import parse_duration
 from waypost.text.gostr import escape_html as escape_html
 from waypost.text.gostr import quote_string as quote_string
 from waypost.text.html import render_markdown_to_html as render_markdown_to_html
@@ -222,18 +223,6 @@ class IncomingMessage:
 # Configuration views
 # ---------------------------------------------------------------------------------------
 
-_DURATION_UNITS = {
-  "ns": 1e-9,
-  "us": 1e-6,
-  "µs": 1e-6,
-  "ms": 1e-3,
-  "s": 1.0,
-  "m": 60.0,
-  "h": 3600.0,
-  "d": 86400.0,
-}
-_DURATION_PART = re.compile(r"(\d+(?:\.\d+)?|\.\d+)(ns|us|µs|ms|s|m|h|d)")
-
 
 @dataclass(frozen=True)
 class IncomingReaction:
@@ -247,28 +236,6 @@ class IncomingReaction:
   sender_phone: str
   timestamp: datetime
   emoji: str
-
-
-def parse_duration(value: object) -> timedelta:
-  """Accept duration strings ("5s", "2m", "1h30m", "720h", "7d") with explicit units."""
-  if isinstance(value, timedelta):
-    return value
-  if not isinstance(value, str):
-    raise ValueError(f"invalid duration format {value!r} (e.g. '5s', '15m', '7d')")
-  text = value.strip()
-  sign = -1 if text.startswith("-") else 1
-  body = text[1:] if text[:1] in ("+", "-") else text
-  position = 0
-  seconds = 0.0
-  while position < len(body):
-    match = _DURATION_PART.match(body, position)
-    if match is None:
-      raise ValueError(f"invalid duration format {value!r} (e.g. '5s', '15m', '7d')")
-    seconds += float(match.group(1)) * _DURATION_UNITS[match.group(2)]
-    position = match.end()
-  if position == 0:
-    raise ValueError(f"invalid duration format {value!r} (e.g. '5s', '15m', '7d')")
-  return timedelta(seconds=sign * seconds)
 
 
 Duration = Annotated[timedelta, BeforeValidator(parse_duration)]

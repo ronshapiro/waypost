@@ -26,7 +26,6 @@ from typing import Protocol
 
 from aiohttp import web
 
-from waypost.config import parse_duration
 from waypost.groupcache import GroupRecord
 from waypost.ipc.client import IpcClient
 from waypost.ipc.types import (
@@ -42,6 +41,7 @@ from waypost.ipc.types import (
   StatusResponse,
   go_duration_string,
 )
+from waypost.parsing import parse_duration
 from waypost.text.gostr import quote_string
 from waypost.whatsapp.backend import GroupDetails
 
